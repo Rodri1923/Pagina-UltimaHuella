@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ultima Huella</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Font: Bebas Neue -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="encabezado__logo"> Ultima Huella </a>
+    <nav>
+      <a href="#" class="navegacion__enlace"> Inicio </a>
+      <a href="#" class="navegacion__enlace"> Especies </a>
+      <a href="#" class="navegacion__enlace"> Conservacion </a>
+      <a href="#" class="navegacion__enlace"> Nosotros </a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- FONDOS -->
+    <div class="hero__fondo hero__fondo--actual"></div>
+
+    <div class="hero__contenido">
+      <!-- INFORMACION DE LA ESPECIE -->
+      <div class="hero__texto">
+        <div class="hero__ventana-texto">
+          <div class="hero__pista-texto">
+            <div class="hero__contenido-texto">
+              <h1> Tigre de Sumatra </h1>
+              <p class="hero__nombre-cientifico"> Panthera tigris sumatrae </p>
+              <p class="hero__descripcion"> Es la subespecie de tigre mas pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma. </p>
+
+              <!-- DATOS DE LA ESPECIE -->
+              <div class="hero__datos">
+                <div class="hero__dato">
+                  <span class="hero__dato-etiqueta"> REGION </span>
+                  <span class="hero__dato-valor"> Isla de Sumatra </span>
+                </div>
+                <div class="hero__dato">
+                  <span class="hero__dato-etiqueta"> POBLACION </span>
+                  <span class="hero__dato-valor"> ≈ 400 individuos </span>
+                </div>
+              </div>
+
+              <!-- ESTADO DE CONSERVACION -->
+              <div class="hero__estado">
+                <span class="hero__estado-etiqueta"> ESTADO DE CONSERVACION </span>
+                <div class="hero__estado-barras">
+                  <span class="estado__barra activo"></span>
+                  <span class="estado__barra activo"></span>
+                  <span class="estado__barra activo"></span>
+                  <span class="estado__barra activo"></span>
+                  <span class="estado__barra activo"></span>
+                </div>
+                <span class="hero__estado-categoria"> EN PELIGRO CRITICO </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANIMAL GENERAL -->
+      <div class="hero__animal animal-tigre-de-sumatra">
+        <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
+      </div>
+    </div>
+
+    <!-- CONTROLES DEL SLIDER -->
+    <button class="hero__boton-slider hero__boton-slider--anterior" id="slider-anterior" aria-label="Animal anterior"> ‹ </button>
+    <button class="hero__boton-slider hero__boton-slider--siguiente" id="slider-siguiente" aria-label="Siguiente animal"> › </button>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script src="js/script.js"></script>
+</body>
+</html>
