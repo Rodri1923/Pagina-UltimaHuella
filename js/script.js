@@ -9,7 +9,7 @@ const especies = [
     estado: "EN PELIGRO CRITICO",
     nivelEstado: 5,
     fondo: "assets/backgrounds/fondo-tigre.jpeg",
-    colores: { principal: "#FF6A00", resplandor: "rgba(255, 106, 0, 0.25)" }
+    colores: { principal: "#007702", resplandor: "rgba(255, 106, 0, 0.25)" }
   },
   {
     nombre: "Ballena Azul",

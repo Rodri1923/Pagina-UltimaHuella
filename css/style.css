@@ -101,7 +101,7 @@ header::after { content: ""; display: block; width: 280px; }
 .hero__escenario-tarjetas { position: relative; width: 100%; max-width: 380px; height: 100%; display: flex; align-items: center; justify-content: center; perspective: 1200px; transform-style: preserve-3d; }
 
 .hero__tarjeta-animal {
-  position: absolute; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); 
+  position: absolute; width: 100%; height: 100%; background: #282828; 
   border: 1px solid rgba(255, 255, 255, 0.08); 
   border-radius: 28px; 
   display: flex; flex-direction: column; justify-content: space-between; padding: 24px;
