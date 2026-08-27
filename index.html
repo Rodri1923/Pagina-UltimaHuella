@@ -1,160 +1,159 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Ultima Huella</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Última Huella - Especies en Peligro</title>
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cherry+Bomb+One&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Hoja de Estilos -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- HEADER PREMIUM CON MENÚ CENTRAL EN CÁPSULA -->
-  <header>    
-    <!-- ZONA IZQUIERDA: LOGO SVG + TEXTO ALINEADOS -->
-    <a href="#" class="encabezado__logo">
-      <img src="assets/imagenes/logo.svg" alt="Icono Última Huella" class="logo__icono">
-      Última Huella
-    </a>
-
-    <!-- ZONA CENTRAL: CÁPSULA FLOTANTE DE VIDRIO LÍQUIDO -->
-    <div class="header__capsula-menu">
-      <nav>
-        <a href="#" class="navegacion__enlace activo">Inicio</a>
-        <a href="#" class="navegacion__enlace">Especies</a>
-        <a href="#" class="navegacion__enlace">Uruguay</a>
-        <a href="#" class="navegacion__enlace">Amenazas</a>
-        <a href="#" class="navegacion__enlace">Conservación</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- MAIN HERO -->
-  <section class="hero">
-    <!-- FONDOS LAYERED -->
-    <div class="hero__fondo hero__fondo--actual"></div>
-
-    <!-- GRAN VENTANA DE VIDRIO FLOTANTE CENTRAL -->
-    <div class="hero__ventana-cristal">
-      
-      <!-- COLUMNA IZQUIERDA: INFORMACIÓN -->
-      <div class="hero__columna-texto">
-        <div class="hero__contenido-texto">
-          <h1> Tigre de Sumatra </h1>
-          <p class="hero__nombre-cientifico"> Panthera tigris sumatrae </p>
-          <p class="hero__descripcion"> Es la subespecie de tigre mas pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma. </p>
-
-          <!-- DATOS INTERNOS -->
-          <div class="hero__datos">
-            <div class="hero__dato">
-              <span class="hero__dato-etiqueta"> REGION </span>
-              <span class="hero__dato-valor"> Isla de Sumatra </span>
-            </div>
-            <div class="hero__dato">
-              <span class="hero__dato-etiqueta"> POBLACION </span>
-              <span class="hero__dato-valor"> ≈ 400 individuos </span>
-            </div>
-          </div>
-
-          <!-- ESTADO DE CONSERVACION -->
-          <div class="hero__estado-fila">
-            <div class="hero__estado">
-              <span class="hero__estado-etiqueta"> ESTADO DE CONSERVACION </span>
-              <div class="hero__estado-barras">
-                <span class="estado__barra activo"></span>
-                <span class="estado__barra activo"></span>
-                <span class="estado__barra activo"></span>
-                <span class="estado__barra activo"></span>
-                <span class="estado__barra activo"></span>
-              </div>
-              <span class="hero__estado-categoria"> EN PELIGRO CRITICO </span>
-            </div>
-          </div>
-
-          <!-- BARRA DE SELECCIÓN DE ANIMALES EN CÁPSULA -->
-          <div class="hero__barra-seleccion">
-            <div class="seleccion__opciones" id="menu-especies">
-              <!-- Se generará dinámicamente con JavaScript -->
-            </div>
-          </div>
-
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="encabezado__logo">
+            <svg class="logo__icono" viewBox="0 0 24 24" fill="var(--color-branding)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            Última Huella
+        </a>
+        <div class="header__capsula-menu">
+            <nav>
+                <a href="#" class="navegacion__enlace activo">Especies</a>
+                <a href="#" class="navegacion__enlace">Proyecto</a>
+                <a href="#" class="navegacion__enlace">Santuarios</a>
+                <a href="#" class="navegacion__enlace">Contacto</a>
+            </nav>
         </div>
-      </div>
+    </header>
 
-      <!-- COLUMNA DERECHA: ESCENARIO 3D CON LAS 5 TARJETAS SUPERPUESTAS -->
-      <div class="hero__columna-animal">
-        <div class="hero__escenario-tarjetas" id="contenedor-tarjetas">
-          
-          <!-- Tarjeta 1: Tigre -->
-          <div class="hero__tarjeta-animal animal-tigre-de-sumatra" data-index="0">
-            <div class="tarjeta__animal-img">
-              <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
-            </div>
-            <div class="tarjeta__footer">
-              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-              <button class="tarjeta__boton-accion"> → </button>
-            </div>
-          </div>
+    <!-- HERO PRINCIPAL -->
+    <main class="hero">
+        <div class="hero__fondo hero__fondo--actual"></div>
 
-          <!-- Tarjeta 2: Ballena -->
-          <div class="hero__tarjeta-animal animal-ballena-azul" data-index="1">
-            <div class="tarjeta__animal-img">
-              <img src="assets/imagenes/ballena.png" alt="Ballena Azul">
-            </div>
-            <div class="tarjeta__footer">
-              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-              <button class="tarjeta__boton-accion"> → </button>
-            </div>
-          </div>
+        <div class="hero__ventana-cristal">
+            <!-- COLUMNA IZQUIERDA: TEXTO DINÁMICO -->
+            <div class="hero__columna-texto">
+                <div class="hero__ventana-texto">
+                    <div id="pista-texto" class="hero__pista-texto">
+                        <div class="hero__contenido-texto">
+                            <span class="hero__nombre-cientifico">Cargando...</span>
+                            <h1>Cargando...</h1>
+                            <p class="hero__descripcion">Cargando descripción...</p>
+                            
+                            <div class="hero__datos">
+                                <div class="hero__dato">
+                                    <span class="hero__dato-etiqueta">REGIÓN</span>
+                                    <span class="hero__dato-valor">--</span>
+                                </div>
+                                <div class="hero__dato">
+                                    <span class="hero__dato-etiqueta">POBLACIÓN</span>
+                                    <span class="hero__dato-valor">--</span>
+                                    <span class="hero__tendencia-poblacion estable">
+                                        <span class="tendencia__icono">→</span> <span class="tendencia__texto">Estable</span>
+                                    </span>
+                                </div>
+                            </div>
 
-          <!-- Tarjeta 3: Rinoceronte -->
-          <div class="hero__tarjeta-animal animal-rinoceronte-de-java" data-index="2">
-            <div class="tarjeta__animal-img">
-              <img src="assets/imagenes/rinoceronte.png" alt="Rinoceronte de Java">
-            </div>
-            <div class="tarjeta__footer">
-              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-              <button class="tarjeta__boton-accion"> → </button>
-            </div>
-          </div>
+                            <div class="hero__estado-fila">
+                                <div class="hero__estado">
+                                    <span class="hero__estado-etiqueta">ESTADO DE CONSERVACIÓN (UICN)</span>
+                                    <div class="hero__estado-barras">
+                                        <span class="estado__barra nivel-0"></span>
+                                        <span class="estado__barra nivel-1"></span>
+                                        <span class="estado__barra nivel-2"></span>
+                                        <span class="estado__barra nivel-3"></span>
+                                        <span class="estado__barra nivel-4"></span>
+                                        <span class="estado__barra nivel-5"></span>
+                                        <span class="estado__barra nivel-6"></span>
+                                        <span class="estado__barra nivel-7"></span>
+                                        <span class="estado__barra nivel-8"></span>
+                                    </div>
+                                    <span class="hero__estado-categoria">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-          <!-- Tarjeta 4: Orangután -->
-          <div class="hero__tarjeta-animal animal-orangutan-de-borneo" data-index="3">
-            <div class="tarjeta__animal-img">
-              <img src="assets/imagenes/orangutan.png" alt="Orangután de Borneo">
+                <!-- BARRA DE SELECCIÓN INFERIOR -->
+                <div class="hero__barra-seleccion">
+                    <div id="indicador-movil" class="seleccion__indicador-movil"></div>
+                    <div id="menu-especies" class="seleccion__opciones"></div>
+                </div>
             </div>
-            <div class="tarjeta__footer">
-              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-              <button class="tarjeta__boton-accion"> → </button>
-            </div>
-          </div>
 
-          <!-- Tarjeta 5: Águila -->
-          <div class="hero__tarjeta-animal animal-aguila-arpia" data-index="4">
-            <div class="tarjeta__animal-img">
-              <img src="assets/imagenes/aguila.png" alt="Águila Arpía">
-            </div>
-            <div class="tarjeta__footer">
-              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-              <button class="tarjeta__boton-accion"> → </button>
-            </div>
-          </div>
+            <!-- COLUMNA DERECHA: ESCENARIO 3D TARJETAS -->
+            <div class="hero__columna-animal">
+                <div class="hero__escenario-tarjetas">
+                    
+                    <!-- Tarjeta 0: Tigre de Sumatra -->
+                    <div class="hero__tarjeta-animal pos-centro" data-index="0">
+                        <div class="tarjeta__animal-img">
+                            <img src="assets/imagenes/tigre.jpg" alt="Tigre de Sumatra">
+                        </div>
+                        <div class="tarjeta__footer">
+                            <p>Especie protegida bajo monitoreo internacional constante.</p>
+                            <button class="tarjeta__boton-accion">+</button>
+                        </div>
+                    </div>
 
+                    <!-- Tarjeta 1: Ballena Azul -->
+                    <div class="hero__tarjeta-animal pos-derecha-1" data-index="1">
+                        <div class="tarjeta__animal-img">
+                            <img src="assets/imagenes/ballena.jpeg" alt="Ballena Azul">
+                        </div>
+                        <div class="tarjeta__footer">
+                            <p>Gigante de los océanos en ruta lenta de recuperación.</p>
+                            <button class="tarjeta__boton-accion">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: Rinoceronte de Java -->
+                    <div class="hero__tarjeta-animal pos-derecha-2" data-index="2">
+                        <div class="tarjeta__animal-img">
+                            <img src="assets/imagenes/rinoceronte.jpg" alt="Rinoceronte de Java">
+                        </div>
+                        <div class="tarjeta__footer">
+                            <p>El mamífero más amenazado confinado en una reserva.</p>
+                            <button class="tarjeta__boton-accion">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: Orangután de Borneo -->
+                    <div class="hero__tarjeta-animal pos-izquierda-2" data-index="3">
+                        <div class="tarjeta__animal-img">
+                            <img src="assets/imagenes/orangutan.jpg" alt="Orangután de Borneo">
+                        </div>
+                        <div class="tarjeta__footer">
+                            <p>Primate sabio afectado severamente por la tala.</p>
+                            <button class="tarjeta__boton-accion">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4: Águila Arpía -->
+                    <div class="hero__tarjeta-animal pos-izquierda-1" data-index="4">
+                        <div class="tarjeta__animal-img">
+                            <img src="assets/imagenes/aguila.jpg" alt="Águila Arpía">
+                        </div>
+                        <div class="tarjeta__footer">
+                            <p>Majestuosa rapaz de los bosques tropicales húmedos.</p>
+                            <button class="tarjeta__boton-accion">+</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </div>
-      </div>
 
-    </div>
+        <!-- BOTONES DE NAVEGACIÓN FLOTANTES -->
+        <button id="slider-anterior" class="hero__boton-slider anterior">&#10094;</button>
+        <button id="slider-siguiente" class="hero__boton-slider siguiente">&#10095;</button>
+    </main>
 
-    <!-- CONTROLES FLOTANTES -->
-    <button class="hero__boton-slider anterior" id="slider-anterior"> ‹ </button>
-    <button class="hero__boton-slider siguiente" id="slider-siguiente"> › </button>
-  </section>
-
-  <!-- SCRIPT ENGINE -->
-  <script src="js/script.js"></script>
+    <!-- Script Principal -->
+    <script src="js/script.js"></script>
 </body>
 </html>
