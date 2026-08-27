@@ -13,8 +13,8 @@ const especies = [
     imagen: "assets/imagenes/tigre.png",
     fondo: "assets/backgrounds/fondo-tigre.jpeg",
     colores: {
-      principal: "#FF6A00",      /* Naranja fuego para tipografía */
-      secundario: "#FFD700"      /* Oro para las barras activas */
+      principal: "#FFA500", /* Los 3 detalles adoptan este tono naranja elástico */
+      resplandor: "rgba(255, 165, 0, 0.25)"
     }
   },
   {
@@ -28,8 +28,8 @@ const especies = [
     imagen: "assets/imagenes/ballena.png",
     fondo: "assets/backgrounds/fondo-ballena.jpeg",
     colores: {
-      principal: "#00D2FF",      /* Cian agua */
-      secundario: "#0078FF"      /* Azul oceánico */
+      principal: "#00D2FF", /* Los 3 detalles adoptan este tono cian agua */
+      resplandor: "rgba(0, 210, 255, 0.2)"
     }
   },
   {
@@ -43,8 +43,8 @@ const especies = [
     imagen: "assets/imagenes/rinoceronte.png",
     fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
     colores: {
-      principal: "#C4A482",      /* Ocre tierra */
-      secundario: "#8B5A2B"      /* Marrón robusto */
+      principal: "#C4A482", /* Los 3 detalles adoptan este tono tierra */
+      resplandor: "rgba(196, 164, 130, 0.15)"
     }
   },
   {
@@ -58,8 +58,8 @@ const especies = [
     imagen: "assets/imagenes/orangutan.png",
     fondo: "assets/backgrounds/fondo-orangutan.jpeg",
     colores: {
-      principal: "#E67E22",      /* Terracota */
-      secundario: "#F39C12"      /* Ámbar */
+      principal: "#E67E22", /* Los 3 detalles adoptan este tono terracota */
+      resplandor: "rgba(230, 126, 34, 0.2)"
     }
   },
   {
@@ -73,8 +73,8 @@ const especies = [
     imagen: "assets/imagenes/aguila.png",
     fondo: "assets/backgrounds/fondo-aguila.jpeg",
     colores: {
-      principal: "#BDC3C7",      /* Plata tormenta */
-      secundario: "#95A5A6"      /* Gris plomo */
+      principal: "#BDC3C7", /* Los 3 detalles adoptan este tono plata */
+      resplandor: "rgba(189, 195, 199, 0.15)"
     }
   }
 ];
@@ -88,15 +88,36 @@ const heroAnimal = document.querySelector(".hero__animal");
 const heroAnimalImagen = document.querySelector(".hero__animal img");
 const sliderAnterior = document.querySelector("#slider-anterior");
 const sliderSiguiente = document.querySelector("#slider-siguiente");
+const menuEspecies = document.querySelector("#menu-especies");
 
-/* CONFIGURAR EL COMPORTAMIENTO DE MARCA */
+/* ENVIAR LOS COLORES DE LOS 3 DETALLES AL CSS */
 function actualizarBranding(especie) {
   const root = document.documentElement;
-  root.style.setProperty('--color-principal', especie.colores.principal);
-  root.style.setProperty('--color-secundario', especie.colores.secundario);
+  root.style.setProperty('--color-branding', especie.colores.principal);
+  root.style.setProperty('--color-branding-resplandor', especie.colores.resplandor);
+}
+
+/* CONSTRUIR LA BARRA DE SELECCIÓN CLICABLE UNA SOLA VEZ */
+function inicializarMenuOpciones() {
+  menuEspecies.innerHTML = "";
+  especies.forEach((especie, index) => {
+    const span = document.createElement("span");
+    span.className = "opcion__animal";
+    span.textContent = especie.nombre.split(" ")[0]; // Simplifica el nombre largo para que quepa bien en la barra
+    span.dataset.index = index;
+    
+    // Al hacer clic, viaja directamente al animal seleccionado con transición smooth
+    span.addEventListener("click", () => {
+      if (index !== especieActual) {
+        ejecutarTransicionDirecta(index);
+      }
+    });
+    menuEspecies.appendChild(span);
+  });
 }
 
 function actualizarContenido(especie) {
+  /* REFRESCAR TEXTOS */
   heroContenidoTexto.querySelector("h1").textContent = especie.nombre;
   heroContenidoTexto.querySelector(".hero__nombre-cientifico").textContent = especie.nombreCientifico;
   heroContenidoTexto.querySelector(".hero__descripcion").textContent = especie.descripcion;
@@ -109,6 +130,7 @@ function actualizarContenido(especie) {
   
   heroContenidoTexto.querySelector(".hero__estado-categoria").textContent = especie.estado;
 
+  /* REFRESCAR BARRAS DE ESTADO */
   const barras = heroContenidoTexto.querySelectorAll(".estado__barra");
   barras.forEach((barra, index) => {
     if (index < especie.barras) {
@@ -118,44 +140,59 @@ function actualizarContenido(especie) {
     }
   });
 
+  /* REFRESCAR IMÁGENES */
   heroAnimalImagen.src = especie.imagen;
   heroAnimalImagen.alt = especie.nombre;
   heroFondoActual.style.backgroundImage = `url("${especie.fondo}")`;
 
   actualizarBranding(especie);
 
-  /* ASIGNAR CLASE INDEPENDIENTE LIMPIANDO LAS ANTERIORES */
+  /* ACTUALIZAR INDICADOR DE PÁGINAS (DOTS) */
+  const dots = document.querySelectorAll("#indicador-dots .dot");
+  dots.forEach((dot, index) => {
+    index === especieActual ? dot.classList.add("activo") : dot.classList.remove("activo");
+  });
+
+  /* ACTUALIZAR LA OPCIÓN ACTIVA EN LA BARRA DE SELECCIÓN */
+  const opciones = menuEspecies.querySelectorAll(".opcion__animal");
+  opciones.forEach((opcion, index) => {
+    index === especieActual ? opcion.classList.add("activa") : opcion.classList.remove("activa");
+  });
+
+  /* CONTROL DE LA CLASE DINÁMICA INDEPENDIENTE */
   heroAnimal.className = "hero__animal";
   const claseUnica = "animal-" + especie.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-');
   heroAnimal.classList.add(claseUnica);
 }
 
-function cambiarEspecie(direccion) {
+/* LÓGICA CORE DE TRANSICIÓN SUAVE (SMOOTH MOTIONS) */
+function ejecutarTransicionDirecta(nuevoIndex) {
   if (animando) return;
   animando = true;
 
-  /* TRANSICIONES DEL DESLIZAMIENTO */
   heroContenidoTexto.classList.add("ocultar-texto");
   heroAnimal.classList.add("ocultar-animal");
 
-  especieActual += direccion;
-  if (especieActual >= especies.length) especieActual = 0;
-  if (especieActual < 0) especieActual = especies.length - 1;
-
+  especieActual = nuevoIndex;
   const nuevaEspecie = especies[especieActual];
 
   setTimeout(() => {
     actualizarContenido(nuevaEspecie);
-
     heroContenidoTexto.classList.remove("ocultar-texto");
     heroAnimal.classList.remove("ocultar-animal");
-
     animando = false;
   }, 400);
 }
 
+function cambiarEspecie(direccion) {
+  const siguienteIndex = (especieActual + direccion + especies.length) % especies.length;
+  ejecutarTransicionDirecta(siguienteIndex);
+}
+
+/* LISTENERS */
 sliderAnterior.addEventListener("click", () => cambiarEspecie(-1));
 sliderSiguiente.addEventListener("click", () => cambiarEspecie(1));
 
 /* INICIALIZACIÓN */
+inicializarMenuOpciones();
 actualizarContenido(especies[especieActual]);

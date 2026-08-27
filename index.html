@@ -12,73 +12,104 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- HEADER ESTILO APPLE MINIMALISTA -->
   <header>
-    <a href="#" class="encabezado__logo"> Ultima Huella </a>
+    <a href="#" class="encabezado__logo">
+      <img src="assets/imagenes/logo.svg" alt="Icono Última Huella" class="logo__icono">
+      Ultima Huella
+    </a>
     <nav>
-      <a href="#" class="navegacion__enlace"> Inicio </a>
-      <a href="#" class="navegacion__enlace"> Especies </a>
-      <a href="#" class="navegacion__enlace"> Conservacion </a>
-      <a href="#" class="navegacion__enlace"> Nosotros </a>
+      <a href="#" class="navegacion__enlace">Inicio</a>
+      <a href="#" class="navegacion__enlace">Especies</a>
+      <a href="#" class="navegacion__enlace">Conservacion</a>
+      <a href="#" class="navegacion__enlace activo" id="header-explore">Explorar</a>
     </nav>
   </header>
 
-  <!-- HERO -->
+  <!-- MAIN HERO -->
   <section class="hero">
-    <!-- FONDOS -->
+    <!-- FONDO DE PANTALLA PRINCIPAL -->
     <div class="hero__fondo hero__fondo--actual"></div>
 
-    <div class="hero__contenido">
-      <!-- INFORMACION DE LA ESPECIE -->
-      <div class="hero__texto">
-        <div class="hero__ventana-texto">
-          <div class="hero__pista-texto">
-            <div class="hero__contenido-texto">
-              <h1> Tigre de Sumatra </h1>
-              <p class="hero__nombre-cientifico"> Panthera tigris sumatrae </p>
-              <p class="hero__descripcion"> Es la subespecie de tigre mas pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma. </p>
+    <!-- GRAN VENTANA DE VIDRIO FLOTANTE CENTRAL -->
+    <div class="hero__ventana-cristal">
+      
+      <!-- COLUMNA IZQUIERDA: INFORMACIÓN -->
+      <div class="hero__columna-texto">
+        <div class="hero__contenido-texto">
+          <h1> Tigre de Sumatra </h1>
+          <p class="hero__nombre-cientifico"> Panthera tigris sumatrae </p>
+          <p class="hero__descripcion"> Es la subespecie de tigre mas pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma. </p>
 
-              <!-- DATOS DE LA ESPECIE -->
-              <div class="hero__datos">
-                <div class="hero__dato">
-                  <span class="hero__dato-etiqueta"> REGION </span>
-                  <span class="hero__dato-valor"> Isla de Sumatra </span>
-                </div>
-                <div class="hero__dato">
-                  <span class="hero__dato-etiqueta"> POBLACION </span>
-                  <span class="hero__dato-valor"> ≈ 400 individuos </span>
-                </div>
-              </div>
-
-              <!-- ESTADO DE CONSERVACION -->
-              <div class="hero__estado">
-                <span class="hero__estado-etiqueta"> ESTADO DE CONSERVACION </span>
-                <div class="hero__estado-barras">
-                  <span class="estado__barra activo"></span>
-                  <span class="estado__barra activo"></span>
-                  <span class="estado__barra activo"></span>
-                  <span class="estado__barra activo"></span>
-                  <span class="estado__barra activo"></span>
-                </div>
-                <span class="hero__estado-categoria"> EN PELIGRO CRITICO </span>
-              </div>
+          <!-- DATOS INTERNOS -->
+          <div class="hero__datos">
+            <div class="hero__dato">
+              <span class="hero__dato-etiqueta"> REGION </span>
+              <span class="hero__dato-valor"> Isla de Sumatra </span>
             </div>
+            <div class="hero__dato">
+              <span class="hero__dato-etiqueta"> POBLACION </span>
+              <span class="hero__dato-valor"> ≈ 400 individuos </span>
+            </div>
+          </div>
+
+          <!-- ESTADO DE CONSERVACION Y DOTS INDICADORES -->
+          <div class="hero__estado-fila">
+            <div class="hero__estado">
+              <span class="hero__estado-etiqueta"> ESTADO DE CONSERVACION </span>
+              <div class="hero__estado-barras">
+                <span class="estado__barra activo"></span>
+                <span class="estado__barra activo"></span>
+                <span class="estado__barra activo"></span>
+                <span class="estado__barra activo"></span>
+                <span class="estado__barra activo"></span>
+              </div>
+              <span class="hero__estado-categoria"> EN PELIGRO CRITICO </span>
+            </div>
+
+            <!-- INDICADOR DE PAGINAS (DOTS) -->
+            <div class="hero__indicador-paginas" id="indicador-dots">
+              <span class="dot activo"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <!-- BARRA DE SELECCIÓN DE ANIMALES CLICABLE (REEMPLAZA AL EMAIL) -->
+          <div class="hero__barra-seleccion">
+            <span class="seleccion__etiqueta">SELECCIONAR ESPECIE:</span>
+            <div class="seleccion__opciones" id="menu-especies">
+              <!-- Se generará dinámicamente con JavaScript -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: TARJETA DEL ANIMAL OSCURA -->
+      <div class="hero__columna-animal">
+        <div class="hero__tarjeta-animal">
+          <div class="hero__animal animal-tigre-de-sumatra">
+            <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
+          </div>
+          <!-- Footer de la tarjeta con botón de acción dinámico estilo la referencia -->
+          <div class="tarjeta__footer">
+            <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+            <button class="tarjeta__boton-accion" aria-label="Ver mas detalles"> → </button>
           </div>
         </div>
       </div>
 
-      <!-- ANIMAL GENERAL -->
-      <div class="hero__animal animal-tigre-de-sumatra">
-        <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
-      </div>
     </div>
 
-    <!-- CONTROLES DEL SLIDER -->
-    <button class="hero__boton-slider hero__boton-slider--anterior" id="slider-anterior" aria-label="Animal anterior"> ‹ </button>
-    <button class="hero__boton-slider hero__boton-slider--siguiente" id="slider-siguiente" aria-label="Siguiente animal"> › </button>
+    <!-- CONTROLES FLOTANTES -->
+    <button class="hero__boton-slider anterior" id="slider-anterior"> ‹ </button>
+    <button class="hero__boton-slider siguiente" id="slider-siguiente"> › </button>
   </section>
 
-  <!-- JAVASCRIPT -->
+  <!-- SCRIPT ENGINE -->
   <script src="js/script.js"></script>
 </body>
 </html>
