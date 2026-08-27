@@ -12,23 +12,29 @@
 </head>
 <body>
 
-  <!-- HEADER ESTILO APPLE MINIMALISTA -->
+  <!-- HEADER PREMIUM CON MENÚ CENTRAL EN CÁPSULA -->
   <header>
+    <!-- ZONA IZQUIERDA: LOGO -->
     <a href="#" class="encabezado__logo">
       <img src="assets/imagenes/logo.svg" alt="Icono Última Huella" class="logo__icono">
       Ultima Huella
     </a>
-    <nav>
-      <a href="#" class="navegacion__enlace">Inicio</a>
-      <a href="#" class="navegacion__enlace">Especies</a>
-      <a href="#" class="navegacion__enlace">Conservacion</a>
-      <a href="#" class="navegacion__enlace activo" id="header-explore">Explorar</a>
-    </nav>
+
+    <!-- ZONA CENTRAL: CÁPSULA FLOTANTE DE VIDRIO LÍQUIDO -->
+    <div class="header__capsula-menu">
+      <nav>
+        <a href="#" class="navegacion__enlace activo">Inicio</a>
+        <a href="#" class="navegacion__enlace">Especies</a>
+        <a href="#" class="navegacion__enlace">Uruguay</a>
+        <a href="#" class="navegacion__enlace">Amenazas</a>
+        <a href="#" class="navegacion__enlace">Conservación</a>
+      </nav>
+    </div>
   </header>
 
   <!-- MAIN HERO -->
   <section class="hero">
-    <!-- FONDO DE PANTALLA PRINCIPAL -->
+    <!-- FONDOS LAYERED -->
     <div class="hero__fondo hero__fondo--actual"></div>
 
     <!-- GRAN VENTANA DE VIDRIO FLOTANTE CENTRAL -->
@@ -77,9 +83,8 @@
             </div>
           </div>
 
-          <!-- BARRA DE SELECCIÓN DE ANIMALES CLICABLE (REEMPLAZA AL EMAIL) -->
+          <!-- BARRA DE SELECCIÓN DE ANIMALES EN CÁPSULA -->
           <div class="hero__barra-seleccion">
-            <span class="seleccion__etiqueta">SELECCIONAR ESPECIE:</span>
             <div class="seleccion__opciones" id="menu-especies">
               <!-- Se generará dinámicamente con JavaScript -->
             </div>
@@ -88,23 +93,71 @@
         </div>
       </div>
 
-      <!-- COLUMNA DERECHA: TARJETA DEL ANIMAL OSCURA -->
+      <!-- COLUMNA DERECHA: ESCENARIO 3D CON LAS 5 TARJETA SUPERPUESTAS -->
       <div class="hero__columna-animal">
-        <div class="hero__tarjeta-animal">
-          <div class="hero__animal animal-tigre-de-sumatra">
-            <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
+        <div class="hero__escenario-tarjetas" id="contenedor-tarjetas">
+          
+          <!-- Tarjeta 1: Tigre -->
+          <div class="hero__tarjeta-animal animal-tigre-de-sumatra" data-index="0">
+            <div class="tarjeta__animal-img">
+              <img src="assets/imagenes/tigre.png" alt="Tigre de Sumatra">
+            </div>
+            <div class="tarjeta__footer">
+              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+              <button class="tarjeta__boton-accion"> → </button>
+            </div>
           </div>
-          <!-- Footer de la tarjeta con botón de acción dinámico estilo la referencia -->
-          <div class="tarjeta__footer">
-            <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
-            <button class="tarjeta__boton-accion" aria-label="Ver mas detalles"> → </button>
+
+          <!-- Tarjeta 2: Ballena -->
+          <div class="hero__tarjeta-animal animal-ballena-azul" data-index="1">
+            <div class="tarjeta__animal-img">
+              <img src="assets/imagenes/ballena.png" alt="Ballena Azul">
+            </div>
+            <div class="tarjeta__footer">
+              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+              <button class="tarjeta__boton-accion"> → </button>
+            </div>
           </div>
+
+          <!-- Tarjeta 3: Rinoceronte -->
+          <div class="hero__tarjeta-animal animal-rinoceronte-de-java" data-index="2">
+            <div class="tarjeta__animal-img">
+              <img src="assets/imagenes/rinoceronte.png" alt="Rinoceronte de Java">
+            </div>
+            <div class="tarjeta__footer">
+              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+              <button class="tarjeta__boton-accion"> → </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: Orangután -->
+          <div class="hero__tarjeta-animal animal-orangutan-de-borneo" data-index="3">
+            <div class="tarjeta__animal-img">
+              <img src="assets/imagenes/orangutan.png" alt="Orangután de Borneo">
+            </div>
+            <div class="tarjeta__footer">
+              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+              <button class="tarjeta__boton-accion"> → </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 5: Águila -->
+          <div class="hero__tarjeta-animal animal-aguila-arpia" data-index="4">
+            <div class="tarjeta__animal-img">
+              <img src="assets/imagenes/aguila.png" alt="Águila Arpía">
+            </div>
+            <div class="tarjeta__footer">
+              <p>Ayudando a proteger el 100% de las especies listadas en estado critico de conservacion.</p>
+              <button class="tarjeta__boton-accion"> → </button>
+            </div>
+          </div>
+
         </div>
       </div>
 
     </div>
 
-    <!-- CONTROLES FLOTANTES -->
+    <!-- CONTROLES FLOTANTES CENTRALES -->
     <button class="hero__boton-slider anterior" id="slider-anterior"> ‹ </button>
     <button class="hero__boton-slider siguiente" id="slider-siguiente"> › </button>
   </section>

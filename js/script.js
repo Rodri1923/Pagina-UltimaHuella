@@ -1,5 +1,5 @@
 /* ==========================================================
-   BASE DE DATOS DE ESPECIES CON BRANDING DEDICADO
+   BASE DE DATOS DE ESPECIES
    ========================================================== */
 const especies = [
   {
@@ -10,12 +10,8 @@ const especies = [
     poblacion: "≈ 400 individuos",
     estado: "EN PELIGRO CRITICO",
     barras: 5,
-    imagen: "assets/imagenes/tigre.png",
     fondo: "assets/backgrounds/fondo-tigre.jpeg",
-    colores: {
-      principal: "#FFA500", /* Los 3 detalles adoptan este tono naranja elástico */
-      resplandor: "rgba(255, 165, 0, 0.25)"
-    }
+    colores: { principal: "#FF6A00", resplandor: "rgba(255, 106, 0, 0.25)" }
   },
   {
     nombre: "Ballena Azul",
@@ -25,12 +21,8 @@ const especies = [
     poblacion: "≈ 15.000 individuos",
     estado: "EN PELIGRO",
     barras: 4,
-    imagen: "assets/imagenes/ballena.png",
     fondo: "assets/backgrounds/fondo-ballena.jpeg",
-    colores: {
-      principal: "#00D2FF", /* Los 3 detalles adoptan este tono cian agua */
-      resplandor: "rgba(0, 210, 255, 0.2)"
-    }
+    colores: { principal: "#00D2FF", resplandor: "rgba(0, 210, 255, 0.2)" }
   },
   {
     nombre: "Rinoceronte de Java",
@@ -40,12 +32,8 @@ const especies = [
     poblacion: "≈ 18 individuos",
     estado: "EN PELIGRO CRITICO",
     barras: 5,
-    imagen: "assets/imagenes/rinoceronte.png",
     fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
-    colores: {
-      principal: "#C4A482", /* Los 3 detalles adoptan este tono tierra */
-      resplandor: "rgba(196, 164, 130, 0.15)"
-    }
+    colores: { principal: "#C4A482", resplandor: "rgba(196, 164, 130, 0.15)" }
   },
   {
     nombre: "Orangután de Borneo",
@@ -55,12 +43,8 @@ const especies = [
     poblacion: "≈ 55.000 individuos",
     estado: "EN PELIGRO CRITICO",
     barras: 5,
-    imagen: "assets/imagenes/orangutan.png",
     fondo: "assets/backgrounds/fondo-orangutan.jpeg",
-    colores: {
-      principal: "#E67E22", /* Los 3 detalles adoptan este tono terracota */
-      resplandor: "rgba(230, 126, 34, 0.2)"
-    }
+    colores: { principal: "#E67E22", resplandor: "rgba(230, 126, 34, 0.2)" }
   },
   {
     nombre: "Águila Arpía",
@@ -70,12 +54,8 @@ const especies = [
     poblacion: "≈ 50.000 individuos",
     estado: "VULNERABLE",
     barras: 3,
-    imagen: "assets/imagenes/aguila.png",
     fondo: "assets/backgrounds/fondo-aguila.jpeg",
-    colores: {
-      principal: "#BDC3C7", /* Los 3 detalles adoptan este tono plata */
-      resplandor: "rgba(189, 195, 199, 0.15)"
-    }
+    colores: { principal: "#BDC3C7", resplandor: "rgba(189, 195, 199, 0.15)" }
   }
 ];
 
@@ -84,31 +64,26 @@ let animando = false;
 
 const heroFondoActual = document.querySelector(".hero__fondo--actual");
 const heroContenidoTexto = document.querySelector(".hero__contenido-texto");
-const heroAnimal = document.querySelector(".hero__animal");
-const heroAnimalImagen = document.querySelector(".hero__animal img");
 const sliderAnterior = document.querySelector("#slider-anterior");
 const sliderSiguiente = document.querySelector("#slider-siguiente");
 const menuEspecies = document.querySelector("#menu-especies");
+const listaTarjetas = document.querySelectorAll(".hero__tarjeta-animal");
 
-/* ENVIAR LOS COLORES DE LOS 3 DETALLES AL CSS */
 function actualizarBranding(especie) {
   const root = document.documentElement;
   root.style.setProperty('--color-branding', especie.colores.principal);
   root.style.setProperty('--color-branding-resplandor', especie.colores.resplandor);
 }
 
-/* CONSTRUIR LA BARRA DE SELECCIÓN CLICABLE UNA SOLA VEZ */
 function inicializarMenuOpciones() {
   menuEspecies.innerHTML = "";
   especies.forEach((especie, index) => {
     const span = document.createElement("span");
     span.className = "opcion__animal";
-    span.textContent = especie.nombre.split(" ")[0]; // Simplifica el nombre largo para que quepa bien en la barra
+    span.textContent = especie.nombre.replace(" de Sumatra", "").replace(" Azul", "").replace(" de Java", "").replace(" de Borneo", "").replace(" Arpía", "");
     span.dataset.index = index;
-    
-    // Al hacer clic, viaja directamente al animal seleccionado con transición smooth
     span.addEventListener("click", () => {
-      if (index !== especieActual) {
+      if (index !== especieActual && !animando) {
         ejecutarTransicionDirecta(index);
       }
     });
@@ -116,83 +91,100 @@ function inicializarMenuOpciones() {
   });
 }
 
+/* AUTOMATIZACIÓN DEL CÁLCULO TRIDIMENSIONAL DEL PARALAJE */
+function actualizarPosicionTarjetas() {
+  listaTarjetas.forEach((tarjeta) => {
+    const tarjetaIndex = parseInt(tarjeta.dataset.index);
+    
+    // Limpiamos cualquier asignación previa
+    tarjeta.classList.remove("pos-centro", "pos-derecha-1", "pos-derecha-2", "pos-izquierda-1", "pos-izquierda-2");
+
+    // Calculamos la distancia relativa circular de cada tarjeta frente al centro
+    let distancia = tarjetaIndex - especieActual;
+    
+    // Ajuste circular para bucle infinito
+    if (distancia > 2) distancia -= especies.length;
+    if (distancia < -2) distancia += especies.length;
+
+    // Asignamos la clase matemática correspondiente según su distancia
+    if (distancia === 0) {
+      tarjeta.classList.add("pos-centro");
+    } else if (distancia === 1) {
+      tarjeta.classList.add("pos-derecha-1");
+    } else if (distancia === 2) {
+      tarjeta.classList.add("pos-derecha-2");
+    } else if (distancia === -1) {
+      tarjeta.classList.add("pos-izquierda-1");
+    } else if (distancia === -2) {
+      tarjeta.classList.add("pos-izquierda-2");
+    }
+  });
+}
+
 function actualizarContenido(especie) {
-  /* REFRESCAR TEXTOS */
   heroContenidoTexto.querySelector("h1").textContent = especie.nombre;
   heroContenidoTexto.querySelector(".hero__nombre-cientifico").textContent = especie.nombreCientifico;
   heroContenidoTexto.querySelector(".hero__descripcion").textContent = especie.descripcion;
   
   const valoresDato = heroContenidoTexto.querySelectorAll(".hero__dato-valor");
   if (valoresDato.length >= 2) {
-    valoresDato.textContent = especie.region;
-    valoresDato.textContent = especie.poblacion;
+    valoresDato[0].textContent = especie.region;
+    valoresDato[1].textContent = especie.poblacion;
   }
   
   heroContenidoTexto.querySelector(".hero__estado-categoria").textContent = especie.estado;
 
-  /* REFRESCAR BARRAS DE ESTADO */
   const barras = heroContenidoTexto.querySelectorAll(".estado__barra");
   barras.forEach((barra, index) => {
-    if (index < especie.barras) {
-      barra.classList.add("activo");
-    } else {
-      barra.classList.remove("activo");
-    }
+    index < especie.barras ? barra.classList.add("activo") : barra.classList.remove("activo");
   });
 
-  /* REFRESCAR IMÁGENES */
-  heroAnimalImagen.src = especie.imagen;
-  heroAnimalImagen.alt = especie.nombre;
   heroFondoActual.style.backgroundImage = `url("${especie.fondo}")`;
 
   actualizarBranding(especie);
 
-  /* ACTUALIZAR INDICADOR DE PÁGINAS (DOTS) */
+  /* SINCRONIZAR LOS DOTS */
   const dots = document.querySelectorAll("#indicador-dots .dot");
   dots.forEach((dot, index) => {
     index === especieActual ? dot.classList.add("activo") : dot.classList.remove("activo");
   });
 
-  /* ACTUALIZAR LA OPCIÓN ACTIVA EN LA BARRA DE SELECCIÓN */
+  /* SINCRONIZAR LA BARRA INFERIOR */
   const opciones = menuEspecies.querySelectorAll(".opcion__animal");
   opciones.forEach((opcion, index) => {
     index === especieActual ? opcion.classList.add("activa") : opcion.classList.remove("activa");
   });
 
-  /* CONTROL DE LA CLASE DINÁMICA INDEPENDIENTE */
-  heroAnimal.className = "hero__animal";
-  const claseUnica = "animal-" + especie.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '-');
-  heroAnimal.classList.add(claseUnica);
+  /* DISPARAR MOVIMIENTO DE PARALAJE EN LAS TARJETAS */
+  actualizarPosicionTarjetas();
 }
 
-/* LÓGICA CORE DE TRANSICIÓN SUAVE (SMOOTH MOTIONS) */
 function ejecutarTransicionDirecta(nuevoIndex) {
-  if (animando) return;
   animando = true;
-
   heroContenidoTexto.classList.add("ocultar-texto");
-  heroAnimal.classList.add("ocultar-animal");
 
   especieActual = nuevoIndex;
   const nuevaEspecie = especies[especieActual];
 
+  // Las tarjetas cambian de posición de inmediato gracias a CSS transition
+  actualizarPosicionTarjetas();
+
   setTimeout(() => {
     actualizarContenido(nuevaEspecie);
     heroContenidoTexto.classList.remove("ocultar-texto");
-    heroAnimal.classList.remove("ocultar-animal");
     animando = false;
   }, 400);
 }
 
 function cambiarEspecie(direccion) {
+  if (animando) return;
   const siguienteIndex = (especieActual + direccion + especies.length) % especies.length;
   ejecutarTransicionDirecta(siguienteIndex);
 }
 
-/* LISTENERS */
 sliderAnterior.addEventListener("click", () => cambiarEspecie(-1));
 sliderSiguiente.addEventListener("click", () => cambiarEspecie(1));
 
-/* INICIALIZACIÓN */
+/* ARRANQUE SEGURO CON ÍNDICE [0] */
 inicializarMenuOpciones();
-actualizarContenido(especies[especieActual]);
+actualizarContenido(especies[0]);
