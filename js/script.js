@@ -91,22 +91,15 @@ function inicializarMenuOpciones() {
   });
 }
 
-/* AUTOMATIZACIÓN DEL CÁLCULO TRIDIMENSIONAL DEL PARALAJE */
 function actualizarPosicionTarjetas() {
   listaTarjetas.forEach((tarjeta) => {
     const tarjetaIndex = parseInt(tarjeta.dataset.index);
-    
-    // Limpiamos cualquier asignación previa
     tarjeta.classList.remove("pos-centro", "pos-derecha-1", "pos-derecha-2", "pos-izquierda-1", "pos-izquierda-2");
 
-    // Calculamos la distancia relativa circular de cada tarjeta frente al centro
     let distancia = tarjetaIndex - especieActual;
-    
-    // Ajuste circular para bucle infinito
     if (distancia > 2) distancia -= especies.length;
     if (distancia < -2) distancia += especies.length;
 
-    // Asignamos la clase matemática correspondiente según su distancia
     if (distancia === 0) {
       tarjeta.classList.add("pos-centro");
     } else if (distancia === 1) {
@@ -128,8 +121,8 @@ function actualizarContenido(especie) {
   
   const valoresDato = heroContenidoTexto.querySelectorAll(".hero__dato-valor");
   if (valoresDato.length >= 2) {
-    valoresDato[0].textContent = especie.region;
-    valoresDato[1].textContent = especie.poblacion;
+    valoresDato.textContent = especie.region;
+    valoresDato.textContent = especie.poblacion;
   }
   
   heroContenidoTexto.querySelector(".hero__estado-categoria").textContent = especie.estado;
@@ -143,19 +136,11 @@ function actualizarContenido(especie) {
 
   actualizarBranding(especie);
 
-  /* SINCRONIZAR LOS DOTS */
-  const dots = document.querySelectorAll("#indicador-dots .dot");
-  dots.forEach((dot, index) => {
-    index === especieActual ? dot.classList.add("activo") : dot.classList.remove("activo");
-  });
-
-  /* SINCRONIZAR LA BARRA INFERIOR */
   const opciones = menuEspecies.querySelectorAll(".opcion__animal");
   opciones.forEach((opcion, index) => {
     index === especieActual ? opcion.classList.add("activa") : opcion.classList.remove("activa");
   });
 
-  /* DISPARAR MOVIMIENTO DE PARALAJE EN LAS TARJETAS */
   actualizarPosicionTarjetas();
 }
 
@@ -165,8 +150,6 @@ function ejecutarTransicionDirecta(nuevoIndex) {
 
   especieActual = nuevoIndex;
   const nuevaEspecie = especies[especieActual];
-
-  // Las tarjetas cambian de posición de inmediato gracias a CSS transition
   actualizarPosicionTarjetas();
 
   setTimeout(() => {
@@ -185,6 +168,6 @@ function cambiarEspecie(direccion) {
 sliderAnterior.addEventListener("click", () => cambiarEspecie(-1));
 sliderSiguiente.addEventListener("click", () => cambiarEspecie(1));
 
-/* ARRANQUE SEGURO CON ÍNDICE [0] */
+/* INICIALIZACIÓN CORE */
 inicializarMenuOpciones();
-actualizarContenido(especies[0]);
+actualizarContenido(especies[especieActual]);
