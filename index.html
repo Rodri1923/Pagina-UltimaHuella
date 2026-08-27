@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Última Huella - Especies en Peligro</title>
+    <title>Ultima Huella</title>
+
     <!-- Fuentes de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cherry+Bomb+One&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <!-- Hoja de Estilos -->
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -15,51 +17,53 @@
 
     <!-- HEADER -->
     <header>
-        <a href="#" class="encabezado__logo">
+        <a href="#hero" class="encabezado__logo">
             <svg class="logo__icono" viewBox="0 0 24 24" fill="var(--color-branding)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-            Última Huella
+            Ultima Huella
         </a>
+
         <div class="header__capsula-menu">
             <nav>
-                <a href="#" class="navegacion__enlace activo">Especies</a>
-                <a href="#" class="navegacion__enlace">Proyecto</a>
-                <a href="#" class="navegacion__enlace">Santuarios</a>
-                <a href="#" class="navegacion__enlace">Contacto</a>
+                <a href="#hero" class="navegacion__enlace activo">Inicio</a>
+                <a href="#crisis" class="navegacion__enlace">Crisis</a>
+                <a href="#uruguay" class="navegacion__enlace">Uruguay</a>
+                <a href="#tecnologia" class="navegacion__enlace">Tecnología</a>
+                <a href="#reflexion" class="navegacion__enlace">Reflexión</a>
             </nav>
         </div>
     </header>
 
     <!-- HERO PRINCIPAL -->
-    <main class="hero">
+    <main id="hero" class="hero">
         <div class="hero__fondo hero__fondo--actual"></div>
 
         <div class="hero__ventana-cristal">
-            <!-- COLUMNA IZQUIERDA: TEXTO DINÁMICO -->
+            <!-- COLUMNA IZQUIERDA: TEXTO DINAMICO -->
             <div class="hero__columna-texto">
                 <div class="hero__ventana-texto">
                     <div id="pista-texto" class="hero__pista-texto">
                         <div class="hero__contenido-texto">
                             <span class="hero__nombre-cientifico">Cargando...</span>
                             <h1>Cargando...</h1>
-                            <p class="hero__descripcion">Cargando descripción...</p>
+                            <p class="hero__descripcion">Cargando descripcion...</p>
                             
                             <div class="hero__datos">
                                 <div class="hero__dato">
-                                    <span class="hero__dato-etiqueta">REGIÓN</span>
+                                    <span class="hero__dato-etiqueta">REGION</span>
                                     <span class="hero__dato-valor">--</span>
                                 </div>
                                 <div class="hero__dato">
-                                    <span class="hero__dato-etiqueta">POBLACIÓN</span>
+                                    <span class="hero__dato-etiqueta">POBLACION</span>
                                     <span class="hero__dato-valor">--</span>
                                     <span class="hero__tendencia-poblacion estable">
-                                        <span class="tendencia__icono">→</span> <span class="tendencia__texto">Estable</span>
+                                        <span class="tendencia__icono">&rarr;</span> <span class="tendencia__texto">Estable</span>
                                     </span>
                                 </div>
                             </div>
 
                             <div class="hero__estado-fila">
                                 <div class="hero__estado">
-                                    <span class="hero__estado-etiqueta">ESTADO DE CONSERVACIÓN (UICN)</span>
+                                    <span class="hero__estado-etiqueta">ESTADO DE CONSERVACION (UICN)</span>
                                     <div class="hero__estado-barras">
                                         <span class="estado__barra nivel-0"></span>
                                         <span class="estado__barra nivel-1"></span>
@@ -78,7 +82,7 @@
                     </div>
                 </div>
 
-                <!-- BARRA DE SELECCIÓN INFERIOR -->
+                <!-- BARRA DE SELECCION INFERIOR -->
                 <div class="hero__barra-seleccion">
                     <div id="indicador-movil" class="seleccion__indicador-movil"></div>
                     <div id="menu-especies" class="seleccion__opciones"></div>
@@ -106,7 +110,7 @@
                             <img src="assets/imagenes/ballena.jpeg" alt="Ballena Azul">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Gigante de los océanos en ruta lenta de recuperación.</p>
+                            <p>Gigante de los oceanos en ruta lenta de recuperacion.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -117,15 +121,15 @@
                             <img src="assets/imagenes/rinoceronte.jpg" alt="Rinoceronte de Java">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>El mamífero más amenazado confinado en una reserva.</p>
+                            <p>El mamifero mas amenazado confinado en una reserva.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
 
-                    <!-- Tarjeta 3: Orangután de Borneo -->
+                    <!-- Tarjeta 3: Orangutan de Borneo -->
                     <div class="hero__tarjeta-animal pos-izquierda-2" data-index="3">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/orangutan.jpg" alt="Orangután de Borneo">
+                            <img src="assets/imagenes/orangutan.jpg" alt="Orangutan de Borneo">
                         </div>
                         <div class="tarjeta__footer">
                             <p>Primate sabio afectado severamente por la tala.</p>
@@ -133,13 +137,13 @@
                         </div>
                     </div>
 
-                    <!-- Tarjeta 4: Águila Arpía -->
+                    <!-- Tarjeta 4: Aguila Arpia -->
                     <div class="hero__tarjeta-animal pos-izquierda-1" data-index="4">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/aguila.jpg" alt="Águila Arpía">
+                            <img src="assets/imagenes/aguila.jpg" alt="Aguila Arpia">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Majestuosa rapaz de los bosques tropicales húmedos.</p>
+                            <p>Majestuosa rapaz de los bosques tropicales humedos.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -148,10 +152,77 @@
             </div>
         </div>
 
-        <!-- BOTONES DE NAVEGACIÓN FLOTANTES -->
+        <!-- BOTONES DE NAVEGACION FLOTANTES -->
         <button id="slider-anterior" class="hero__boton-slider anterior">&#10094;</button>
         <button id="slider-siguiente" class="hero__boton-slider siguiente">&#10095;</button>
     </main>
+
+    <!-- SECCION CRISIS AMBIENTAL -->
+    <section id="crisis" class="seccion-crisis">
+        <div class="crisis__contenedor">
+            <span class="editorial__subtitulo">CRISIS GLOBAL</span>
+            <h2 class="editorial__titulo">El colapso silencioso de los cimientos de la Tierra</h2>
+            
+            <div class="editorial__grid">
+                <div class="editorial__columna">
+                    <p class="editorial__texto-destacado">
+                        La crisis ambiental global no se limita únicamente a la pérdida visible de grandes mamíferos terrestres o a la deforestación de la superficie. Los verdaderos pilares que sostienen la estabilidad de la biósfera operan en los ecosistemas marinos y atmosféricos de forma invisible.
+                    </p>
+                    <p class="editorial__texto">
+                        El fitoplancton oceánico, compuesto por microorganismos microscópicos fotosintéticos, constituye el motor primario de la vida en el planeta. Estos organismos generan más del 50% del oxígeno que respiran los seres vivos y actúan como el sumidero biológico de carbono más importante del mundo. Sin embargo, el aumento de la temperatura superficial del agua está bloqueando el ascenso de nutrientes esenciales y diezmando sus poblaciones de manera acelerada.
+                    </p>
+                    
+                    <!-- Imagen estatica contenida y limpia -->
+                    <div class="crisis__imagen-estatica">
+                        <img src="assets/imagenes/oceano-crisis.jpg" alt="Ecosistema marino afectado">
+                        <span class="crisis__leyenda-foto">Monitoreo de la acidificación y calentamiento en los océanos globales.</span>
+                    </div>
+                </div>
+                
+                <div class="editorial__columna">
+                    <div class="editorial__bloque-dato">
+                        <span class="dato__numero">70%</span>
+                        <span class="dato__descripcion">De los arrecifes de coral a nivel mundial sufren actualmente estrés térmico crónico y eventos de decoloración severa debido al incremento sostenido de la temperatura oceánica.</span>
+                    </div>
+                    <div class="editorial__bloque-dato">
+                        <span class="dato__numero">-40%</span>
+                        <span class="dato__descripcion">De disminución global acumulada en la biomasa del fitoplancton marino registrada desde la década de 1950, según mediciones satelitales y oceanográficas.</span>
+                    </div>
+                    <div class="editorial__bloque-dato">
+                        <span class="dato__numero">1.5 °C</span>
+                        <span class="dato__descripcion">El umbral crítico de calentamiento global establecido por la ciencia; superarlo comprometerá de forma irreversible las corrientes marinas y la estabilidad climática.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCION URUGUAY (Esqueleto base) -->
+    <section id="uruguay" class="seccion-vacia">
+        <div class="seccion-vacia__contenido">
+            <span class="editorial__subtitulo">CONTEXTO LOCAL</span>
+            <h2 class="editorial__titulo">Uruguay</h2>
+            <p class="editorial__texto">Próximamente: Collage interactivo de fotos locales.</p>
+        </div>
+    </section>
+
+    <!-- SECCION TECNOLOGIA (Esqueleto base) -->
+    <section id="tecnologia" class="seccion-vacia">
+        <div class="seccion-vacia__contenido">
+            <span class="editorial__subtitulo">INNOVACIÓN</span>
+            <h2 class="editorial__titulo">Tecnología y Monitoreo</h2>
+            <p class="editorial__texto">Próximamente: Herramientas modernas y satélites de conservación.</p>
+        </div>
+    </section>
+
+    <!-- SECCION REFLEXION (Esqueleto base) -->
+    <section id="reflexion" class="seccion-vacia">
+        <div class="seccion-vacia__contenido">
+            <span class="editorial__subtitulo">CIERRE</span>
+            <h2 class="editorial__titulo">Reflexión</h2>
+            <p class="editorial__texto">Próximamente: Mensaje inspirador y footer.</p>
+        </div>
+    </section>
 
     <!-- Script Principal -->
     <script src="js/script.js"></script>

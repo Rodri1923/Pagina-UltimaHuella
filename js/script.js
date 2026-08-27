@@ -1,223 +1,289 @@
-const especies = [
-  {
-    nombre: "Tigre de Sumatra",
-    nombreCientifico: "Panthera tigris sumatrae",
-    descripcion: "Es la subespecie de tigre mas pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma.",
-    region: "Isla de Sumatra",
-    poblacion: "≈ 400 individuos",
-    tendencia: { clase: "decreciendo", icono: "↓", texto: "Decreciendo" },
-    estado: "EN PELIGRO CRITICO",
-    nivelEstado: 5,
-    fondo: "assets/backgrounds/fondo-tigre.jpeg",
-    colores: { principal: "#007702", resplandor: "rgba(255, 106, 0, 0.25)" }
-  },
-  {
-    nombre: "Ballena Azul",
-    nombreCientifico: "Balaenoptera musculus",
-    descripcion: "El animal mas grande que haya existido en la Tierra. Su recuperacion es lenta debido a colisiones con barcos comerciales y el cambio climatico.",
-    region: "Oceanos Globales",
-    poblacion: "≈ 15.000 individuos",
-    tendencia: { clase: "estable", icono: "→", texto: "Estable" },
-    estado: "EN PELIGRO",
-    nivelEstado: 4,
-    fondo: "assets/backgrounds/fondo-ballena.jpeg",
-    colores: { principal: "#00D2FF", resplandor: "rgba(0, 210, 255, 0.2)" }
-  },
-  {
-    nombre: "Rinoceronte de Java",
-    nombreCientifico: "Rhinoceros sondaicus",
-    descripcion: "El mamifero terrestre mas raro del mundo. No queda ninguno en cautiverio. Los ultimos ejemplares viven protegidos en un unico parque nacional.",
-    region: "Java (Indonesia)",
-    poblacion: "≈ 18 individuos",
-    tendencia: { clase: "estable", icono: "→", texto: "Estable" },
-    estado: "EN PELIGRO CRITICO",
-    nivelEstado: 5,
-    fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
-    colores: { principal: "#C4A482", resplandor: "rgba(196, 164, 130, 0.15)" }
-  },
-  {
-    nombre: "Orangután de Borneo",
-    nombreCientifico: "Pongo pygmaeus",
-    descripcion: "Un pariente increiblemente inteligente. Este sabio guardian observa desde su rama como su ecosistema es fragmentado por la deforestacion.",
-    region: "Isla de Borneo",
-    poblacion: "≈ 55.000 individuos",
-    tendencia: { clase: "decreciendo", icono: "↓", texto: "Decreciendo" },
-    estado: "EN PELIGRO CRITICO",
-    nivelEstado: 5,
-    fondo: "assets/backgrounds/fondo-orangutan.jpeg",
-    colores: { principal: "#E67E22", resplandor: "rgba(230, 126, 34, 0.2)" }
-  },
-  {
-    nombre: "Águila Arpía",
-    nombreCientifico: "Harpia harpyja",
-    descripcion: "Una de las aves rapaces mas imponentes. Su vuelo frontal es majestuoso pero sufre gravemente por la fragmentacion y tala de los bosques.",
-    region: "Centro y Sudamerica",
-    poblacion: "≈ 50.000 individuos",
-    tendencia: { clase: "decreciendo", icono: "↓", texto: "Decreciendo" },
-    estado: "VULNERABLE",
-    nivelEstado: 3,
-    fondo: "assets/backgrounds/fondo-aguila.jpeg",
-    colores: { principal: "#BDC3C7", resplandor: "rgba(189, 195, 199, 0.15)" }
-  }
-];
+document.addEventListener('DOMContentLoaded', () => {
 
-let especieActual = 0;
-let animando = false;
+    // =================================================================== */
+    // 1. DATOS DE LAS ESPECIES (Hero y Carrusel)
+    // =================================================================== */
+    const especies = [
+        {
+            nombre: "Tigre de Sumatra",
+            cientifico: "Panthera tigris sondaica",
+            region: "Sumatra, Indonesia",
+            poblacion: "Aprox. 400 - 600",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
+            estadoTexto: "En Peligro Crítico",
+            nivelEstado: 5,
+            descripcion: "La subespecie de tigre más pequeña, acorralada por la deforestación masiva y la caza furtiva implacable en los bosques tropicales.",
+            fondo: "assets/backgrounds/fondo-tigre.jpeg",
+            color: "#FF6A00" // Naranja característico
+        },
+        {
+            nombre: "Ballena Azul",
+            cientifico: "Balaenoptera musculus",
+            region: "Océanos Globales",
+            poblacion: "Aprox. 10,000 - 25,000",
+            tendencia: "creciendo",
+            tendenciaTexto: "Creciendo lentamente",
+            estadoTexto: "En Peligro",
+            nivelEstado: 3,
+            descripcion: "El animal más grande que jamás ha vivido en la Tierra. Aunque la caza comercial cesó, enfrenta amenazas modernas como colisiones con barcos y ruido submarino.",
+            fondo: "assets/backgrounds/fondo-ballena.jpeg",
+            color: "#00A8FF" // Azul marino/celeste
+        },
+        {
+            nombre: "Rinoceronte de Java",
+            cientifico: "Rhinoceros sondaicus",
+            region: "Ujung Kulon, Java",
+            poblacion: "Aprox. 75 - 80",
+            tendencia: "estable",
+            tendenciaTexto: "Estable (crítico)",
+            estadoTexto: "En Peligro Crítico",
+            nivelEstado: 5,
+            descripcion: "El mamífero grande más amenazado del planeta. Toda su población mundial sobrevive en un único parque nacional cercado por volcanes.",
+            fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
+            color: "#2ECC71" // Verde selva
+        },
+        {
+            nombre: "Orangután de Borneo",
+            cientifico: "Pongo pygmaeus",
+            region: "Borneo, Sudeste Asiático",
+            poblacion: "Aprox. 100,000",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
+            estadoTexto: "En Peligro Crítico",
+            nivelEstado: 5,
+            descripcion: "Primate de gran inteligencia cuya selva nativa es talada de forma sistemática para la agroindustria y la producción masiva de aceite de palma.",
+            fondo: "assets/backgrounds/fondo-orangutan.jpeg",
+            color: "#E67E22" // Naranja tierra/marrón
+        },
+        {
+            nombre: "Águila Harpía",
+            cientifico: "Harpia harpyja",
+            region: "América Central y del Sur",
+            poblacion: "Desconocida (Baja)",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
+            estadoTexto: "Casi Amenazado",
+            nivelEstado: 2,
+            descripcion: "Una de las águilas más grandes y poderosas del mundo. Requiere vastas extensiones de selva virgen intacta para poder cazar y anidar.",
+            fondo: "assets/backgrounds/fondo-aguila.jpeg",
+            color: "#F1C40F" // Amarillo/dorado
+        }
+    ];
 
-const heroFondoActual = document.querySelector(".hero__fondo--actual");
-const pistaTexto = document.querySelector("#pista-texto");
-const sliderAnterior = document.querySelector("#slider-anterior");
-const sliderSiguiente = document.querySelector("#slider-siguiente");
-const menuEspecies = document.querySelector("#menu-especies");
-const listaTarjetas = document.querySelectorAll(".hero__tarjeta-animal");
-const indicadorMovil = document.querySelector("#indicador-movil");
+    let indiceActual = 0;
+    const totalEspecies = especies.length;
 
-function actualizarBranding(especie) {
-  const root = document.documentElement;
-  root.style.setProperty('--color-branding', especie.colores.principal);
-  root.style.setProperty('--color-branding-resplandor', especie.colores.resplandor);
-}
+    // Elementos del DOM del Hero
+    const heroFondo = document.querySelector('.hero__fondo');
+    const pistaTexto = document.getElementById('pista-texto');
+    const menuEspecies = document.getElementById('menu-especies');
+    const indicadorMovil = document.getElementById('indicador-movil');
+    const botonAnterior = document.getElementById('slider-anterior');
+    const botonSiguiente = document.getElementById('slider-siguiente');
+    const tarjetas = document.querySelectorAll('.hero__tarjeta-animal');
 
-function moverIndicador() {
-  const opcionActiva = menuEspecies.querySelector(".opcion__animal.activa");
-  if (opcionActiva && indicadorMovil) {
-    indicadorMovil.style.left = `${opcionActiva.offsetLeft}px`;
-    indicadorMovil.style.width = `${opcionActiva.offsetWidth}px`;
-  }
-}
-
-function inicializarMenuOpciones() {
-  menuEspecies.innerHTML = "";
-  especies.forEach((especie, index) => {
-    const span = document.createElement("span");
-    span.className = "opcion__animal";
-    span.textContent = especie.nombre.replace(" de Sumatra", "").replace(" Azul", "").replace(" de Java", "").replace(" de Borneo", "").replace(" Arpía", "");
-    span.dataset.index = index;
-    span.addEventListener("click", () => {
-      if (index !== especieActual && !animando) {
-        ejecutarTransicionDirecta(index);
-      }
-    });
-    menuEspecies.appendChild(span);
-  });
-}
-
-function actualizarPosicionTarjetas() {
-  listaTarjetas.forEach((tarjeta) => {
-    const tarjetaIndex = parseInt(tarjeta.dataset.index);
-    tarjeta.classList.remove("pos-centro", "pos-derecha-1", "pos-derecha-2", "pos-izquierda-1", "pos-izquierda-2");
-
-    let distancia = tarjetaIndex - especieActual;
-    if (distancia > 2) distancia -= especies.length;
-    if (distancia < -2) distancia += especies.length;
-
-    if (distancia === 0) tarjeta.classList.add("pos-centro");
-    else if (distancia === 1) tarjeta.classList.add("pos-derecha-1");
-    else if (distancia === 2) tarjeta.classList.add("pos-derecha-2");
-    else if (distancia === -1) tarjeta.classList.add("pos-izquierda-1");
-    else if (distancia === -2) tarjeta.classList.add("pos-izquierda-2");
-  });
-}
-
-function actualizarDatosEnBloque(bloque, especie) {
-  const h1 = bloque.querySelector("h1");
-  h1.textContent = especie.nombre;
-  h1.style.color = especie.colores.principal;
-  
-  bloque.querySelector(".hero__nombre-cientifico").textContent = especie.nombreCientifico;
-  bloque.querySelector(".hero__descripcion").textContent = especie.descripcion;
-  
-  const vals = bloque.querySelectorAll(".hero__dato-valor");
-  if (vals.length >= 2) {
-    vals[0].textContent = especie.region;
-    vals[1].textContent = especie.poblacion;
-  }
-
-  const contenedorTendencia = bloque.querySelector(".hero__tendencia-poblacion");
-  if (contenedorTendencia) {
-    contenedorTendencia.className = `hero__tendencia-poblacion ${especie.tendencia.clase}`;
-    contenedorTendencia.innerHTML = `<span class="tendencia__icono">${especie.tendencia.icono}</span> <span class="tendencia__texto">${especie.tendencia.texto}</span>`;
-  }
-  
-  bloque.querySelector(".hero__estado-categoria").textContent = especie.estado;
-
-  const bars = bloque.querySelectorAll(".estado__barra");
-  bars.forEach((b, i) => {
-    b.className = `estado__barra nivel-${i}`;
-    if (i <= especie.nivelEstado) {
-      b.classList.add("activo");
+    // =================================================================== */
+    // 2. CONSTRUCCIÓN INICIAL DEL MENÚ DE ESPECIES
+    // =================================================================== */
+    function inicializarMenu() {
+        if (!menuEspecies) return;
+        menuEspecies.innerHTML = '';
+        especies.forEach((esp, index) => {
+            const span = document.createElement('span');
+            span.classList.add('opcion__animal');
+            if (index === indiceActual) span.classList.add('activa');
+            span.textContent = esp.nombre.split(' ')[0];
+            span.addEventListener('click', () => cambiarEspecie(index));
+            menuEspecies.appendChild(span);
+        });
+        actualizarIndicadorMovil();
     }
-  });
-}
 
-function sincronizarBarraYDots() {
-  const opciones = menuEspecies.querySelectorAll(".opcion__animal");
-  opciones.forEach((op, i) => {
-    i === especieActual ? op.classList.add("activa") : op.classList.remove("activa");
-  });
-  moverIndicador();
-}
+    // =================================================================== */
+    // 3. ACTUALIZAR POSICIÓN DEL INDICADOR MÓVIL EN LA BARRA
+    // =================================================================== */
+    function actualizarIndicadorMovil() {
+        if (!indicadorMovil || !menuEspecies) return;
+        const opciones = menuEspecies.querySelectorAll('.opcion__animal');
+        if (opciones.length === 0) return;
+        const opcionActiva = opciones[indiceActual];
+        
+        indicadorMovil.style.width = `${opcionActiva.offsetWidth}px`;
+        indicadorMovil.style.left = `${opcionActiva.offsetLeft}px`;
+    }
 
-function ejecutarTransicionDirecta(nuevoIndex) {
-  if (animando) return;
-  animando = true;
+    // =================================================================== */
+    // 4. CAMBIAR DE ESPECIE (LÓGICA PRINCIPAL Y CAMBIO DE COLOR DINÁMICO)
+    // =================================================================== */
+    function cambiarEspecie(nuevoIndice) {
+        indiceActual = nuevoIndice;
+        const esp = especies[indiceActual];
 
-  const direccion = nuevoIndex > especieActual ? "adelante" : "atras";
-  const nuevaEspecie = especies[nuevoIndex];
+        // Cambiar la variable de color en el documento (raíz)
+        const root = document.documentElement;
+        root.style.setProperty('--color-branding', esp.color);
+        // Crear un color translúcido para los resplandores basado en el color actual
+        root.style.setProperty('--color-branding-resplandor', hexToRGBA(esp.color, 0.2));
 
-  const contenidoViejo = pistaTexto.querySelector(".hero__contenido-texto");
-  const contenidoNuevo = contenidoViejo.cloneNode(true);
+        if (menuEspecies) {
+            const opciones = menuEspecies.querySelectorAll('.opcion__animal');
+            opciones.forEach((op, idx) => {
+                if (idx === indiceActual) {
+                    op.classList.add('activa');
+                } else {
+                    op.classList.remove('activa');
+                }
+            });
+            actualizarIndicadorMovil();
+        }
 
-  actualizarDatosEnBloque(contenidoNuevo, nuevaEspecie);
+        if (heroFondo) {
+            heroFondo.style.backgroundImage = `url('${esp.fondo}')`;
+        }
 
-  if (direccion === "adelante") {
-    pistaTexto.appendChild(contenidoNuevo); 
-    pistaTexto.style.transition = "none";
-    pistaTexto.style.transform = "translateX(0)";
-    setTimeout(() => {
-      pistaTexto.style.transition = "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)";
-      pistaTexto.style.transform = "translateX(-50%)"; 
-    }, 20);
-  } else {
-    pistaTexto.insertBefore(contenidoNuevo, contenidoViejo); 
-    pistaTexto.style.transition = "none";
-    pistaTexto.style.transform = "translateX(-50%)";
-    setTimeout(() => {
-      pistaTexto.style.transition = "transform 0.6s cubic-bezier(0.25, 1, 0.5, 1)";
-      pistaTexto.style.transform = "translateX(0)"; 
-    }, 20);
-  }
+        if (pistaTexto) {
+            pistaTexto.innerHTML = `
+                <div class="hero__contenido-texto">
+                    <span class="hero__nombre-cientifico">${esp.cientifico}</span>
+                    <h1>${esp.nombre}</h1>
+                    <p class="hero__descripcion">${esp.descripcion}</p>
+                    
+                    <div class="hero__datos">
+                        <div class="hero__dato">
+                            <span class="hero__dato-etiqueta">REGION</span>
+                            <span class="hero__dato-valor">${esp.region}</span>
+                        </div>
+                        <div class="hero__dato">
+                            <span class="hero__dato-etiqueta">POBLACION</span>
+                            <span class="hero__dato-valor">${esp.poblacion}</span>
+                            <span class="hero__tendencia-poblacion ${esp.tendencia}">
+                                <span class="tendencia__icono">&rarr;</span> <span class="tendencia__texto">${esp.tendenciaTexto}</span>
+                            </span>
+                        </div>
+                    </div>
 
-  especieActual = nuevoIndex;
-  heroFondoActual.style.backgroundImage = `url("${nuevaEspecie.fondo}")`;
-  actualizarBranding(nuevaEspecie);
-  actualizarPosicionTarjetas();
-  sincronizarBarraYDots(); 
+                    <div class="hero__estado-fila">
+                        <div class="hero__estado">
+                            <span class="hero__estado-etiqueta">ESTADO DE CONSERVACION (UICN)</span>
+                            <div class="hero__estado-barras">
+                                <span class="estado__barra nivel-0 ${esp.nivelEstado >= 0 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-1 ${esp.nivelEstado >= 1 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-2 ${esp.nivelEstado >= 2 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-3 ${esp.nivelEstado >= 3 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-4 ${esp.nivelEstado >= 4 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-5 ${esp.nivelEstado >= 5 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-6 ${esp.nivelEstado >= 6 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-7 ${esp.nivelEstado >= 7 ? 'activo' : ''}"></span>
+                                <span class="estado__barra nivel-8 ${esp.nivelEstado >= 8 ? 'activo' : ''}"></span>
+                            </div>
+                            <span class="hero__estado-categoria">${esp.estadoTexto}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
 
-  setTimeout(() => {
-    pistaTexto.removeChild(contenidoViejo);
-    pistaTexto.style.transition = "none";
-    pistaTexto.style.transform = "translateX(0)";
-    animando = false;
-  }, 620);
-}
+        tarjetas.forEach((tarjeta) => {
+            const tarjetaIndex = parseInt(tarjeta.getAttribute('data-index'));
+            tarjeta.className = 'hero__tarjeta-animal';
 
-function cambiarEspecie(direccion) {
-  if (animando) return;
-  const siguienteIndex = (especieActual + direccion + especies.length) % especies.length;
-  ejecutarTransicionDirecta(siguienteIndex);
-}
+            let diferencia = tarjetaIndex - indiceActual;
 
-sliderAnterior.addEventListener("click", () => cambiarEspecie(-1));
-sliderSiguiente.addEventListener("click", () => cambiarEspecie(1));
+            if (diferencia > 2) diferencia -= totalEspecies;
+            if (diferencia < -2) diferencia += totalEspecies;
 
-inicializarMenuOpciones();
-actualizarDatosEnBloque(pistaTexto.querySelector(".hero__contenido-texto"), especies[especieActual]);
-heroFondoActual.style.backgroundImage = `url("${especies[especieActual].fondo}")`;
-actualizarBranding(especies[especieActual]);
-sincronizarBarraYDots();
-actualizarPosicionTarjetas();
+            if (diferencia === 0) {
+                tarjeta.classList.add('pos-centro');
+            } else if (diferencia === 1) {
+                tarjeta.classList.add('pos-derecha-1');
+            } else if (diferencia === 2 || diferencia === -(totalEspecies - 2)) {
+                tarjeta.classList.add('pos-derecha-2');
+            } else if (diferencia === -1) {
+                tarjeta.classList.add('pos-izquierda-1');
+            } else if (diferencia === -2 || diferencia === (totalEspecies - 2)) {
+                tarjeta.classList.add('pos-izquierda-2');
+            }
+        });
+    }
 
-window.addEventListener('load', () => {
-    setTimeout(moverIndicador, 100);
+    // Función auxiliar para convertir colores HEX a RGBA (para los efectos de resplandor)
+    function hexToRGBA(hex, alpha) {
+        let c = hex.replace('#', '');
+        if (c.length === 3) {
+            c = c.split('').map(x => x + x).join('');
+        }
+        const num = parseInt(c, 16);
+        return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    }
+
+    // =================================================================== */
+    // 5. EVENTOS DE NAVEGACIÓN (Botones anterior y siguiente)
+    // =================================================================== */
+    if (botonSiguiente) {
+        botonSiguiente.addEventListener('click', () => {
+            let siguiente = (indiceActual + 1) % totalEspecies;
+            cambiarEspecie(siguiente);
+        });
+    }
+
+    if (botonAnterior) {
+        botonAnterior.addEventListener('click', () => {
+            let anterior = (indiceActual - 1 + totalEspecies) % totalEspecies;
+            cambiarEspecie(anterior);
+        });
+    }
+
+    inicializarMenu();
+    cambiarEspecie(0);
+
+
+    // =================================================================== */
+    // 6. OBSERVER PARA ANIMACIÓN DE LA SECCIÓN CRISIS
+    // =================================================================== */
+    const seccionCrisis = document.querySelector('.seccion-crisis');
+    
+    if (seccionCrisis) {
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        observer.observe(seccionCrisis);
+    }
+
+
+    // =================================================================== */
+    // 7. OBSERVER PARA ACTUALIZAR EL MENÚ ACTIVO SEGÚN EL SCROLL
+    // =================================================================== */
+    const secciones = document.querySelectorAll('.seccion-observada, main, section');
+    const enlacesMenu = document.querySelectorAll('.header__capsula-menu .navegacion__enlace');
+
+    if (secciones.length > 0 && enlacesMenu.length > 0) {
+        const observerMenu = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const idActual = entry.target.getAttribute('id');
+                    
+                    enlacesMenu.forEach(enlace => {
+                        enlace.classList.remove('activo');
+                        const href = enlace.getAttribute('href').replace('#', '');
+                        if (href === idActual) {
+                            enlace.classList.add('activo');
+                        }
+                    });
+                }
+            });
+        }, { 
+            threshold: 0.2,
+            rootMargin: "0px 0px -40% 0px"
+        });
+
+        secciones.forEach(seccion => observerMenu.observe(seccion));
+    }
+
 });
