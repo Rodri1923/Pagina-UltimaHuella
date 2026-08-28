@@ -8,66 +8,71 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: "Tigre de Sumatra",
             cientifico: "Panthera tigris sondaica",
             region: "Sumatra, Indonesia",
-            poblacion: "Aprox. 400 - 600",
+            poblacion: "Aprox. 2608 - 3905",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             estadoTexto: "En Peligro Crítico",
             nivelEstado: 5,
             descripcion: "La subespecie de tigre más pequeña, acorralada por la deforestación masiva y la caza furtiva implacable en los bosques tropicales.",
             fondo: "assets/backgrounds/fondo-tigre.jpeg",
-            color: "#FF6A00"
+            color: "#FF6A00",
+            enlaceRedList: "https://www.iucnredlist.org/species/15955/214862019"
         },
         {
             nombre: "Ballena Azul",
             cientifico: "Balaenoptera musculus",
             region: "Océanos Globales",
-            poblacion: "Aprox. 10,000 - 25,000",
+            poblacion: "Aprox. 5,000 - 15,000",
             tendencia: "creciendo",
             tendenciaTexto: "Creciendo lentamente",
             estadoTexto: "En Peligro",
-            nivelEstado: 3,
+            nivelEstado: 5,
             descripcion: "El animal más grande que jamás ha vivido en la Tierra. Aunque la caza comercial cesó, enfrenta amenazas modernas como colisiones con barcos y ruido submarino.",
             fondo: "assets/backgrounds/fondo-ballena.jpeg",
-            color: "#00A8FF"
+            color: "#00A8FF",
+            enlaceRedList: "https://www.iucnredlist.org/species/2477/156923585"
         },
         {
-            nombre: "Rinoceronte de Java",
+            nombre: "Rinoceronte Blanco",
             cientifico: "Rhinoceros sondaicus",
             region: "Ujung Kulon, Java",
-            poblacion: "Aprox. 75 - 80",
+            poblacion: "10,080",
             tendencia: "estable",
             tendenciaTexto: "Estable (crítico)",
             estadoTexto: "En Peligro Crítico",
             nivelEstado: 5,
             descripcion: "El mamífero grande más amenazado del planeta. Toda su población mundial sobrevive en un único parque nacional cercado por volcanes.",
             fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
-            color: "#2ECC71"
+            color: "#2ECC71",
+            enlaceRedList: "https://www.iucnredlist.org/species/4185/45813880"
         },
         {
             nombre: "Orangután de Borneo",
             cientifico: "Pongo pygmaeus",
             region: "Borneo, Sudeste Asiático",
-            poblacion: "Aprox. 100,000",
+            poblacion: "< 104.700",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             estadoTexto: "En Peligro Crítico",
             nivelEstado: 5,
             descripcion: "Primate de gran inteligencia cuya selva nativa es talada de forma sistemática para la agroindustria y la producción masiva de aceite de palma.",
             fondo: "assets/backgrounds/fondo-orangutan.jpeg",
-            color: "#E67E22"
+            color: "#E67E22",
+            enlaceRedList: "https://www.wwf.es/nuestro_trabajo/especies_y_habitats/orangutan/"
         },
         {
             nombre: "Águila Harpía",
             cientifico: "Harpia harpyja",
             region: "América Central y del Sur",
-            poblacion: "Desconocida (Baja)",
+            poblacion: "Aprox. 100,000-250,000",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             estadoTexto: "Casi Amenazado",
             nivelEstado: 2,
             descripcion: "Una de las águilas más grandes y poderosas del mundo. Requiere vastas extensiones de selva virgen intacta para poder cazar y anidar.",
             fondo: "assets/backgrounds/fondo-aguila.jpeg",
-            color: "#F1C40F"
+            color: "#F1C40F",
+            enlaceRedList: "https://www.iucnredlist.org/species/22695998/197957213"
         }
     ];
 
@@ -84,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tarjetas = document.querySelectorAll('.hero__tarjeta-animal');
 
     // =================================================================== */
-    // 2. CONSTRUCCIÓN INICIAL DEL MENÚ DE ESPECIES
+    // 2. CONSTRUCCIÓN INICIAL DEL MENU DE ESPECIES
     // =================================================================== */
     function inicializarMenu() {
         if (!menuEspecies) return;
@@ -101,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 3. ACTUALIZAR POSICIÓN DEL INDICADOR MÓVIL EN LA BARRA
+    // 3. ACTUALIZAR POSICION DEL INDICADOR MÓVIL EN LA BARRA
     // =================================================================== */
     function actualizarIndicadorMovil() {
         if (!indicadorMovil || !menuEspecies) return;
@@ -114,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 4. CAMBIAR DE ESPECIE (HERO) Y CAMBIO DE COLOR DINÁMICO
+    // 4. CAMBIAR DE ESPECIE (HERO) Y CAMBIO DE COLOR DINAMICO
     // =================================================================== */
     function cambiarEspecie(nuevoIndice) {
         indiceActual = nuevoIndice;
@@ -202,6 +207,17 @@ document.addEventListener('DOMContentLoaded', () => {
             } else if (diferencia === -2 || diferencia === (totalEspecies - 2)) {
                 tarjeta.classList.add('pos-izquierda-2');
             }
+
+            // boton de acción para abrir enlace externo (Red List)
+            const botonAccion = tarjeta.querySelector('.tarjeta__boton-accion');
+            if (botonAccion) {
+                const datosEsp = especies[tarjetaIndex];
+                if (datosEsp && datosEsp.enlaceRedList) {
+                    botonAccion.onclick = () => {
+                        window.open(datosEsp.enlaceRedList, '_blank');
+                    };
+                }
+            }
         });
     }
 
@@ -215,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 5. EVENTOS DE NAVEGACIÓN (Hero)
+    // 5. EVENTOS DE NAVEGACION (Hero)
     // =================================================================== */
     if (botonSiguiente) {
         botonSiguiente.addEventListener('click', () => {
@@ -236,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 6. OBSERVER PARA ANIMACIÓN DE LA SECCIÓN CRISIS
+    // 6. OBSERVER PARA ANIMACION DE LA SECCION CRISIS
     // =================================================================== */
     const seccionCrisis = document.querySelector('.seccion-crisis');
     
@@ -254,58 +270,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // =================================================================== */
-    // 7. SLIDER DINÁMICO DE ESPECIES EN LA SECCIÓN CRISIS (10 TARJETAS)
+// =================================================================== */
+    // 7. SLIDER DINAMICO DE ESPECIES EN LA SECCION CRISIS (10 TARJETAS)
     // =================================================================== */
     const especiesCrisis = [
         {
             nombre: "Elefante de Sumatra",
+            poblacion: "Aprox. 2,400 - 2,800",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Reducido a pequeños fragmentos de bosque debido a plantaciones industriales, perdiendo rutas migratorias.",
             imagen: "assets/imagenes/elefante_sumatra.jpg"
         },
         {
             nombre: "Vaquita Marina",
+            poblacion: "Menos de 10",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "El cetáceo más amenazado del mundo; al borde de la extinción atrapado en redes de pesca ilegal.",
             imagen: "assets/imagenes/vaquita_marina.jpg"
         },
         {
             nombre: "Gorila de Montaña",
+            poblacion: "Aprox. 1,000",
+            tendencia: "creciendo",
+            tendenciaTexto: "Creciendo",
             descripcion: "Subsiste en poblaciones hiper-vulnerables acorraladas por conflictos humanos y pérdida drástica de bosque.",
             imagen: "assets/imagenes/gorila.jpg", claseImg: "posicion-gorila"
         },
         {
             nombre: "Tortuga Baula",
+            poblacion: "Desconocida",
+            tendencia: "decreciendo",
+            tendenciaTexto: "En declive",
             descripcion: "El reptil marino más grande sufre la degradación de playas de anidación y contaminación por plásticos.",
             imagen: "assets/imagenes/tortuga_baula.jpg"
         },
         {
             nombre: "Rinoceronte Negro",
+            poblacion: "Aprox. 6,400",
+            tendencia: "creciendo",
+            tendenciaTexto: "Creciendo",
             descripcion: "Víctima histórica de la caza furtiva implacable por el comercio ilegal de sus cuernos en mercados internacionales.",
             imagen: "assets/imagenes/rino_negro.jpg"
         },
         {
             nombre: "Leopardo de las Nieves",
+            poblacion: "Aprox. 4,000 - 6,500",
+            tendencia: "estable",
+            tendenciaTexto: "Estable",
             descripcion: "Fantasma de las cumbres asiáticas amenazado por el retroceso de su hábitat debido al cambio climático.",
             imagen: "assets/imagenes/leopardo_nieves.jpg"
         },
         {
             nombre: "Pangolín de Sunda",
+            poblacion: "Crítica",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "El mamífero más traficado del planeta, cazado masivamente por su carne y escamas usadas en medicina tradicional.",
             imagen: "assets/imagenes/pangolin.jpg"
         },
         {
             nombre: "Axolote Mexicano",
+            poblacion: "Extremadamente baja",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Anfibio endémico en peligro crítico por la severa contaminación y urbanización descontrolada de los canales de Xochimilco.",
             imagen: "assets/imagenes/axolote.jpg", claseImg: "posicion-axolote"
         },
         {
             nombre: "Oso Polar",
+            poblacion: "Aprox. 22,000 - 31,000",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Afectado gravemente por el deshielo ártico, lo que reduce drásticamente su plataforma de caza para alimentarse.",
             imagen: "assets/imagenes/oso_polar.jpg",
             claseImg: "posicion-oso"
         },
         {
             nombre: "Panda Rojo",
+            poblacion: "Menos de 10,000",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Habitante de los bosques templados del Himalaya, amenazado por la deforestación y la fragmentación de su hábitat.",
             imagen: "assets/imagenes/panda_rojo.jpg"
         }
@@ -324,6 +370,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="especie-tarjeta-mini__contenido">
                     <h4>${esp.nombre}</h4>
                     <p>${esp.descripcion}</p>
+                    <div class="tarjeta-mini__meta">
+                        <span class="tarjeta-mini__poblacion">población: ${esp.poblacion}</span>
+                        <span class="hero__tendencia-poblacion ${esp.tendencia}">
+                            <span class="tendencia__texto">(${esp.tendenciaTexto})</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         `).join('');
@@ -360,7 +412,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 8. FUNCIÓN PARA REVELAR LA IMAGEN BLUREADA DE CAZADORES FURTIVOS
+    // 8. FUNCION PARA REVELAR LA IMAGEN BLUREADA DE CAZADORES  
     // =================================================================== */
     window.revelarImagen = function() {
         const tarjetaBlureada = document.querySelector('.crisis__tarjeta-foto--blureada');
@@ -371,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 9. OBSERVER PARA ACTUALIZAR EL MENÚ ACTIVO SEGÚN EL SCROLL
+    // 9. OBSERVER PARA ACTUALIZAR EL MENU ACTIVO SEGUN EL SCROLL
     // =================================================================== */
     const secciones = document.querySelectorAll('.seccion-observada, main, section');
     const enlacesMenu = document.querySelectorAll('.header__capsula-menu .navegacion__enlace');
@@ -401,11 +453,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 10. COLLAGE DINÁMICO DE LA SECCIÓN URUGUAY (7 ESPECIES)
+    // 10. COLLAGE DINAMICO DE LA SECCION URUGUAY (7 ESPECIES)
     // =================================================================== */
     const especiesUruguay = [
         {
             nombre: "Margay",
+            poblacion: "Baja (Estimación local)",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Leopardus wiedii - Pequeño felino arborícola amenazado por la pérdida de montes nativos.",
             imagen: "assets/imagenes/margay.jpg",
             tamano: "mediano",
@@ -413,6 +468,9 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             nombre: "Venado de Campo",
+            poblacion: "Aprox. 1,000 - 1,500",
+            tendencia: "creciendo",
+            tendenciaTexto: "Creciendo",
             descripcion: "Ozotoceros bezoarticus - Emblema de las pampas uruguayas, hoy protegido en áreas reducidas.",
             imagen: "assets/imagenes/venado_campo.jpg",
             tamano: "grande",
@@ -420,18 +478,27 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             nombre: "Lobito de Río",
+            poblacion: "Moderada (Vulnerable)",
+            tendencia: "estable",
+            tendenciaTexto: "Estable",
             descripcion: "Lontra longicaudis - Mustélido acuático afectado por la alteración de arroyos y cursos de agua.",
             imagen: "assets/imagenes/lobito_rio.jpg",
             tamano: "pequeno"
         },
         {
             nombre: "Gato de Pajonal",
+            poblacion: "Desconocida",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Leopardus munoai - Felino sigiloso propio de los pastizales naturales del territorio.",
             imagen: "assets/imagenes/gato_pajonal.jpg",
             tamano: "mediano"
         },
         {
             nombre: "Cardenal Amarillo",
+            poblacion: "En riesgo crítico",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Gubernatrix cristata - Ave autóctona severamente afectada por el tráfico ilegal y la captura.",
             imagen: "assets/imagenes/cardenal_amarillo.jpg",
             tamano: "pequeno",
@@ -439,12 +506,18 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             nombre: "Sapito de Darwin",
+            poblacion: "Localizada y frágil",
+            tendencia: "decreciendo",
+            tendenciaTexto: "Decreciendo",
             descripcion: "Melanophryniscus montevidensis - Anfibio nativo sensible a los cambios en los cordones dunares y humedales costeros.",
             imagen: "assets/imagenes/sapito_darwin.jpeg",
             tamano: "mediano"
         },
         {
             nombre: "Erizo",
+            poblacion: "Desconocida",
+            tendencia: "estable",
+            tendenciaTexto: "Estable",
             descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno de hábitos solitarios en los montes.",
             imagen: "assets/imagenes/coendu.jpg",
             tamano: "pequeno",
@@ -463,6 +536,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="tarjeta-collage__contenido">
                     <h4>${esp.nombre}</h4>
                     <p>${esp.descripcion}</p>
+                    <div class="tarjeta-mini__meta">
+                        <span class="tarjeta-mini__poblacion">población: ${esp.poblacion}</span>
+                        <span class="hero__tendencia-poblacion ${esp.tendencia}">
+                            <span class="tendencia__texto">(${esp.tendenciaTexto})</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         `).join('');

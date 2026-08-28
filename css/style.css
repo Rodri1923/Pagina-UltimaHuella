@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 /* =================================================================== */
-/* ESTILOS GENERALES */
+                        /* ESTILOS GENERALES */
 /* =================================================================== */
 * { box-sizing: border-box; }
 body { 
@@ -20,7 +20,7 @@ body {
 
 
 /* =================================================================== */
-/* HEADER */
+                                /* HEADER */
 /* =================================================================== */
 header { 
   position: fixed; 
@@ -86,7 +86,7 @@ header::after { content: ""; display: block; width: 280px; }
 
 
 /* =================================================================== */
-/* HERO */
+                                /* HERO */
 /* =================================================================== */
 .hero { 
   position: relative; 
@@ -236,7 +236,25 @@ header::after { content: ""; display: block; width: 280px; }
 
 .tarjeta__footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; }
 .tarjeta__footer p { margin: 0; color: rgba(255, 255, 255, 0.4); font-size: 12px; line-height: 1.4; }
-.tarjeta__boton-accion { width: 40px; height: 40px; background-color: var(--color-branding); border: none; border-radius: 50%; color: #000; font-size: 18px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px var(--color-branding-resplandor); cursor: pointer; }
+.tarjeta__boton-accion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-branding);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.tarjeta__boton-accion:hover {
+    transform: scale(1.1);
+}
 
 .hero__tarjeta-animal.pos-centro { transform: translate3d(0, 0, 0) rotateY(0deg); opacity: 1; z-index: 10; pointer-events: auto; }
 .hero__tarjeta-animal.pos-derecha-1 { transform: translate3d(35px, 0, -80px) rotateY(-12deg); opacity: 0.35; z-index: 5; }
@@ -251,7 +269,7 @@ header::after { content: ""; display: block; width: 280px; }
 
 
 /* =================================================================== */
-/* SECCION CRISIS AMBIENTAL */
+                    /* SECCION CRISIS AMBIENTAL */
 /* =================================================================== */
 .seccion-crisis {
     width: 100vw;
@@ -285,7 +303,7 @@ header::after { content: ""; display: block; width: 280px; }
     font-weight: 600;
 }
 
-/* SLIDER DE 8 TARJETAS EN CRISIS */
+/* SLIDER DE 8 TARJETAS CRISIS */
 .crisis__bloque-introduccion { margin-bottom: 80px; }
 .crisis__slider-contenedor { position: relative; margin-top: 32px; display: flex; align-items: center; }
 .crisis__slider-viewport { width: 100%; overflow: hidden; padding: 10px 0; }
@@ -343,7 +361,7 @@ header::after { content: ""; display: block; width: 280px; }
 .crisis__imagen-estatica:hover img { transform: scale(1.03); }
 .crisis__leyenda-foto { display: block; padding: 12px 16px; font-size: 12px; color: rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05); }
 
-/* ESTILOS PARA LA SECCIÓN DE IMPACTO Y FOTOS CON BLUR */
+/* ESTILOS FOTOS DEFORESTACION Y CAZA CON BLUR */
 .crisis__seccion-impacto { 
     margin-bottom: 80px; 
     padding-top: 40px; 
@@ -437,31 +455,6 @@ header::after { content: ""; display: block; width: 280px; }
 
 .crisis__seccion-causas { margin-bottom: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .crisis__puente-uruguay { background: rgba(255, 255, 255, 0.015); border-left: 3px solid var(--color-branding); padding: 24px 32px; border-radius: 0 16px 16px 0; margin-top: 40px; }
-
-
-/* =================================================================== */
-/* SECCIONES VACIAS */
-/* =================================================================== */
-.seccion-vacia {
-    width: 100vw; min-height: 80vh; padding: 120px 8%;
-    background-color: #0b0f0d; color: white;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex; align-items: center;
-}
-.seccion-vacia__contenido { max-width: 1100px; margin: 0 auto; width: 100%; }
-
-/* Responsividad general para pantallas medianas y pequeñas */
-@media (max-width: 1024px) {
-    .especie-tarjeta-mini { flex: 0 0 calc(33.333% - 14px); }
-}
-@media (max-width: 768px) {
-    .especie-tarjeta-mini { flex: 0 0 calc(50% - 10px); }
-    .editorial__grid { grid-template-columns: 1fr; gap: 40px; }
-    .crisis__grid-fotos { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-    .especie-tarjeta-mini { flex: 0 0 100%; }
-}
 
 /* =================================================================== */
 /* SECCION URUGUAY (COLLAGE ASIMÉTRICO) */
@@ -564,4 +557,28 @@ header::after { content: ""; display: block; width: 280px; }
     .tarjeta-collage--pequeno .tarjeta-collage__img {
         height: 120px;
     }
+}
+
+/* =================================================================== */
+                            /* SECCIONES VACIAS */
+/* =================================================================== */
+.seccion-vacia {
+    width: 100vw; min-height: 80vh; padding: 120px 8%;
+    background-color: #0b0f0d; color: white;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex; align-items: center;
+}
+.seccion-vacia__contenido { max-width: 1100px; margin: 0 auto; width: 100%; }
+
+/* Responsividad general para pantallas medianas y pequeñas */
+@media (max-width: 1024px) {
+    .especie-tarjeta-mini { flex: 0 0 calc(33.333% - 14px); }
+}
+@media (max-width: 768px) {
+    .especie-tarjeta-mini { flex: 0 0 calc(50% - 10px); }
+    .editorial__grid { grid-template-columns: 1fr; gap: 40px; }
+    .crisis__grid-fotos { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .especie-tarjeta-mini { flex: 0 0 100%; }
 }
