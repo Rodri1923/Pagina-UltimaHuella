@@ -34,7 +34,7 @@
     </header>
 
     <!-- HERO PRINCIPAL -->
-    <main id="hero" class="hero">
+    <main id="hero" class="hero seccion-observada">
         <div class="hero__fondo hero__fondo--actual"></div>
 
         <div class="hero__ventana-cristal">
@@ -158,47 +158,113 @@
     </main>
 
     <!-- SECCION CRISIS AMBIENTAL -->
-    <section id="crisis" class="seccion-crisis">
+    <section id="crisis" class="seccion-crisis seccion-observada">
         <div class="crisis__contenedor">
-            <span class="editorial__subtitulo">CRISIS GLOBAL</span>
-            <h2 class="editorial__titulo">El colapso silencioso de los cimientos de la Tierra</h2>
+            <span class="editorial__subtitulo">CRISIS GLOBAL Y EQUILIBRIO NATURAL</span>
+            <h2 class="editorial__titulo">Cuando los ecosistemas comienzan a cambiar</h2>
             
-            <div class="editorial__grid">
-                <div class="editorial__columna">
-                    <p class="editorial__texto-destacado">
-                        La crisis ambiental global no se limita únicamente a la pérdida visible de grandes mamíferos terrestres o a la deforestación de la superficie. Los verdaderos pilares que sostienen la estabilidad de la biósfera operan en los ecosistemas marinos y atmosféricos de forma invisible.
-                    </p>
-                    <p class="editorial__texto">
-                        El fitoplancton oceánico, compuesto por microorganismos microscópicos fotosintéticos, constituye el motor primario de la vida en el planeta. Estos organismos generan más del 50% del oxígeno que respiran los seres vivos y actúan como el sumidero biológico de carbono más importante del mundo. Sin embargo, el aumento de la temperatura superficial del agua está bloqueando el ascenso de nutrientes esenciales y diezmando sus poblaciones de manera acelerada.
-                    </p>
-                    
-                    <!-- Imagen estatica contenida y limpia -->
-                    <div class="crisis__imagen-estatica">
-                        <img src="assets/imagenes/oceano-crisis.jpg" alt="Ecosistema marino afectado">
-                        <span class="crisis__leyenda-foto">Monitoreo de la acidificación y calentamiento en los océanos globales.</span>
-                    </div>
-                </div>
+            <!-- BLOQUE 1: PANORAMA REAL Y ESPECIES CLAVE EN PELIGRO (SLIDER) -->
+            <div class="crisis__bloque-introduccion">
+                <p class="editorial__texto-destacado">
+                    El planeta se encuentra en un momento de transformación profunda donde la actividad humana está alterando los hábitats naturales a una velocidad sin precedentes. Hoy en día, miles de especies enfrentan desafíos críticos para su supervivencia debido a la presión constante sobre sus hogares.
+                </p>
+                <p class="editorial__texto">
+                    Para comprender la magnitud de esta transformación, podemos observar de cerca a algunas de las especies más vulnerables del mundo:
+                </p>
                 
-                <div class="editorial__columna">
-                    <div class="editorial__bloque-dato">
-                        <span class="dato__numero">70%</span>
-                        <span class="dato__descripcion">De los arrecifes de coral a nivel mundial sufren actualmente estrés térmico crónico y eventos de decoloración severa debido al incremento sostenido de la temperatura oceánica.</span>
+                <!-- CONTENEDOR DEL SLIDER DE 8 TARJETAS -->
+                <div class="crisis__slider-contenedor">
+                    <button class="crisis__slider-btn crisis__slider-btn--izq" id="crisis-prev">&#10094;</button>
+                    
+                    <div class="crisis__slider-viewport">
+                        <div class="crisis__slider-track" id="crisis-track">
+                            <!-- Las 8 tarjetas se inyectarán dinámicamente desde JavaScript -->
+                        </div>
                     </div>
-                    <div class="editorial__bloque-dato">
-                        <span class="dato__numero">-40%</span>
-                        <span class="dato__descripcion">De disminución global acumulada en la biomasa del fitoplancton marino registrada desde la década de 1950, según mediciones satelitales y oceanográficas.</span>
+
+                    <button class="crisis__slider-btn crisis__slider-btn--der" id="crisis-next">&#10095;</button>
+                </div>
+            </div>
+
+            <!-- BLOQUE 2: ECOSISTEMAS MARINOS (FITOPLANCTON Y CORALES) -->
+            <div class="crisis__seccion-marina">
+                <h3 class="editorial__subtitulo-interno">El latido oculto: Océanos bajo presión</h3>
+                <div class="editorial__grid">
+                    <div class="editorial__columna">
+                        <p class="editorial__texto">
+                            Los cambios actuales no ocurren solo en tierra firme; los océanos resienten profundamente las variaciones del entorno. El <span class="texto-branding">fitoplancton oceánico</span>, un conjunto de organismos microscópicos invisibles a simple vista, cumple un rol fundamental al generar más de la mitad del oxígeno que respiramos y regular el carbono global. Sin embargo, el aumento de la temperatura marina altera su distribución natural.
+                        </p>
+                        <p class="editorial__texto">
+                            De forma paralela, los <span class="texto-branding">arrecifes de coral</span> experimentan un desgaste generalizado debido al estrés térmico sostenido, afectando los refugios donde habita una cuarta parte de la vida marina y debilitando la protección natural de las costas.
+                        </p>
+                        
+                        <div class="crisis__imagen-estatica">
+                            <img src="assets/imagenes/ecosistema_marino_afectado.jpeg" alt="Ecosistema marino afectado">
+                            <span class="crisis__leyenda-foto">Blanqueamiento de corales por el incremento térmico derivado de las emisiones globales de gases de efecto invernadero.</span>
+                        </div>
                     </div>
-                    <div class="editorial__bloque-dato">
-                        <span class="dato__numero">1.5 °C</span>
-                        <span class="dato__descripcion">El umbral crítico de calentamiento global establecido por la ciencia; superarlo comprometerá de forma irreversible las corrientes marinas y la estabilidad climática.</span>
+                    
+                    <div class="editorial__columna">
+                        <div class="editorial__bloque-dato">
+                            <span class="dato__numero">70%</span>
+                            <span class="dato__descripcion">De los <span class="texto-branding">arrecifes de coral</span> a nivel mundial enfrentan procesos de desgaste y decoloración por el incremento térmico.</span>
+                        </div>
+                        <div class="editorial__bloque-dato">
+                            <span class="dato__numero">-40%</span>
+                            <span class="dato__descripcion">De variaciones registradas en la biomasa del <span class="texto-branding">fitoplancton oceánico</span> en distintas regiones desde mediados del siglo pasado.</span>
+                        </div>
+                        <div class="editorial__bloque-dato">
+                            <span class="dato__numero">1 Millón</span>
+                            <span class="dato__descripcion">De especies vegetales y animales que atraviesan situaciones de vulnerabilidad según evaluaciones científicas internacionales.</span>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- BLOQUE 3: IMPACTO VISUAL Y CAZADORES FURTIVOS -->
+            <div class="crisis__seccion-impacto">
+                <h3 class="editorial__subtitulo-interno">La huella directa: Destrucción y furtivismo</h3>
+                <p class="editorial__texto" style="margin-bottom: 32px;">
+                    Más allá de los cambios climáticos a gran escala, los ecosistemas sufren la presión directa de actividades humanas desreguladas. La intervención sobre el terreno y la presencia de <span class="texto-branding">cazadores furtivos</span> en áreas protegidas fragmentan la biodiversidad y ponen en riesgo constante a la fauna nativa.
+                </p>
+
+                <div class="crisis__grid-fotos">
+                    <div class="crisis__tarjeta-foto">
+                        <img src="assets/imagenes/koala.jpg" alt="Ecosistema afectado por la actividad humana">
+                        <span class="crisis__leyenda-foto">Supervivencia de la fauna silvestre frente a incendios forestales agravados por la sequía y el cambio climático.</span>
+                    </div>
+                    
+                    <div class="crisis__tarjeta-foto crisis__tarjeta-foto--blureada">
+                        <img src="assets/imagenes/cazador.jpg" alt="Cazadores furtivos en acción" class="imagen-efecto-borroso" id="imagen-cazadores">
+                        <div class="overlay-aviso">
+                            <span class="aviso-texto">Contenido sensible / Caza furtiva</span>
+                            <button class="boton-revelar" onclick="revelarImagen()">Mostrar imagen</button>
+                        </div>
+                        <span class="crisis__leyenda-foto">Impacto de la caza furtiva impulsada por el tráfico ilegal y la alta demanda de comercio internacional.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOQUE 4: CAUSAS Y CALENTAMIENTO GLOBAL -->
+            <div class="crisis__seccion-causas">
+                <h3 class="editorial__subtitulo-interno">Las mayores amenazas y el factor climático</h3>
+                <p class="editorial__texto" style="margin-bottom: 24px;">
+                    Detrás de este panorama se encuentran factores como la transformación de tierras para la producción, la presión sobre los recursos naturales y la contaminación ambiental. No obstante, el <span class="texto-branding">calentamiento global</span> actúa como un acelerador transversal que modifica los patrones del clima, alterando las corrientes y obligando a la flora y fauna a adaptarse a un ritmo muy superior al de sus procesos naturales.
+                </p>
+            </div>
+
+            <!-- BLOQUE 5: PUENTE HACIA URUGUAY -->
+            <div class="crisis__puente-uruguay">
+                <p class="editorial__texto-destacado" style="font-size: 18px; color: var(--color-branding);">
+                    Esta transformación ambiental no conoce fronteras. ¿De qué manera repercute esta situación a nivel local en un territorio de campos, humedales y costas como Uruguay?
+                </p>
+            </div>
+
         </div>
     </section>
 
-    <!-- SECCION URUGUAY (Esqueleto base) -->
-    <section id="uruguay" class="seccion-vacia">
+    <!-- SECCION URUGUAY -->
+    <section id="uruguay" class="seccion-vacia seccion-observada">
         <div class="seccion-vacia__contenido">
             <span class="editorial__subtitulo">CONTEXTO LOCAL</span>
             <h2 class="editorial__titulo">Uruguay</h2>
@@ -206,8 +272,8 @@
         </div>
     </section>
 
-    <!-- SECCION TECNOLOGIA (Esqueleto base) -->
-    <section id="tecnologia" class="seccion-vacia">
+    <!-- SECCION TECNOLOGIA -->
+    <section id="tecnologia" class="seccion-vacia seccion-observada">
         <div class="seccion-vacia__contenido">
             <span class="editorial__subtitulo">INNOVACIÓN</span>
             <h2 class="editorial__titulo">Tecnología y Monitoreo</h2>
@@ -215,8 +281,8 @@
         </div>
     </section>
 
-    <!-- SECCION REFLEXION (Esqueleto base) -->
-    <section id="reflexion" class="seccion-vacia">
+    <!-- SECCION REFLEXION -->
+    <section id="reflexion" class="seccion-vacia seccion-observada">
         <div class="seccion-vacia__contenido">
             <span class="editorial__subtitulo">CIERRE</span>
             <h2 class="editorial__titulo">Reflexión</h2>

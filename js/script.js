@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     // =================================================================== */
-    // 1. DATOS DE LAS ESPECIES (Hero y Carrusel)
+    // 1. DATOS DE LAS ESPECIES (Hero y Carrusel con color dinámico)
     // =================================================================== */
     const especies = [
         {
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 5,
             descripcion: "La subespecie de tigre más pequeña, acorralada por la deforestación masiva y la caza furtiva implacable en los bosques tropicales.",
             fondo: "assets/backgrounds/fondo-tigre.jpeg",
-            color: "#FF6A00" // Naranja característico
+            color: "#FF6A00"
         },
         {
             nombre: "Ballena Azul",
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 3,
             descripcion: "El animal más grande que jamás ha vivido en la Tierra. Aunque la caza comercial cesó, enfrenta amenazas modernas como colisiones con barcos y ruido submarino.",
             fondo: "assets/backgrounds/fondo-ballena.jpeg",
-            color: "#00A8FF" // Azul marino/celeste
+            color: "#00A8FF"
         },
         {
             nombre: "Rinoceronte de Java",
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 5,
             descripcion: "El mamífero grande más amenazado del planeta. Toda su población mundial sobrevive en un único parque nacional cercado por volcanes.",
             fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
-            color: "#2ECC71" // Verde selva
+            color: "#2ECC71"
         },
         {
             nombre: "Orangután de Borneo",
@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 5,
             descripcion: "Primate de gran inteligencia cuya selva nativa es talada de forma sistemática para la agroindustria y la producción masiva de aceite de palma.",
             fondo: "assets/backgrounds/fondo-orangutan.jpeg",
-            color: "#E67E22" // Naranja tierra/marrón
+            color: "#E67E22"
         },
         {
             nombre: "Águila Harpía",
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 2,
             descripcion: "Una de las águilas más grandes y poderosas del mundo. Requiere vastas extensiones de selva virgen intacta para poder cazar y anidar.",
             fondo: "assets/backgrounds/fondo-aguila.jpeg",
-            color: "#F1C40F" // Amarillo/dorado
+            color: "#F1C40F"
         }
     ];
 
@@ -114,16 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 4. CAMBIAR DE ESPECIE (LÓGICA PRINCIPAL Y CAMBIO DE COLOR DINÁMICO)
+    // 4. CAMBIAR DE ESPECIE (HERO) Y CAMBIO DE COLOR DINÁMICO
     // =================================================================== */
     function cambiarEspecie(nuevoIndice) {
         indiceActual = nuevoIndice;
         const esp = especies[indiceActual];
 
-        // Cambiar la variable de color en el documento (raíz)
         const root = document.documentElement;
         root.style.setProperty('--color-branding', esp.color);
-        // Crear un color translúcido para los resplandores basado en el color actual
         root.style.setProperty('--color-branding-resplandor', hexToRGBA(esp.color, 0.2));
 
         if (menuEspecies) {
@@ -207,7 +205,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Función auxiliar para convertir colores HEX a RGBA (para los efectos de resplandor)
     function hexToRGBA(hex, alpha) {
         let c = hex.replace('#', '');
         if (c.length === 3) {
@@ -218,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 5. EVENTOS DE NAVEGACIÓN (Botones anterior y siguiente)
+    // 5. EVENTOS DE NAVEGACIÓN (Hero)
     // =================================================================== */
     if (botonSiguiente) {
         botonSiguiente.addEventListener('click', () => {
@@ -258,7 +255,118 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 7. OBSERVER PARA ACTUALIZAR EL MENÚ ACTIVO SEGÚN EL SCROLL
+    // 7. SLIDER DINÁMICO DE ESPECIES EN LA SECCIÓN CRISIS (8 TARJETAS)
+    // =================================================================== */
+    const especiesCrisis = [
+        {
+            nombre: "Elefante de Sumatra",
+            descripcion: "Reducido a pequeños fragmentos de bosque debido a plantaciones industriales, perdiendo rutas migratorias.",
+            imagen: "assets/imagenes/elefante_sumatra.jpg"
+        },
+        {
+            nombre: "Vaquita Marina",
+            descripcion: "El cetáceo más amenazado del mundo; al borde de la extinción atrapado en redes de pesca ilegal.",
+            imagen: "assets/imagenes/vaquita_marina.jpg"
+        },
+        {
+            nombre: "Gorila de Montaña",
+            descripcion: "Subsiste en poblaciones hiper-vulnerables acorraladas por conflictos humanos y pérdida drástica de bosque.",
+            imagen: "assets/imagenes/gorila.jpg", claseImg: "posicion-gorila"
+        },
+        {
+            nombre: "Tortuga Baula",
+            descripcion: "El reptil marino más grande sufre la degradación de playas de anidación y contaminación por plásticos.",
+            imagen: "assets/imagenes/tortuga_baula.jpg"
+        },
+        {
+            nombre: "Rinoceronte Negro",
+            descripcion: "Víctima histórica de la caza furtiva implacable por el comercio ilegal de sus cuernos en mercados internacionales.",
+            imagen: "assets/imagenes/rino_negro.jpg"
+        },
+        {
+            nombre: "Leopardo de las Nieves",
+            descripcion: "Fantasma de las cumbres asiáticas amenazado por el retroceso de su hábitat debido al cambio climático.",
+            imagen: "assets/imagenes/leopardo_nieves.jpg"
+        },
+        {
+            nombre: "Pangolín de Sunda",
+            descripcion: "El mamífero más traficado del planeta, cazado masivamente por su carne y escamas usadas en medicina tradicional.",
+            imagen: "assets/imagenes/pangolin.jpg"
+        },
+        {
+            nombre: "Axolote Mexicano",
+            descripcion: "Anfibio endémico en peligro crítico por la severa contaminación y urbanización descontrolada de los canales de Xochimilco.",
+            imagen: "assets/imagenes/axolote.jpg", claseImg: "posicion-axolote"
+        },
+        {
+            nombre: "Oso Polar",
+            descripcion: "Afectado gravemente por el deshielo ártico, lo que reduce drásticamente su plataforma de caza para alimentarse.",
+            imagen: "assets/imagenes/oso_polar.jpg",
+            claseImg: "posicion-oso"
+        }
+    ];
+
+    const trackCrisis = document.getElementById('crisis-track');
+    const btnPrevCrisis = document.getElementById('crisis-prev');
+    const btnNextCrisis = document.getElementById('crisis-next');
+
+    if (trackCrisis) {
+        trackCrisis.innerHTML = especiesCrisis.map(esp => `
+            <div class="especie-tarjeta-mini">
+                <div class="especie-tarjeta-mini__img">
+                    <img src="${esp.imagen}" alt="${esp.nombre}" class="${esp.claseImg || ''}" onerror="this.src='assets/imagenes/tigre.jpg'">
+                </div>
+                <div class="especie-tarjeta-mini__contenido">
+                    <h4>${esp.nombre}</h4>
+                    <p>${esp.descripcion}</p>
+                </div>
+            </div>
+        `).join('');
+
+        let desplazamientoActual = 0;
+
+        const calcularDesplazamiento = () => {
+            const tarjetaEl = trackCrisis.querySelector('.especie-tarjeta-mini');
+            if (!tarjetaEl) return 0;
+            return tarjetaEl.offsetWidth + 20;
+        };
+
+        if (btnNextCrisis && btnPrevCrisis) {
+            btnNextCrisis.addEventListener('click', () => {
+                const anchoPaso = calcularDesplazamiento();
+                const maxDesplazamiento = trackCrisis.scrollWidth - trackCrisis.parentElement.offsetWidth;
+                desplazamientoActual += anchoPaso * 2;
+                if (desplazamientoActual > maxDesplazamiento) {
+                    desplazamientoActual = maxDesplazamiento;
+                }
+                trackCrisis.style.transform = `translateX(-${desplazamientoActual}px)`;
+            });
+
+            btnPrevCrisis.addEventListener('click', () => {
+                const anchoPaso = calcularDesplazamiento();
+                desplazamientoActual -= anchoPaso * 2;
+                if (desplazamientoActual < 0) {
+                    desplazamientoActual = 0;
+                }
+                trackCrisis.style.transform = `translateX(-${desplazamientoActual}px)`;
+            });
+        }
+    }
+
+
+    // =================================================================== */
+    // 8. FUNCIÓN PARA REVELAR LA IMAGEN BLUREADA DE CAZADORES FURTIVOS
+    // =================================================================== */
+    window.revelarImagen = function() {
+        const tarjetaBlureada = document.querySelector('.crisis__tarjeta-foto--blureada');
+        if (tarjetaBlureada) {
+            tarjetaBlureada.classList.add('revelada');
+        }
+    };
+
+
+    // =================================================================== */
+    // 9. OBSERVER PARA ACTUALIZAR EL MENÚ ACTIVO SEGÚN EL SCROLL
     // =================================================================== */
     const secciones = document.querySelectorAll('.seccion-observada, main, section');
     const enlacesMenu = document.querySelectorAll('.header__capsula-menu .navegacion__enlace');
