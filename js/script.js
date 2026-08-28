@@ -255,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 7. SLIDER DINÁMICO DE ESPECIES EN LA SECCIÓN CRISIS (8 TARJETAS)
+    // 7. SLIDER DINÁMICO DE ESPECIES EN LA SECCIÓN CRISIS (10 TARJETAS)
     // =================================================================== */
     const especiesCrisis = [
         {
@@ -303,6 +303,11 @@ document.addEventListener('DOMContentLoaded', () => {
             descripcion: "Afectado gravemente por el deshielo ártico, lo que reduce drásticamente su plataforma de caza para alimentarse.",
             imagen: "assets/imagenes/oso_polar.jpg",
             claseImg: "posicion-oso"
+        },
+        {
+            nombre: "Panda Rojo",
+            descripcion: "Habitante de los bosques templados del Himalaya, amenazado por la deforestación y la fragmentación de su hábitat.",
+            imagen: "assets/imagenes/panda_rojo.jpg"
         }
     ];
 
@@ -392,6 +397,71 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         secciones.forEach(seccion => observerMenu.observe(seccion));
+    }
+
+
+    // =================================================================== */
+    // 10. COLLAGE DINÁMICO DE LA SECCIÓN URUGUAY (7 ESPECIES)
+    // =================================================================== */
+    const especiesUruguay = [
+        {
+            nombre: "Margay",
+            descripcion: "Leopardus wiedii - Pequeño felino arborícola amenazado por la pérdida de montes nativos.",
+            imagen: "assets/imagenes/margay.jpg",
+            tamano: "grande"
+        },
+        {
+            nombre: "Venado de Campo",
+            descripcion: "Ozotoceros bezoarticus - Emblema de las pampas uruguayas, hoy protegido en áreas reducidas.",
+            imagen: "assets/imagenes/venado_campo.jpg",
+            tamano: "mediano"
+        },
+        {
+            nombre: "Lobito de Río",
+            descripcion: "Lontra longicaudis - Mustélido acuático afectado por la alteración de arroyos y cursos de agua.",
+            imagen: "assets/imagenes/lobito_rio.jpg",
+            tamano: "pequeno"
+        },
+        {
+            nombre: "Gato de Pajonal",
+            descripcion: "Leopardus munoai - Felino sigiloso propio de los pastizales naturales del territorio.",
+            imagen: "assets/imagenes/gato_pajonal.jpg",
+            tamano: "mediano"
+        },
+        {
+            nombre: "Cardenal Amarillo",
+            descripcion: "Gubernatrix cristata - Ave autóctona severamente afectada por el tráfico ilegal y la captura.",
+            imagen: "assets/imagenes/cardenal_amarillo.jpg",
+            tamano: "pequeno"
+        },
+        {
+            nombre: "Sapito de Darwin",
+            descripcion: "Melanophryniscus montevidensis - Anfibio nativo sensible a los cambios en los cordones dunares y humedales costeros.",
+            imagen: "assets/imagenes/sapito_darwin.jpeg",
+            tamano: "mediano"
+        },
+        {
+            nombre: "Coendú o Erizo",
+            descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno de hábitos solitarios en los montes.",
+            imagen: "assets/imagenes/coendu.jpg",
+            tamano: "pequeno"
+        }
+    ];
+
+    const contenedorUruguay = document.getElementById('collage-uruguay');
+
+    if (contenedorUruguay) {
+        contenedorUruguay.innerHTML = especiesUruguay.map(esp => `
+            <div class="tarjeta-collage tarjeta-collage--${esp.tamano}">
+                <div class="tarjeta-collage__img">
+                    <img src="${esp.imagen}" alt="${esp.nombre}" class="${esp.claseImg || ''}" onerror="this.src='assets/imagenes/tigre.jpg'">
+                </div>
+                <div class="tarjeta-collage__contenido">
+                    <h4>${esp.nombre}</h4>
+                    <p>${esp.descripcion}</p>
+                </div>
+            </div>
+        `).join('');
     }
 
 });
