@@ -408,13 +408,15 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: "Margay",
             descripcion: "Leopardus wiedii - Pequeño felino arborícola amenazado por la pérdida de montes nativos.",
             imagen: "assets/imagenes/margay.jpg",
-            tamano: "grande"
+            tamano: "mediano",
+            posicion: "center 17%"
         },
         {
             nombre: "Venado de Campo",
             descripcion: "Ozotoceros bezoarticus - Emblema de las pampas uruguayas, hoy protegido en áreas reducidas.",
             imagen: "assets/imagenes/venado_campo.jpg",
-            tamano: "mediano"
+            tamano: "grande",
+            posicion: "center 20%"
         },
         {
             nombre: "Lobito de Río",
@@ -432,7 +434,8 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: "Cardenal Amarillo",
             descripcion: "Gubernatrix cristata - Ave autóctona severamente afectada por el tráfico ilegal y la captura.",
             imagen: "assets/imagenes/cardenal_amarillo.jpg",
-            tamano: "pequeno"
+            tamano: "pequeno",
+            posicion: "center 30%"
         },
         {
             nombre: "Sapito de Darwin",
@@ -441,10 +444,11 @@ document.addEventListener('DOMContentLoaded', () => {
             tamano: "mediano"
         },
         {
-            nombre: "Coendú o Erizo",
+            nombre: "Erizo",
             descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno de hábitos solitarios en los montes.",
             imagen: "assets/imagenes/coendu.jpg",
-            tamano: "pequeno"
+            tamano: "pequeno",
+            posicion: "center 20%"
         }
     ];
 
@@ -454,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contenedorUruguay.innerHTML = especiesUruguay.map(esp => `
             <div class="tarjeta-collage tarjeta-collage--${esp.tamano}">
                 <div class="tarjeta-collage__img">
-                    <img src="${esp.imagen}" alt="${esp.nombre}" class="${esp.claseImg || ''}" onerror="this.src='assets/imagenes/tigre.jpg'">
+                    <img src="${esp.imagen}" alt="${esp.nombre}" style="object-position: ${esp.posicion || 'center'};" onerror="this.src='assets/imagenes/tigre.jpg'">
                 </div>
                 <div class="tarjeta-collage__contenido">
                     <h4>${esp.nombre}</h4>
