@@ -35,7 +35,7 @@
 
     <!-- HERO PRINCIPAL -->
     <main id="hero" class="hero seccion-observada">
-        <div class="hero__fondo hero__fondo--actual"></div>
+        <div class="hero__fondo hero__fondo--actual" style="background-image: url('assets/backgrounds/fondo-tigre.jpeg');"></div>
 
         <div class="hero__ventana-cristal">
             <!-- COLUMNA IZQUIERDA: TEXTO DINAMICO -->
@@ -43,20 +43,20 @@
                 <div class="hero__ventana-texto">
                     <div id="pista-texto" class="hero__pista-texto">
                         <div class="hero__contenido-texto">
-                            <span class="hero__nombre-cientifico">Cargando...</span>
-                            <h1>Cargando...</h1>
-                            <p class="hero__descripcion">Cargando descripcion...</p>
+                            <span class="hero__nombre-cientifico">Panthera tigris sondaica</span>
+                            <h1>Tigre de Sumatra</h1>
+                            <p class="hero__descripcion">Es la subespecie de tigre más pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma.</p>
                             
                             <div class="hero__datos">
                                 <div class="hero__dato">
                                     <span class="hero__dato-etiqueta">REGION</span>
-                                    <span class="hero__dato-valor">--</span>
+                                    <span class="hero__dato-valor">Isla de Sumatra</span>
                                 </div>
                                 <div class="hero__dato">
                                     <span class="hero__dato-etiqueta">POBLACION</span>
-                                    <span class="hero__dato-valor">--</span>
-                                    <span class="hero__tendencia-poblacion estable">
-                                        <span class="tendencia__icono">&rarr;</span> <span class="tendencia__texto">Estable</span>
+                                    <span class="hero__dato-valor">≈ 400 individuos</span>
+                                    <span class="hero__tendencia-poblacion decreciendo">
+                                        <span class="tendencia__icono">&rarr;</span> <span class="tendencia__texto">Decreciendo</span>
                                     </span>
                                 </div>
                             </div>
@@ -70,12 +70,12 @@
                                         <span class="estado__barra nivel-2"></span>
                                         <span class="estado__barra nivel-3"></span>
                                         <span class="estado__barra nivel-4"></span>
-                                        <span class="estado__barra nivel-5"></span>
+                                        <span class="estado__barra nivel-5 activo"></span>
                                         <span class="estado__barra nivel-6"></span>
                                         <span class="estado__barra nivel-7"></span>
                                         <span class="estado__barra nivel-8"></span>
                                     </div>
-                                    <span class="hero__estado-categoria">--</span>
+                                    <span class="hero__estado-categoria">EN PELIGRO CRITICO</span>
                                 </div>
                             </div>
                         </div>
@@ -211,7 +211,7 @@
                         </div>
                         <div class="editorial__bloque-dato">
                             <span class="dato__numero">-40%</span>
-                            <span class="dato__descripcion">De variaciones registradas en la biomasa del <span class="texto-branding">fitoplancton oceánico</span> en distintas regiones desde mediados del siglo pasado.</span>
+                            <span class="dato__descripcion">De variaciones registradas en la biomasa del <span class="texto-branding">fitoplancton oceánico</span> in distintas regiones desde mediados del siglo pasado.</span>
                         </div>
                         <div class="editorial__bloque-dato">
                             <span class="dato__numero">1 Millón</span>
@@ -297,13 +297,164 @@
         </div>
     </section>
 
-    <!-- SECCION TECNOLOGIA -->
-    <section id="tecnologia" class="seccion-vacia seccion-observada">
-        <div class="seccion-vacia__contenido">
-            <span class="editorial__subtitulo">INNOVACIÓN</span>
-            <h2 class="editorial__titulo">Tecnología y Monitoreo</h2>
-            <p class="editorial__texto">hola.</p>
+    <!-- SECCIÓN: INNOVACIÓN - TECNOLOGÍA Y MONITOREO -->
+    <section id="tecnologia" class="seccion-innovacion seccion-observada">
+        
+        <!-- APERTURA: ESPACIO Y SATÉLITE -->
+        <div class="innovacion__hero-editorial">
+            <div class="innovacion__header-text">
+                <span class="editorial__subtitulo">INNOVACIÓN</span>
+                <h2 class="editorial__titulo">Tecnología y Monitoreo</h2>
+                <p class="editorial__texto">La conservación moderna amplifica nuestra mirada sobre el planeta, permitiendo observar lo imperceptible y anticipar la pérdida de los ecosistemas.</p>
+            </div>
+            
+            <div class="innovacion__satelite-contenedor">
+                <img src="assets/imagenes/tecnologia/satellite.jpg" alt="Satélite de observación ambiental" class="innovacion__satelite-img" id="satelite-visual">
+                <div class="innovacion__satelite-onda"></div>
+            </div>
         </div>
+
+        <!-- NARRATIVA EN ESCALA -->
+        <div class="innovacion__narrativa-contenedor">
+
+            <!-- 1. TERRITORIO -->
+            <div class="innovacion__bloque-editorial asimetrico-1">
+                <div class="innovacion__media">
+                    <img src="assets/imagenes/tecnologia/satellite-map.jpeg" alt="Observación satelital de territorios" loading="lazy">
+                    <span class="innovacion__caption">Monitoreo de biomasas y deforestación a escala global.</span>
+                </div>
+                <div class="innovacion__texto">
+                    <span class="innovacion__etapa">01 / Territorio</span>
+                    <h3 class="editorial__subtitulo-interno">Observación desde el espacio</h3>
+                    <p class="editorial__texto">Los satélites y sensores remotos permiten vigilar cambios masivos en grandes extensiones de territorio, detectando la fragmentación de bosques, la pérdida de cobertura vegetal y las alteraciones en los biomas antes de que el daño sea irreversible.</p>
+                </div>
+            </div>
+
+            <!-- 2. ECOSISTEMA -->
+            <div class="innovacion__bloque-editorial asimetrico-2 inversion">
+                <div class="innovacion__texto">
+                    <span class="innovacion__etapa">02 / Ecosistema</span>
+                    <h3 class="editorial__subtitulo-interno">Cámaras trampa</h3>
+                    <p class="editorial__texto">Ojos silenciosos en la profundidad de la selva. Permiten registrar la presencia, comportamiento y salud de especies esquivas las 24 horas del día sin alterar su rutina ni requerir la presencia humana constante.</p>
+                </div>
+                <div class="innovacion__media">
+                    <img src="assets/imagenes/tecnologia/camera-trap.jpg" alt="Cámara trampa en la naturaleza" loading="lazy">
+                    <span class="innovacion__caption">Registro continuo en áreas silvestres protegidas.</span>
+                </div>
+            </div>
+
+            <!-- 3. DATOS -->
+            <div class="innovacion__bloque-editorial asimetrico-1">
+                <div class="innovacion__media">
+                    <img src="assets/imagenes/tecnologia/monitoreo-ia.jpeg" alt="Análisis de datos mediante inteligencia artificial" loading="lazy">
+                    <span class="innovacion__caption">Clasificación automatizada de millones de registros visuales mediante plataformas como <a href="https://www.wildlifeinsights.org/" target="_blank" rel="noopener">Wildlife Insights</a> y <a href="https://research.google/blog/where-wild-things-roam-identifying-wildlife-with-speciesnet/" target="_blank" rel="noopener">SpeciesNet</a>.</span>
+                </div>
+                <div class="innovacion__texto">
+                    <span class="innovacion__etapa">03 / Datos</span>
+                    <h3 class="editorial__subtitulo-interno">Inteligencia artificial aplicada</h3>
+                    <p class="editorial__texto">Ante millones de fotografías capturadas, los algoritmos de reconocimiento de patrones procesan y clasifican especies en segundos. Esto transforma volúmenes masivos de datos crudos en información útil para los planes de conservación.</p>
+                </div>
+            </div>
+
+            <!-- 4. GENÉTICA -->
+            <div class="innovacion__bloque-editorial asimetrico-2 inversion">
+                <div class="innovacion__texto">
+                    <span class="innovacion__etapa">04 / Genética</span>
+                    <h3 class="editorial__subtitulo-interno">ADN ambiental (eDNA)</h3>
+                    <p class="editorial__texto">Los organismos dejan rastros invisibles de su paso: fragmentos de piel, moco o excreta en el agua, el suelo o el aire. El análisis de ADN ambiental permite detectar la presencia de especies ultra-esquivas o acuáticas sin necesidad de observarlas ni capturarlas directamente, basándose en directrices de la <a href="https://iucn.org/resources/issues-brief/environmental-dna" target="_blank" rel="noopener">UICN</a>.</p>
+                </div>
+                <div class="innovacion__media">
+                    <img src="assets/imagenes/tecnologia/edna.jpeg" alt="Muestreo y análisis de ADN ambiental" loading="lazy">
+                    <span class="innovacion__caption">Detección de biodiversidad a partir de muestras mínimas de entorno.</span>
+                </div>
+            </div>
+
+            <!-- 5. RASTREO -->
+            <div class="innovacion__bloque-editorial asimetrico-1">
+                <div class="innovacion__media">
+                    <img src="assets/imagenes/tecnologia/seguimiento-gps.jpeg" alt="Seguimiento mediante telemetría y GPS" loading="lazy">
+                    <span class="innovacion__caption">Telemetría satelital para comprender corredores biológicos.</span>
+                </div>
+                <div class="innovacion__texto">
+                    <span class="innovacion__etapa">05 / Movimiento</span>
+                    <h3 class="editorial__subtitulo-interno">Seguimiento y telemetría</h3>
+                    <p class="editorial__texto">Los collares GPS y sensores de alta precisión permiten conocer las rutas migratorias y los patrones de desplazamiento de animales amenazados, ayudando a mitigar conflictos con zonas urbanas y diseñar corredores protegidos eficaces.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CASO CENTRAL: WILLA -->
+        <div class="innovacion__caso-willa">
+            <div class="willa__header">
+                <span class="editorial__subtitulo">CASO DE ESTUDIO</span>
+                <h3 class="editorial__subtitulo-interno">El rescate genético y el legado de Willa</h3>
+                <p class="willa__bajada">La historia del hurón de patas negras (<em>Mustela nigripes</em>) demuestra cómo la biotecnología moderna puede reescribir el margen de supervivencia de una especie al borde del colapso.</p>
+            </div>
+
+            <div class="willa__contenedor-principal">
+                <div class="willa__imagen-col">
+                    <img src="assets/imagenes/tecnologia/willa.jpg" alt="Hurón de patas negras" loading="lazy">
+                    <blockquote class="willa__cita">
+                        "Una célula preservada durante décadas volvió a formar parte del futuro de una especie."
+                    </blockquote>
+                </div>
+
+                <div class="willa__timeline">
+                    <div class="timeline__item">
+                        <span class="timeline__anio">1988</span>
+                        <p>Muere <strong>Willa</strong>. Antes de su deceso, sus tejidos fueron preservados de forma criogénica y almacenados en el <em>Frozen Zoo</em>.</p>
+                    </div>
+                    <div class="timeline__item">
+                        <span class="timeline__anio">2020</span>
+                        <p>Nace <strong>Elizabeth Ann</strong>, el primer hurón de patas negras clonado a partir del material genético de Willa, impulsado por organizaciones como <a href="https://reviverestore.org/projects/black-footed-ferret/" target="_blank" rel="noopener">Revive & Restore</a> y el <a href="https://www.fws.gov/press-release/2024-04/innovative-cloning-advancements-black-footed-ferret-conservation" target="_blank" rel="noopener">U.S. Fish & Wildlife Service</a>.</p>
+                    </div>
+                    <div class="timeline__item">
+                        <span class="timeline__anio">2024</span>
+                        <p>Nacen <strong>Antonia</strong> y <strong>Noreen</strong>, nuevas descendientes clonadas que amplían la base de diversidad genética viable.</p>
+                    </div>
+                    <div class="timeline__item">
+                        <span class="timeline__anio">2024</span>
+                        <p>Antonia alcanza la madurez y se reproduce exitosamente, dando origen a nuevas crías en un entorno controlado.</p>
+                    </div>
+                    <div class="timeline__item">
+                        <span class="timeline__anio">2025</span>
+                        <p>Continúan naciendo nuevas camadas, confirmando que la recuperación genética ya forma parte activa de los programas de reproducción institucionalizados del <a href="https://www.nationalzoo.si.edu/news/new-kits-born-black-footed-ferret-cloning-research" target="_blank" rel="noopener">Smithsonian National Zoo</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="willa__nota-aclaracion">
+                <p><strong>Nota técnica:</strong> La clonación no se plantea como una solución mágica ni como un reemplazo de la conservación de hábitats; su verdadero valor radica en recuperar diversidad genética que de otro modo se habría perdido irremediablemente fuera de la población moderna.</p>
+            </div>
+        </div>
+
+        <!-- TRANSICIÓN A LAS PERSONAS -->
+        <div class="innovacion__personas-seccion">
+            <div class="personas__frase-destacada">
+                <h3 class="editorial__subtitulo-interno">"PERO LA TECNOLOGÍA NO TRABAJA SOLA."</h3>
+            </div>
+
+            <div class="personas__grid-editorial">
+                <div class="personas__imagen">
+                    <img src="assets/imagenes/tecnologia/cientificos.jpg" alt="Científico en terreno trabajando en conservación" loading="lazy">
+                    <span class="innovacion__caption">Trabajo de campo en áreas protegidas.</span>
+                </div>
+                <div class="personas__texto">
+                    <p class="editorial__texto">Una cámara trampa necesita a alguien que la instale en medio de la espesura; una muestra de eDNA requiere ser recolectada bajo estrictos protocolos; un algoritmo precisa validación empírica y los datos geográficos exigen criterio ecológico.</p>
+                    <p class="editorial__texto">La tecnología amplifica nuestras capacidades de observación, pero jamás sustituye el conocimiento profundo del territorio, la sensibilidad científica ni el compromiso humano.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CIERRE CONCEPTUAL -->
+        <div class="innovacion__cierre">
+            <div class="cierre__contenido">
+                <p class="cierre__frase-principal">Cada especie deja una huella.</p>
+                <p class="cierre__frase-secundaria">Nuestra tarea es aprender a encontrarla antes de que desaparezca.</p>
+            </div>
+        </div>
+
     </section>
 
     <!-- SECCION REFLEXION -->
@@ -311,7 +462,7 @@
         <div class="seccion-vacia__contenido">
             <span class="editorial__subtitulo">CIERRE</span>
             <h2 class="editorial__titulo">Reflexión</h2>
-            <p class="editorial__texto">chau.</p>
+            <p class="editorial__texto">chau1.</p>
         </div>
     </section>
 

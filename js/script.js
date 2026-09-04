@@ -208,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 tarjeta.classList.add('pos-izquierda-2');
             }
 
-            // boton de acción para abrir enlace externo (Red List)
             const botonAccion = tarjeta.querySelector('.tarjeta__boton-accion');
             if (botonAccion) {
                 const datosEsp = especies[tarjetaIndex];
@@ -270,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-// =================================================================== */
+    // =================================================================== */
     // 7. SLIDER DINAMICO DE ESPECIES EN LA SECCION CRISIS (10 TARJETAS)
     // =================================================================== */
     const especiesCrisis = [
@@ -422,33 +421,36 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 
-    // =================================================================== */
+// =================================================================== */
     // 9. OBSERVER PARA ACTUALIZAR EL MENU ACTIVO SEGUN EL SCROLL
     // =================================================================== */
-    const secciones = document.querySelectorAll('.seccion-observada, main, section');
+    const seccionesPrincipales = document.querySelectorAll('main[id], section[id]');
     const enlacesMenu = document.querySelectorAll('.header__capsula-menu .navegacion__enlace');
 
-    if (secciones.length > 0 && enlacesMenu.length > 0) {
+    if (seccionesPrincipales.length > 0 && enlacesMenu.length > 0) {
         const observerMenu = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
+                // Solo actuamos sobre la sección que está cruzando el umbral de visibilidad
                 if (entry.isIntersecting) {
                     const idActual = entry.target.getAttribute('id');
                     
                     enlacesMenu.forEach(enlace => {
-                        enlace.classList.remove('activo');
                         const href = enlace.getAttribute('href').replace('#', '');
                         if (href === idActual) {
                             enlace.classList.add('activo');
+                        } else {
+                            enlace.classList.remove('activo');
                         }
                     });
                 }
             });
         }, { 
-            threshold: 0.2,
-            rootMargin: "0px 0px -40% 0px"
+            // Margen ajustado para crear una "franja de lectura" central muy precisa en la pantalla
+            rootMargin: "-20% 0px -60% 0px",
+            threshold: 0 
         });
 
-        secciones.forEach(seccion => observerMenu.observe(seccion));
+        seccionesPrincipales.forEach(seccion => observerMenu.observe(seccion));
     }
 
 
@@ -545,6 +547,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
             </div>
         `).join('');
+    }
+
+
+    // =================================================================== */
+    // 11. ANIMACIÓN EDITORIAL AL SCROLL PARA EL SATÉLITE (INNOVACIÓN)
+    // =================================================================== */
+    const sateliteVisual = document.getElementById('satelite-visual');
+    const seccionInnovacion = document.getElementById('innovacion');
+
+    if (sateliteVisual && seccionInnovacion) {
+        const mediaQueryReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        if (!mediaQueryReducedMotion.matches) {
+            window.addEventListener('scroll', () => {
+                const rect = seccionInnovacion.getBoundingClientRect();
+                const ventanaAlto = window.innerHeight;
+
+                if (rect.top <= ventanaAlto && rect.bottom >= 0) {
+                    const progreso = (ventanaAlto - rect.top) / (ventanaAlto + rect.height);
+                    const desplazamientoY = (progreso - 0.5) * 40;
+                    const rotacion = (progreso - 0.5) * 6;
+
+                    sateliteVisual.style.transform = `translateY(${desplazamientoY}px) rotate(${rotacion}deg)`;
+                }
+            }, { passive: true });
+        }
     }
 
 });

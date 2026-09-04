@@ -296,7 +296,6 @@ header::after { content: ""; display: block; width: 280px; }
 .editorial__texto-destacado { font-size: 20px; line-height: 1.5; color: rgba(255, 255, 255, 0.9); margin: 0 0 24px 0; font-weight: 300; }
 .editorial__texto { font-size: 16px; line-height: 1.7; color: rgba(255, 255, 255, 0.45); margin: 0; }
 
-/* TEXTO CON COLOR DINÁMICO DE BRANDING */
 .texto-branding {
     color: var(--color-branding);
     transition: color 0.6s ease-in-out;
@@ -328,15 +327,9 @@ header::after { content: ""; display: block; width: 280px; }
 .especie-tarjeta-mini__contenido { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
 .especie-tarjeta-mini__contenido h4 { margin: 0 0 8px 0; font-size: 16px; color: white; font-family: system-ui, -apple-system, sans-serif; }
 .especie-tarjeta-mini__contenido p { margin: 0; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, 0.45); }
-.especie-tarjeta-mini__img img.posicion-gorila {
-    object-position: 50% 25%; /* Mueve el encuadre */
-}
-.especie-tarjeta-mini__img img.posicion-axolote {
-    object-position: 50% 25%; 
-}
-.especie-tarjeta-mini__img img.posicion-oso {
-    object-position: 50% 60%; 
-}
+.especie-tarjeta-mini__img img.posicion-gorila { object-position: 50% 25%; }
+.especie-tarjeta-mini__img img.posicion-axolote { object-position: 50% 25%; }
+.especie-tarjeta-mini__img img.posicion-oso { object-position: 50% 60%; }
 
 .crisis__slider-btn {
     position: absolute; top: 50%; transform: translateY(-50%);
@@ -456,6 +449,7 @@ header::after { content: ""; display: block; width: 280px; }
 .crisis__seccion-causas { margin-bottom: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .crisis__puente-uruguay { background: rgba(255, 255, 255, 0.015); border-left: 3px solid var(--color-branding); padding: 24px 32px; border-radius: 0 16px 16px 0; margin-top: 40px; }
 
+
 /* =================================================================== */
 /* SECCION URUGUAY (COLLAGE ASIMÉTRICO) */
 /* =================================================================== */
@@ -527,7 +521,6 @@ header::after { content: ""; display: block; width: 280px; }
     color: rgba(255, 255, 255, 0.45);
 }
 
-/* Efecto collage asimétrico en pantallas grandes */
 @media (min-width: 900px) {
     .collage-uruguay {
         grid-template-columns: repeat(3, 1fr);
@@ -559,6 +552,273 @@ header::after { content: ""; display: block; width: 280px; }
     }
 }
 
+
+/* =================================================================== */
+/* ESTILOS DE LA SECCIÓN: INNOVACIÓN Y TECNOLOGÍA (REUTILIZANDO CLASES) */
+/* =================================================================== */
+
+.seccion-innovacion {
+    padding: 6rem 5% 4rem;
+    background-color: #0b0f0d;
+    color: #e0e0e0;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Hero editorial de apertura */
+.innovacion__hero-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto 6rem;
+}
+
+.innovacion__satelite-contenedor {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.innovacion__satelite-img {
+    max-width: 65%;
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+    transition: transform 0.1s ease-out;
+}
+
+/* Contenedor de bloques narrativos alternados */
+.innovacion__narrativa-contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7rem;
+}
+
+.innovacion__bloque-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.innovacion__bloque-editorial.inversion {
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.innovacion__bloque-editorial.inversion .innovacion__texto {
+    order: 1;
+}
+
+.innovacion__bloque-editorial.inversion .innovacion__media {
+    order: 2;
+}
+
+.innovacion__media img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+    filter: brightness(0.9);
+}
+
+.innovacion__caption {
+    display: block;
+    font-size: 0.75rem;
+    color: #888;
+    margin-top: 0.75rem;
+    letter-spacing: 0.05rem;
+}
+
+.innovacion__caption a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.innovacion__etapa {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15rem;
+    color: var(--color-branding);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Caso Willa / Timeline */
+.innovacion__caso-willa {
+    max-width: 1100px;
+    margin: 8rem auto 0;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.willa__header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+}
+
+.willa__bajada {
+    font-size: 1.05rem;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.willa__contenedor-principal {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.willa__imagen-col img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+}
+
+.willa__cita {
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #dedede;
+    border-left: 2px solid var(--color-branding);
+    padding-left: 1rem;
+    margin: 0;
+}
+
+.willa__timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.timeline__item {
+    position: relative;
+}
+
+.timeline__item::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    background-color: var(--color-branding);
+    border-radius: 50%;
+    transform: translateX(-3.5px);
+}
+
+.timeline__anio {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    color: var(--color-branding);
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.timeline__item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #bbb;
+    margin: 0;
+}
+
+.timeline__item a, .willa__nota-aclaracion a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.willa__nota-aclaracion {
+    margin-top: 4rem;
+    padding: 1.5rem 2rem;
+    background-color: rgba(255,255,255,0.03);
+    border-left: 3px solid #666;
+    font-size: 0.9rem;
+    color: #999;
+    line-height: 1.6;
+}
+
+/* Sección Personas */
+.innovacion__personas-seccion {
+    max-width: 1100px;
+    margin: 9rem auto 0;
+}
+
+.personas__frase-destacada {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.personas__grid-editorial {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.personas__imagen img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Cierre conceptual */
+.innovacion__cierre {
+    max-width: 800px;
+    margin: 10rem auto 4rem;
+    text-align: center;
+}
+
+.cierre__frase-principal {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.cierre__frase-secundaria {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--color-branding);
+    font-weight: 300;
+}
+
+/* Responsive para tablet y móvil */
+@media (max-width: 900px) {
+    .innovacion__hero-editorial,
+    .innovacion__bloque-editorial,
+    .innovacion__bloque-editorial.inversion,
+    .willa__contenedor-principal,
+    .personas__grid-editorial {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .innovacion__bloque-editorial.inversion .innovacion__texto {
+        order: 2;
+    }
+    .innovacion__bloque-editorial.inversion .innovacion__media {
+        order: 1;
+    }
+
+    .seccion-innovacion {
+        padding: 4rem 5%;
+    }
+}
+
+
 /* =================================================================== */
                             /* SECCIONES VACIAS */
 /* =================================================================== */
@@ -570,7 +830,6 @@ header::after { content: ""; display: block; width: 280px; }
 }
 .seccion-vacia__contenido { max-width: 1100px; margin: 0 auto; width: 100%; }
 
-/* Responsividad general para pantallas medianas y pequeñas */
 @media (max-width: 1024px) {
     .especie-tarjeta-mini { flex: 0 0 calc(33.333% - 14px); }
 }
