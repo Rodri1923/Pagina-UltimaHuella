@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tarjetas = document.querySelectorAll('.hero__tarjeta-animal');
 
     // =================================================================== */
-    // 2. CONSTRUCCIÓN INICIAL DEL MENU DE ESPECIES
+    // 2. INICIALIZAR EL MENU DE ESPECIES (HERO) Y ASIGNAR EVENTOS
     // =================================================================== */
     function inicializarMenu() {
         if (!menuEspecies) return;
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 3. ACTUALIZAR POSICION DEL INDICADOR MÓVIL EN LA BARRA
+    // 3. ACTUALIZAR EL INDICADOR MOVIL DEL MENU DE ESPECIES (HERO)
     // =================================================================== */
     function actualizarIndicadorMovil() {
         if (!indicadorMovil || !menuEspecies) return;
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 4. CAMBIAR DE ESPECIE (HERO) Y CAMBIO DE COLOR DINAMICO
+    // 4. CAMBIAR LA ESPECIE ACTIVA EN EL HERO Y ACTUALIZAR EL ESTADO DEL CARRUSEL
     // =================================================================== */
     function cambiarEspecie(nuevoIndice) {
         indiceActual = nuevoIndice;
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =================================================================== */
-    // 5. EVENTOS DE NAVEGACION (Hero)
+    // 5. ASIGNAR EVENTOS A LOS BOTONES DE NAVEGACION DEL CARRUSEL (HERO)
     // =================================================================== */
     if (botonSiguiente) {
         botonSiguiente.addEventListener('click', () => {
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 6. OBSERVER PARA ANIMACION DE LA SECCION CRISIS
+    // 6. OBSERVER PARA REVELAR LA SECCION DE CRISIS AL SCROLL
     // =================================================================== */
     const seccionCrisis = document.querySelector('.seccion-crisis');
     
@@ -270,88 +270,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 7. SLIDER DINAMICO DE ESPECIES EN LA SECCION CRISIS (10 TARJETAS)
+    // 7. CARRUSEL DE ESPECIES EN CRISIS (SLIDER HORIZONTAL)
     // =================================================================== */
     const especiesCrisis = [
         {
             nombre: "Elefante de Sumatra",
-            poblacion: "Aprox. 2,400 - 2,800",
+            poblacion: "≈ 2,400 - 2,800",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "Reducido a pequeños fragmentos de bosque debido a plantaciones industriales, perdiendo rutas migratorias.",
+            descripcion: "Aislado en pequeños fragmentos de bosque, pierde sus rutas de desplazamiento por la expansión de plantaciones industriales.",
             imagen: "assets/imagenes/elefante_sumatra.jpg"
         },
         {
             nombre: "Vaquita Marina",
-            poblacion: "Menos de 10",
+            poblacion: "≤ 10",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "El cetáceo más amenazado del mundo; al borde de la extinción atrapado en redes de pesca ilegal.",
+            descripcion: "El cetáceo más amenazado del mundo agoniza atrapado en redes de pesca ilegal destinadas a la captura de <a href=\"https://es.wikipedia.org/wiki/Totoaba_macdonaldi\" target=\"_blank\" style=\"text-decoration: underline; color: inherit;\">totoaba</a>.",
             imagen: "assets/imagenes/vaquita_marina.jpg"
         },
         {
             nombre: "Gorila de Montaña",
-            poblacion: "Aprox. 1,000",
+            poblacion: "> 1.000",
             tendencia: "creciendo",
             tendenciaTexto: "Creciendo",
-            descripcion: "Subsiste en poblaciones hiper-vulnerables acorraladas por conflictos humanos y pérdida drástica de bosque.",
+            descripcion: "Una historia de recuperación: su población crece gracias a la conservación, aunque sigue amenazado por conflictos y enfermedades.",
             imagen: "assets/imagenes/gorila.jpg", claseImg: "posicion-gorila"
         },
         {
             nombre: "Tortuga Baula",
-            poblacion: "Desconocida",
+            poblacion: "≈ 20.000 – 30.000",
             tendencia: "decreciendo",
             tendenciaTexto: "En declive",
-            descripcion: "El reptil marino más grande sufre la degradación de playas de anidación y contaminación por plásticos.",
+            descripcion: "La mayor de las tortugas marinas enfrenta la pérdida de playas de anidación, la pesca incidental y la contaminación por plásticos.",
             imagen: "assets/imagenes/tortuga_baula.jpg"
         },
         {
             nombre: "Rinoceronte Negro",
-            poblacion: "Aprox. 6,400",
+            poblacion: "≈ 6.800",
             tendencia: "creciendo",
             tendenciaTexto: "Creciendo",
-            descripcion: "Víctima histórica de la caza furtiva implacable por el comercio ilegal de sus cuernos en mercados internacionales.",
+            descripcion: "Su población vuelve a crecer, pero la caza furtiva y el comercio ilegal de sus cuernos todavía amenazan su recuperación.",
             imagen: "assets/imagenes/rino_negro.jpg"
         },
         {
             nombre: "Leopardo de las Nieves",
-            poblacion: "Aprox. 4,000 - 6,500",
+            poblacion: "≈ 7.400 – 8.000",
             tendencia: "estable",
             tendenciaTexto: "Estable",
-            descripcion: "Fantasma de las cumbres asiáticas amenazado por el retroceso de su hábitat debido al cambio climático.",
+            descripcion: "Dueño de enormes territorios montañosos, pierde hábitat y presas mientras el cambio climático transforma su ecosistema.",
             imagen: "assets/imagenes/leopardo_nieves.jpg"
         },
         {
             nombre: "Pangolín de Sunda",
-            poblacion: "Crítica",
+            poblacion: "Sin estimación fiable",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "El mamífero más traficado del planeta, cazado masivamente por su carne y escamas usadas en medicina tradicional.",
+            descripcion: "Uno de los mamíferos más traficados del mundo, perseguido por el comercio ilegal de sus escamas y su carne.",
             imagen: "assets/imagenes/pangolin.jpg"
         },
         {
             nombre: "Axolote Mexicano",
-            poblacion: "Extremadamente baja",
+            poblacion: "< 1.000",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "Anfibio endémico en peligro crítico por la severa contaminación y urbanización descontrolada de los canales de Xochimilco.",
+            descripcion: "Confinado a los canales de Xochimilco, sobrevive entre aguas contaminadas y un hábitat cada vez más reducido.",
             imagen: "assets/imagenes/axolote.jpg", claseImg: "posicion-axolote"
         },
         {
             nombre: "Oso Polar",
-            poblacion: "Aprox. 22,000 - 31,000",
+            poblacion: "≈ 22.000 – 31.000",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "Afectado gravemente por el deshielo ártico, lo que reduce drásticamente su plataforma de caza para alimentarse.",
+            descripcion: "Depende del hielo marino para cazar; su desaparición obliga a recorrer distancias cada vez mayores en busca de alimento.",
             imagen: "assets/imagenes/oso_polar.jpg",
             claseImg: "posicion-oso"
         },
         {
             nombre: "Panda Rojo",
-            poblacion: "Menos de 10,000",
+            poblacion: "< 10.000",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
-            descripcion: "Habitante de los bosques templados del Himalaya, amenazado por la deforestación y la fragmentación de su hábitat.",
+            descripcion: "Aislado en bosques montañosos del Himalaya, pierde su hábitat por la deforestación y la fragmentación del bosque.",
             imagen: "assets/imagenes/panda_rojo.jpg"
         }
     ];
@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h4>${esp.nombre}</h4>
                     <p>${esp.descripcion}</p>
                     <div class="tarjeta-mini__meta">
-                        <span class="tarjeta-mini__poblacion">población: ${esp.poblacion}</span>
+                        <span class="tarjeta-mini__poblacion">Población: ${esp.poblacion}</span>
                         <span class="hero__tendencia-poblacion ${esp.tendencia}">
                             <span class="tendencia__texto">(${esp.tendenciaTexto})</span>
                         </span>
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 8. FUNCION PARA REVELAR LA IMAGEN BLUREADA DE CAZADORES  
+    // 8. FUNCION PARA REVELAR LA IMAGEN DE LA TARJETA BLUREADA EN CRISIS
     // =================================================================== */
     window.revelarImagen = function() {
         const tarjetaBlureada = document.querySelector('.crisis__tarjeta-foto--blureada');
@@ -422,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // =================================================================== */
-    // 9. OBSERVER PARA ACTUALIZAR EL MENU ACTIVO SEGUN EL SCROLL
+    // 9. ACTUALIZAR EL MENU DE NAVEGACION SEGUN LA SECCION VISIBLE EN PANTALLA
     // =================================================================== */
     const seccionesPrincipales = document.querySelectorAll('main[id], section[id]');
     const enlacesMenu = document.querySelectorAll('.header__capsula-menu .navegacion__enlace');
@@ -455,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 10. COLLAGE DINAMICO DE LA SECCION URUGUAY (7 ESPECIES)
+    // 10. INYECCION DINAMICA DE ESPECIES URUGUAYAS EN COLLAGE
     // =================================================================== */
     const especiesUruguay = [
         {
@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // =================================================================== */
-    // 11. ANIMACIÓN EDITORIAL AL SCROLL PARA EL SATÉLITE (INNOVACIÓN)
+    // 11. ANIMACION DEL SATELITE EN LA SECCION DE INNOVACION AL SCROLL
     // =================================================================== */
     const sateliteVisual = document.getElementById('satelite-visual');
     const seccionInnovacion = document.getElementById('innovacion');
