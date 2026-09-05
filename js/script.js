@@ -8,14 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
             nombre: "Tigre de Sumatra",
             cientifico: "Panthera tigris sondaica",
             region: "Sumatra, Indonesia",
-            poblacion: "Aprox. 2608 - 3905",
+            poblacion: "Menos de 400 individuos maduros",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             estadoTexto: "En Peligro Crítico",
-            nivelEstado: 5,
-            descripcion: "La subespecie de tigre más pequeña, acorralada por la deforestación masiva y la caza furtiva implacable en los bosques tropicales.",
+            nivelEstado: 6,
+            descripcion: "Ágil, sigiloso y solitario, el tigre de Sumatra es un depredador perfectamente adaptado a la selva. La deforestación, la caza furtiva y la pérdida de presas reducen cada vez más su territorio.",
             fondo: "assets/backgrounds/fondo-tigre.jpeg",
-            color: "#FF6A00",
+            color: "#E85D04",
             enlaceRedList: "https://www.iucnredlist.org/species/15955/214862019"
         },
         {
@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendenciaTexto: "Creciendo lentamente",
             estadoTexto: "En Peligro",
             nivelEstado: 5,
-            descripcion: "El animal más grande que jamás ha vivido en la Tierra. Aunque la caza comercial cesó, enfrenta amenazas modernas como colisiones con barcos y ruido submarino.",
+            descripcion: "Gigante de los océanos, la ballena azul se alimenta filtrando diminutos organismos del agua. Tras sobrevivir a la caza industrial, hoy enfrenta colisiones con barcos, contaminación acústica y cambios en la disponibilidad de alimento.",
             fondo: "assets/backgrounds/fondo-ballena.jpeg",
             color: "#00A8FF",
             enlaceRedList: "https://www.iucnredlist.org/species/2477/156923585"
@@ -43,22 +43,22 @@ document.addEventListener('DOMContentLoaded', () => {
             nivelEstado: 5,
             descripcion: "El mamífero grande más amenazado del planeta. Toda su población mundial sobrevive en un único parque nacional cercado por volcanes.",
             fondo: "assets/backgrounds/fondo-rinoceronte.jpeg",
-            color: "#2ECC71",
+            color: "#fad179",
             enlaceRedList: "https://www.iucnredlist.org/species/4185/45813880"
         },
         {
             nombre: "Orangután de Borneo",
             cientifico: "Pongo pygmaeus",
             region: "Borneo, Sudeste Asiático",
-            poblacion: "< 104.700",
+            poblacion: "Aprox. 104.700",
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             estadoTexto: "En Peligro Crítico",
-            nivelEstado: 5,
-            descripcion: "Primate de gran inteligencia cuya selva nativa es talada de forma sistemática para la agroindustria y la producción masiva de aceite de palma.",
+            nivelEstado: 6,
+            descripcion: "Inteligente, solitario y perfectamente adaptado a la vida en los árboles, el orangután de Borneo depende de bosques que desaparecen a gran velocidad. La tala, la agricultura y la caza reducen su hábitat y fragmentan sus poblaciones.",
             fondo: "assets/backgrounds/fondo-orangutan.jpeg",
-            color: "#E67E22",
-            enlaceRedList: "https://www.wwf.es/nuestro_trabajo/especies_y_habitats/orangutan/"
+            color: "#2ECC71",
+            enlaceRedList: "https://www.iucnredlist.org/species/17975/123809220?utm_source=chatgpt.com"
         },
         {
             nombre: "Águila Harpía",
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendenciaTexto: "Decreciendo",
             estadoTexto: "Casi Amenazado",
             nivelEstado: 2,
-            descripcion: "Una de las águilas más grandes y poderosas del mundo. Requiere vastas extensiones de selva virgen intacta para poder cazar y anidar.",
+            descripcion: "Depredador dominante de las selvas tropicales, el águila harpía necesita grandes extensiones de bosque para cazar y reproducirse. La deforestación y la fragmentación del hábitat reducen sus territorios y pueden impedir que sus crías sobrevivan.",
             fondo: "assets/backgrounds/fondo-aguila.jpeg",
             color: "#F1C40F",
             enlaceRedList: "https://www.iucnredlist.org/species/22695998/197957213"

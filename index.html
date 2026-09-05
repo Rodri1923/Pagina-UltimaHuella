@@ -41,45 +41,8 @@
             <!-- COLUMNA IZQUIERDA: TEXTO DINAMICO -->
             <div class="hero__columna-texto">
                 <div class="hero__ventana-texto">
-                    <div id="pista-texto" class="hero__pista-texto">
-                        <div class="hero__contenido-texto">
-                            <span class="hero__nombre-cientifico">Panthera tigris sondaica</span>
-                            <h1>Tigre de Sumatra</h1>
-                            <p class="hero__descripcion">Es la subespecie de tigre más pequeña y oscura que queda. Sobrevive en parches aislados de selva densa en Indonesia, acorralado por la industria del aceite de palma.</p>
-                            
-                            <div class="hero__datos">
-                                <div class="hero__dato">
-                                    <span class="hero__dato-etiqueta">REGION</span>
-                                    <span class="hero__dato-valor">Isla de Sumatra</span>
-                                </div>
-                                <div class="hero__dato">
-                                    <span class="hero__dato-etiqueta">POBLACION</span>
-                                    <span class="hero__dato-valor">≈ 400 individuos</span>
-                                    <span class="hero__tendencia-poblacion decreciendo">
-                                        <span class="tendencia__icono">&rarr;</span> <span class="tendencia__texto">Decreciendo</span>
-                                    </span>
-                                </div>
-                            </div>
-
-                            <div class="hero__estado-fila">
-                                <div class="hero__estado">
-                                    <span class="hero__estado-etiqueta">ESTADO DE CONSERVACION (UICN)</span>
-                                    <div class="hero__estado-barras">
-                                        <span class="estado__barra nivel-0"></span>
-                                        <span class="estado__barra nivel-1"></span>
-                                        <span class="estado__barra nivel-2"></span>
-                                        <span class="estado__barra nivel-3"></span>
-                                        <span class="estado__barra nivel-4"></span>
-                                        <span class="estado__barra nivel-5 activo"></span>
-                                        <span class="estado__barra nivel-6"></span>
-                                        <span class="estado__barra nivel-7"></span>
-                                        <span class="estado__barra nivel-8"></span>
-                                    </div>
-                                    <span class="hero__estado-categoria">EN PELIGRO CRITICO</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- js escribe el contenido -->
+                    <div id="pista-texto" class="hero__pista-texto"></div>
                 </div>
 
                 <!-- BARRA DE SELECCION INFERIOR -->
@@ -96,10 +59,10 @@
                     <!-- Tarjeta 0: Tigre -->
                     <div class="hero__tarjeta-animal pos-centro" data-index="0">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/tigre.jpg" alt="Tigre de Sumatra">
+                            <img src="assets/imagenes/hero/tigre.jpg" alt="Tigre de Sumatra">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Especie protegida bajo monitoreo internacional constante.</p>
+                            <p>Una máquina de cazar: puede cargar una presa de hasta el doble de su peso y subirla a un árbol.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -107,10 +70,10 @@
                     <!-- Tarjeta 1: Ballena Azul -->
                     <div class="hero__tarjeta-animal pos-derecha-1" data-index="1">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/ballena.jpeg" alt="Ballena Azul">
+                            <img src="assets/imagenes/hero/ballena.jpeg" alt="Ballena Azul">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Gigante de los oceanos en ruta lenta de recuperacion.</p>
+                            <p>El animal más grande que jamás existió: su corazón puede pesar tanto como un automóvil.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -118,10 +81,10 @@
                     <!-- Tarjeta 2: Rinoceronte Blanco -->
                     <div class="hero__tarjeta-animal pos-derecha-2" data-index="2">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/rinoceronte.jpg" alt="Rinoceronte Blanco">
+                            <img src="assets/imagenes/hero/rinoceronte.jpg" alt="Rinoceronte Blanco">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>El mamifero mas amenazado confinado en una reserva.</p>
+                            <p>Alimentándose solo de pasto, puede superar las 2 toneladas y correr a más de 40 km/h.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -129,10 +92,10 @@
                     <!-- Tarjeta 3: Orangutan de Borneo -->
                     <div class="hero__tarjeta-animal pos-izquierda-2" data-index="3">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/orangutan.jpg" alt="Orangutan de Borneo">
+                            <img src="assets/imagenes/hero/orangutan.jpg" alt="Orangutan de Borneo">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Primate sabio afectado severamente por la tala.</p>
+                            <p>Comparte cerca del 97 % de su ADN con nosotros y puede usar herramientas para conseguir alimento.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -140,10 +103,10 @@
                     <!-- Tarjeta 4: Aguila Arpia -->
                     <div class="hero__tarjeta-animal pos-izquierda-1" data-index="4">
                         <div class="tarjeta__animal-img">
-                            <img src="assets/imagenes/aguila.jpg" alt="Aguila Arpia">
+                            <img src="assets/imagenes/hero/aguila.jpg" alt="Aguila Arpia">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Majestuosa rapaz de los bosques tropicales humedos.</p>
+                            <p>Con garras de hasta 10 cm, puede atrapar monos y perezosos entre las copas de la selva.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
