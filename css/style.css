@@ -449,7 +449,7 @@ header::after { content: ""; display: block; width: 280px; }
 .crisis__seccion-causas { margin-bottom: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .crisis__puente-uruguay { background: rgba(255, 255, 255, 0.015); border-left: 3px solid var(--color-branding); padding: 24px 32px; border-radius: 0 16px 16px 0; margin-top: 40px; }
 
-/* Bloque "amenazas": texto + columna de 3 imágenes (antes con estilos inline repetidos) */
+/* Bloque "amenazas": texto + columna de 3 imágenes */
 .editorial__grid-amenazas { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; margin-bottom: 40px; }
 .crisis__columna-imagenes { display: flex; flex-direction: column; gap: 8px; }
 .editorial__tarjeta-imagen { overflow: hidden; border-radius: 8px; }
@@ -481,10 +481,7 @@ header::after { content: ""; display: block; width: 280px; }
 .collage-uruguay {
     display: grid;
 
-    /*
-     * Composición principal:
-     * 5 columnas × 4 filas
-     */
+    /* Composición: 5 columnas x 4 filas */
     grid-template-columns: repeat(5, minmax(0, 1fr));
     grid-template-rows: repeat(4, 215px);
 
@@ -533,10 +530,7 @@ header::after { content: ""; display: block; width: 280px; }
     box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.28);
 
-    /*
-     * NO transform.
-     * La tarjeta no se mueve ni invade a las demás.
-     */
+    /* Sin transform: la tarjeta no debe invadir a las vecinas */
 }
 
 
@@ -582,19 +576,13 @@ header::after { content: ""; display: block; width: 280px; }
 /* TAMAÑOS DE TARJETA */
 /* =================================================================== */
 
-/*
- * MEDIANA
- * Es la tarjeta más pequeña.
- */
+/* Mediana: la tarjeta más chica */
 .tarjeta-collage--mediana .tarjeta-collage__img {
     height: 92px;
 }
 
 
-/*
- * ANCHA
- * Ocupa 2 columnas.
- */
+/* Ancha: ocupa 2 columnas */
 .tarjeta-collage--ancha {
     flex-direction: row;
 }
@@ -613,19 +601,13 @@ header::after { content: ""; display: block; width: 280px; }
 }
 
 
-/*
- * ALTA
- * Ocupa 2 filas.
- */
+/* Alta: ocupa 2 filas */
 .tarjeta-collage--alta .tarjeta-collage__img {
     height: 190px;
 }
 
 
-/*
- * GRANDE
- * Ocupa 2 columnas × 2 filas.
- */
+/* Grande: ocupa 2 columnas x 2 filas */
 .tarjeta-collage--grande .tarjeta-collage__img {
     height: 270px;
 }
@@ -709,6 +691,13 @@ header::after { content: ""; display: block; width: 280px; }
     line-height: 1.3;
 
     color: rgba(255, 255, 255, 0.5);
+
+    /* Nunca debe pasar a una 2da línea y robarle alto a la descripción */
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
@@ -739,7 +728,7 @@ header::after { content: ""; display: block; width: 280px; }
     font-size: 14px;
     line-height: 1.55;
 
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 3;
 }
 
 
@@ -772,7 +761,7 @@ header::after { content: ""; display: block; width: 280px; }
     font-size: 12.5px;
     line-height: 1.45;
 
-    -webkit-line-clamp: 4;
+    -webkit-line-clamp: 6;
 }
 
 
@@ -786,15 +775,31 @@ header::after { content: ""; display: block; width: 280px; }
     gap: 6px;
 }
 
+/* Título: nunca se achica ni salta de línea, así no le roba alto a la descripción */
 .tarjeta-collage--mediana .tarjeta-collage__contenido h4 {
     font-size: 16px;
+
+    flex-shrink: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+/* Descripción: alto fijo (no elástico) para que el corte sea siempre limpio */
 .tarjeta-collage--mediana .tarjeta-collage__contenido p {
     font-size: 12.5px;
     line-height: 1.45;
 
+    flex-shrink: 0;
+    max-height: calc(1.45em * 3);
+
     -webkit-line-clamp: 3;
+}
+
+/* No hay espacio real para la fila de población/tendencia en esta tarjeta */
+.tarjeta-collage--mediana .tarjeta-mini__meta {
+    display: none;
 }
 
 
@@ -896,24 +901,6 @@ header::after { content: ""; display: block; width: 280px; }
     opacity: 1;
 
     transform: scaleX(1);
-}
-
-
-/* =================================================================== */
-/* DESKTOP */
-/* =================================================================== */
-
-@media (min-width: 900px) {
-
-    .collage-uruguay {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-
-        grid-template-rows:
-            repeat(4, 215px);
-
-        gap: 16px;
-    }
-
 }
 
 
@@ -1171,29 +1158,6 @@ header::after { content: ""; display: block; width: 280px; }
     font-weight: 300;
 }
 
-/* Responsive para tablet y móvil */
-@media (max-width: 900px) {
-    .innovacion__hero-editorial,
-    .innovacion__bloque-editorial,
-    .innovacion__bloque-editorial.inversion,
-    .willa__contenedor-principal,
-    .personas__grid-editorial {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .innovacion__bloque-editorial.inversion .innovacion__texto {
-        order: 2;
-    }
-    .innovacion__bloque-editorial.inversion .innovacion__media {
-        order: 1;
-    }
-
-    .seccion-innovacion {
-        padding: 4rem 5%;
-    }
-}
-
 /* =================================================================== */
 /* SECCIÓN REFLEXIÓN - ESTILOS EDITORIALES INTEGRADOS                   */
 /* =================================================================== */
@@ -1435,32 +1399,6 @@ header::after { content: ""; display: block; width: 280px; }
     text-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* Responsive para Mobile y Tablets */
-@media (max-width: 900px) {
-    .reflexion__grid-caminos {
-        grid-template-columns: 1fr;
-    }
-    
-    .reflexion__grid-grupos {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .reflexion__grid-grupos {
-        grid-template-columns: 1fr;
-    }
-    
-    .reflexion__escalas-flujo {
-        flex-direction: column;
-        gap: 8px;
-    }
-    
-    .escala__flecha {
-        transform: rotate(90deg);
-    }
-}
-
 /* Soporte para preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
     .reflexion__columna {
@@ -1592,14 +1530,6 @@ header::after { content: ""; display: block; width: 280px; }
     letter-spacing: 0.5px;
 }
 
-/* Responsive para Mobile y Tablets */
-@media (max-width: 768px) {
-    .footer__contenedor {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-}
-
 /* Fila horizontal para las 3 fotos decorativas debajo del texto */
 .editorial__fila-fotos-decorativas {
     display: grid;
@@ -1618,16 +1548,4 @@ header::after { content: ""; display: block; width: 280px; }
     opacity: 0.65;
     filter: grayscale(20%);
     border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Adaptabilidad para celulares */
-@media (max-width: 768px) {
-    .editorial__fila-fotos-decorativas {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-    
-    .editorial__foto-decorativa {
-        height: 180px;
-    }
 }
