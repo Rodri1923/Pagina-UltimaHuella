@@ -458,96 +458,203 @@ document.addEventListener('DOMContentLoaded', () => {
     // 10. INYECCION DINAMICA DE ESPECIES URUGUAYAS EN COLLAGE
     // =================================================================== */
     const especiesUruguay = [
-        {
-            nombre: "Margay",
-            poblacion: "Baja (Estimación local)",
-            tendencia: "decreciendo",
-            tendenciaTexto: "Decreciendo",
-            descripcion: "Leopardus wiedii - Pequeño felino arborícola amenazado por la pérdida de montes nativos.",
-            imagen: "assets/imagenes/margay.jpg",
-            tamano: "mediano",
-            posicion: "center 17%"
-        },
-        {
-            nombre: "Venado de Campo",
-            poblacion: "Aprox. 1,000 - 1,500",
-            tendencia: "creciendo",
-            tendenciaTexto: "Creciendo",
-            descripcion: "Ozotoceros bezoarticus - Emblema de las pampas uruguayas, hoy protegido en áreas reducidas.",
-            imagen: "assets/imagenes/venado_campo.jpg",
-            tamano: "grande",
-            posicion: "center 20%"
-        },
-        {
-            nombre: "Lobito de Río",
-            poblacion: "Moderada (Vulnerable)",
-            tendencia: "estable",
-            tendenciaTexto: "Estable",
-            descripcion: "Lontra longicaudis - Mustélido acuático afectado por la alteración de arroyos y cursos de agua.",
-            imagen: "assets/imagenes/lobito_rio.jpg",
-            tamano: "pequeno"
-        },
-        {
-            nombre: "Gato de Pajonal",
-            poblacion: "Desconocida",
-            tendencia: "decreciendo",
-            tendenciaTexto: "Decreciendo",
-            descripcion: "Leopardus munoai - Felino sigiloso propio de los pastizales naturales del territorio.",
-            imagen: "assets/imagenes/gato_pajonal.jpg",
-            tamano: "mediano"
-        },
-        {
-            nombre: "Cardenal Amarillo",
-            poblacion: "En riesgo crítico",
-            tendencia: "decreciendo",
-            tendenciaTexto: "Decreciendo",
-            descripcion: "Gubernatrix cristata - Ave autóctona severamente afectada por el tráfico ilegal y la captura.",
-            imagen: "assets/imagenes/cardenal_amarillo.jpg",
-            tamano: "pequeno",
-            posicion: "center 30%"
-        },
-        {
-            nombre: "Sapito de Darwin",
-            poblacion: "Localizada y frágil",
-            tendencia: "decreciendo",
-            tendenciaTexto: "Decreciendo",
-            descripcion: "Melanophryniscus montevidensis - Anfibio nativo sensible a los cambios en los cordones dunares y humedales costeros.",
-            imagen: "assets/imagenes/sapito_darwin.jpeg",
-            tamano: "mediano"
-        },
-        {
-            nombre: "Erizo",
-            poblacion: "Desconocida",
-            tendencia: "estable",
-            tendenciaTexto: "Estable",
-            descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno de hábitos solitarios en los montes.",
-            imagen: "assets/imagenes/coendu.jpg",
-            tamano: "pequeno",
-            posicion: "center 20%"
-        }
-    ];
+    {
+        nombre: "Margay",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Leopardus wiedii - Pequeño felino arborícola afectado por la pérdida y fragmentación de los montes nativos.",
+        imagen: "assets/imagenes/margay.jpg",
+        tamano: "grande",
+        area: "1 / 1 / 3 / 3",
+        posicion: "center 17%"
+    },
 
-    const contenedorUruguay = document.getElementById('collage-uruguay');
+    {
+        nombre: "Venado de Campo",
+        poblacion: "Sin estimación fiable",
+        tendencia: "creciendo",
+        tendenciaTexto: "Creciendo",
+        descripcion: "Ozotoceros bezoarticus - Especie característica de los pastizales naturales uruguayos, protegida en poblaciones y áreas cada vez más reducidas.",
+        imagen: "assets/imagenes/venado_campo.jpg",
+        tamano: "ancha",
+        area: "1 / 3 / 2 / 5",
+        posicion: "center 20%"
+    },
 
-    if (contenedorUruguay) {
-        contenedorUruguay.innerHTML = especiesUruguay.map(esp => `
-            <div class="tarjeta-collage tarjeta-collage--${esp.tamano}">
-                <div class="tarjeta-collage__img">
-                    <img src="${esp.imagen}" alt="${esp.nombre}" style="object-position: ${esp.posicion || 'center'};" onerror="this.src='assets/imagenes/tigre.jpg'">
-                </div>
-                <div class="tarjeta-collage__contenido">
-                    <h4>${esp.nombre}</h4>
-                    <p>${esp.descripcion}</p>
-                    <div class="tarjeta-mini__meta">
-                        <span class="tarjeta-mini__poblacion">población: ${esp.poblacion}</span>
-                        <span class="hero__tendencia-poblacion ${esp.tendencia}">
-                            <span class="tendencia__texto">(${esp.tendenciaTexto})</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        `).join('');
+    {
+        nombre: "Lobito de Río",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Lontra longicaudis - Mustélido asociado a ríos, arroyos y humedales, afectado por la alteración de los cursos de agua y sus márgenes.",
+        imagen: "assets/imagenes/lobito_rio.jpg",
+        tamano: "alta",
+        area: "1 / 5 / 3 / 6"
+    },
+
+    {
+        nombre: "Gato de Pajonal",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Leopardus munoai - Pequeño felino asociado a ambientes abiertos y pastizales, afectado por la transformación y fragmentación de su hábitat.",
+        imagen: "assets/imagenes/gato_pajonal.jpg",
+        tamano: "ancha",
+        area: "2 / 3 / 3 / 5"
+    },
+
+    {
+        nombre: "Cardenal Amarillo",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Gubernatrix cristata - Ave nativa de los pastizales, gravemente afectada por la pérdida de hábitat y la captura para el tráfico ilegal.",
+        imagen: "assets/imagenes/cardenal_amarillo.jpg",
+        tamano: "alta",
+        area: "3 / 1 / 5 / 2",
+        posicion: "center 30%"
+    },
+
+    {
+        nombre: "Sapito de Darwin",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Melanophryniscus montevidensis - Anfibio nativo asociado a ambientes costeros, sensible a la transformación de dunas y humedales.",
+        imagen: "assets/imagenes/sapito_darwin.jpeg",
+        tamano: "mediana",
+        area: "3 / 2 / 4 / 3"
+    },
+
+    {
+        nombre: "Coendú",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno asociado a los montes nativos, donde encuentra refugio y alimento.",
+        imagen: "assets/imagenes/coendu.jpg",
+        tamano: "mediana",
+        area: "3 / 3 / 4 / 4",
+        posicion: "center 20%"
+    },
+
+    {
+        nombre: "Guazubirá",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Mazama gouazoubira - Pequeño ciervo de monte que depende de ambientes naturales con cobertura vegetal y corredores que permitan su desplazamiento.",
+        imagen: "assets/imagenes/guazubira.jpg",
+        tamano: "mediana",
+        area: "3 / 4 / 4 / 5",
+        posicion: "center 25%"
+    },
+
+    {
+        nombre: "Zorro Gris",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Lycalopex gymnocercus - Cánido nativo de ambientes abiertos y mosaicos de pastizales, matorrales y áreas rurales.",
+        imagen: "assets/imagenes/zorro_gris.jpg",
+        tamano: "mediana",
+        area: "3 / 5 / 4 / 6",
+        posicion: "center 30%"
+    },
+
+    {
+        nombre: "Mano Pelada",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Procyon cancrivorus - Mamífero asociado a ambientes húmedos, cursos de agua y montes ribereños.",
+        imagen: "assets/imagenes/mano_pelada.png",
+        tamano: "mediana",
+        area: "4 / 2 / 5 / 3",
+        posicion: "center 25%"
+    },
+
+    {
+        nombre: "Carpincho",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Hydrochoerus hydrochaeris - Gran roedor asociado a humedales, lagunas y cursos de agua, dependiente de ambientes acuáticos saludables.",
+        imagen: "assets/imagenes/carpincho.jpg",
+        tamano: "mediana",
+        area: "4 / 3 / 5 / 4",
+        posicion: "center 25%"
+    },
+
+    {
+        nombre: "Tatú de Rabo Molle",
+        poblacion: "Sin estimación fiable",
+        tendencia: "decreciendo",
+        tendenciaTexto: "Decreciendo",
+        descripcion: "Cabassous tatouay - Armadillo asociado a ambientes naturales, cuya presencia depende de la conservación de suelos y cobertura vegetal.",
+        imagen: "assets/imagenes/tatu_rabo_molle.jpg",
+        tamano: "mediana",
+        area: "4 / 4 / 5 / 5",
+        posicion: "center 30%"
+    },
+
+    {
+        nombre: "Coatí",
+        poblacion: "Sin estimación fiable",
+        tendencia: "estable",
+        tendenciaTexto: "Estable",
+        descripcion: "Nasua nasua - Mamífero omnívoro asociado principalmente a ambientes de monte, donde utiliza árboles y vegetación densa como refugio.",
+        imagen: "assets/imagenes/coati.jpg",
+        tamano: "mediana",
+        area: "4 / 5 / 5 / 6",
+        posicion: "center 25%"
     }
+];
+
+
+const contenedorUruguay = document.getElementById('collage-uruguay');
+
+if (contenedorUruguay) {
+    contenedorUruguay.innerHTML = especiesUruguay.map(esp => `
+        <div
+            class="tarjeta-collage tarjeta-collage--${esp.tamano}"
+            style="grid-area: ${esp.area};"
+        >
+
+            <div class="tarjeta-collage__img">
+                <img
+                    src="${esp.imagen}"
+                    alt="${esp.nombre}"
+                    style="object-position: ${esp.posicion || 'center'};"
+                    onerror="this.src='assets/imagenes/tigre.jpg'"
+                >
+            </div>
+
+            <div class="tarjeta-collage__contenido">
+
+                <h4>${esp.nombre}</h4>
+
+                <p>${esp.descripcion}</p>
+
+                <div class="tarjeta-mini__meta">
+
+                    <span class="tarjeta-mini__poblacion">
+                        Población: ${esp.poblacion}
+                    </span>
+
+                    <span class="hero__tendencia-poblacion ${esp.tendencia}">
+                        <span class="tendencia__texto">
+                            (${esp.tendenciaTexto})
+                        </span>
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+    `).join('');
+}
 
 
     // =================================================================== */

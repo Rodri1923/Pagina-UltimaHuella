@@ -206,7 +206,7 @@
             </div>
 
 <!-- CONTENEDOR PRINCIPAL DE DOS COLUMNAS -->
-<div class="editorial__grid-amenazas" style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: start; margin-bottom: 40px;">
+<div class="editorial__grid-amenazas">
     
     <!-- Columna Izquierda: Textos de causas y calentamiento global -->
     <div class="crisis__columna-texto">
@@ -228,15 +228,15 @@
     </div>
 
     <!-- Columna Derecha: Las 3 imágenes en vertical con 8px de separación -->
-    <div class="crisis__columna-imagenes" style="display: flex; flex-direction: column; gap: 8px;">
-        <div class="editorial__tarjeta-imagen" style="overflow: hidden; border-radius: 8px;">
-            <img src="assets/imagenes/sequia.jpeg" alt="Causa de la crisis ambiental" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+    <div class="crisis__columna-imagenes">
+        <div class="editorial__tarjeta-imagen">
+            <img src="assets/imagenes/sequia.jpeg" alt="Causa de la crisis ambiental">
         </div>
-        <div class="editorial__tarjeta-imagen" style="overflow: hidden; border-radius: 8px;">
-            <img src="assets/imagenes/ciannobacterias.jpeg" alt="Calentamiento global y efectos" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+        <div class="editorial__tarjeta-imagen">
+            <img src="assets/imagenes/ciannobacterias.jpeg" alt="Calentamiento global y efectos">
         </div>
-        <div class="editorial__tarjeta-imagen" style="overflow: hidden; border-radius: 8px;">
-            <img src="assets/imagenes/deforestacion.jpg" alt="Ecosistemas degradados" style="width: 100%; height: 220px; object-fit: cover; display: block;">
+        <div class="editorial__tarjeta-imagen">
+            <img src="assets/imagenes/deforestacion.jpg" alt="Ecosistemas degradados">
         </div>
     </div>
 
@@ -251,38 +251,92 @@
     </section>
 
     <!-- SECCION URUGUAY -->
-    <section id="uruguay" class="seccion-uruguay seccion-observada">
-        <div class="uruguay__contenedor">
+<section id="uruguay" class="seccion-uruguay seccion-observada">
+    <div class="uruguay__contenedor">
 
-            <div class="crisis__bloque-introduccion">
-                <span class="editorial__subtitulo">BIODIVERSIDAD AMENAZADA</span>
-                <h2 class="editorial__titulo">El latido oculto de los montes y pastizales uruguayos</h2>
-                <div class="editorial__grid">
-                    <div>
-                        <p class="editorial__texto-destacado">
-                            Detrás de la aparente calma de los paisajes rurales de Uruguay, <span class="texto-branding">la fauna nativa enfrenta un retroceso silencioso</span> impulsado por la transformación intensiva del suelo y la fragmentación de su hábitat natural, regulado de forma institucional mediante el <a href="https://www.gub.uy/ministerio-ambiente/" target="_blank" class="texto-branding" style="text-decoration: underline;">Ministerio de Ambiente</a>.
-                        </p>
-                    </div>
-                    <div>
-                        <p class="editorial__texto">
-                            El monte indígena, los humedales costeros y los pastizales abiertos albergan especies únicas que luchan por sobrevivir en fragmentos cada vez más aislados, un trabajo de preservación apoyado activamente por organizaciones como <a href="https://www.vidasilvestre.org.uy/" target="_blank" class="texto-branding" style="text-decoration: underline;">Vida Silvestre Uruguay</a>. Proteger este patrimonio biológico es vital para mantener el equilibrio ecológico de toda la región sur del continente.
-                        </p>
-                    </div>
+        <div class="crisis__bloque-introduccion">
+            <span class="editorial__subtitulo">BIODIVERSIDAD AMENAZADA</span>
+
+            <h2 class="editorial__titulo">
+                El latido oculto de los montes y pastizales uruguayos
+            </h2>
+
+            <!-- Grilla original de 2 columnas solo para los textos -->
+            <div class="editorial__grid">
+
+                <div>
+                    <p class="editorial__texto-destacado">
+                        Detrás de la aparente calma de los paisajes rurales de Uruguay,
+                        <span class="texto-branding">la fauna nativa enfrenta una presión creciente</span>
+                        debido a la transformación del territorio, la pérdida de hábitat y la
+                        fragmentación de los ecosistemas. La conservación de estos ambientes
+                        forma parte de las políticas ambientales impulsadas por el
+                        <a
+                            href="https://www.gub.uy/ministerio-ambiente/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="texto-branding"
+                            style="text-decoration: underline;"
+                        >Ministerio de Ambiente</a>.
+                    </p>
                 </div>
+
+                <div>
+                    <p class="editorial__texto">
+                        El <strong>monte indígena, los humedales costeros y los pastizales naturales</strong>
+                        albergan una diversidad de especies adaptadas a las condiciones particulares
+                        del territorio uruguayo. Sin embargo, la transformación de estos ambientes
+                        puede reducir el espacio disponible para la fauna y aislar poblaciones que
+                        antes estaban conectadas.
+                    </p>
+
+                    <p class="editorial__texto">
+                        Frente a este escenario, distintas iniciativas buscan proteger los ecosistemas
+                        y promover una convivencia más sostenible entre las actividades humanas y la
+                        biodiversidad. Entre ellas se encuentra el trabajo de organizaciones como
+                        <a
+                            href="https://www.vidasilvestre.org.uy/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="texto-branding"
+                            style="text-decoration: underline;"
+                        >Vida Silvestre Uruguay</a>.
+                        Proteger estos ambientes no significa únicamente conservar especies individuales:
+                        también implica mantener los procesos ecológicos que sostienen la vida y el
+                        equilibrio de los ecosistemas.
+                    </p>
+                </div>
+
             </div>
 
-            <span class="editorial__subtitulo">CONTEXTO LOCAL</span>
-            <h2 class="editorial__titulo">Nuestra Fauna en Riesgo (Uruguay)</h2>
-            <p class="editorial__texto" style="margin-bottom: 40px;">
-                La transformación ambiental también presiona fuertemente los ecosistemas nativos del territorio uruguayo, afectando pastizales, humedales y especies emblemáticas.
-            </p>
-            
-            <!-- CONTENEDOR DEL COLLAGE ASIMETRICO -->
-            <div class="collage-uruguay" id="collage-uruguay">
-                <!-- Se inyecta dinámicamente desde JavaScript -->
+            <!-- FOTOS DECORATIVAS HORIZONTALES (Debajo de los textos) -->
+            <div class="editorial__fila-fotos-decorativas">
+                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/campo.jpeg');" aria-label="Monte nativo uruguayo" role="img"></div>
+                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/campo2.jpeg');" aria-label="Venado de campo en un pastizal uruguayo" role="img"></div>
+                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/campo3.jpeg');" aria-label="Humedal de Laguna de Rocha, Uruguay" role="img"></div>
             </div>
+
         </div>
-    </section>
+
+        <span class="editorial__subtitulo">CONTEXTO LOCAL</span>
+
+        <h2 class="editorial__titulo">
+            Nuestra fauna en riesgo
+        </h2>
+
+        <p class="editorial__texto" style="margin-bottom: 40px;">
+            La transformación ambiental también ejerce una presión creciente sobre los ecosistemas
+            nativos del territorio uruguayo, afectando pastizales, humedales, montes y las especies
+            que dependen de ellos.
+        </p>
+
+        <!-- CONTENEDOR DEL COLLAGE ASIMÉTRICO -->
+        <div class="collage-uruguay" id="collage-uruguay">
+            <!-- Se inyecta dinámicamente desde JavaScript -->
+        </div>
+
+    </div>
+</section>
 
     <!-- SECCIÓN: INNOVACIÓN - TECNOLOGÍA Y MONITOREO -->
     <section id="tecnologia" class="seccion-innovacion seccion-observada">
@@ -626,7 +680,7 @@
                 <h3>Última Huella</h3>
                 <p>Un recorrido visual y documental por la biodiversidad amenazada, la crisis de los ecosistemas y el impacto de nuestras decisiones.</p>
                 <div class="footer__autor">
-                    <span>Desarrollado por <strong>Rodrigo</strong></span>
+                    <span>Desarrollado por <strong>Rodrigo Navone</strong></span>
                     <a href="https://github.com/Rodri1923" target="_blank" rel="noopener noreferrer" class="footer__github-link">
                         GitHub: Rodri1923 &rarr;
                     </a>
