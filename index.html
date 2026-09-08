@@ -8,12 +8,15 @@
     <!-- Fuentes de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cherry+Bomb+One&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cherry+Bomb+One&display=swap" rel="stylesheet">
 
     <!-- Hoja de Estilos -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
+    <h1 class="visualmente-oculto">Última Huella — Biodiversidad amenazada y crisis de los ecosistemas</h1>
 
     <!-- HEADER -->
     <header>
@@ -132,7 +135,7 @@
                     El planeta se encuentra en un momento de transformación profunda donde la actividad humana está alterando los hábitats naturales a una velocidad sin precedentes. Hoy en día, miles de especies enfrentan desafíos críticos para su supervivencia debido a la presión constante sobre sus hogares.
                 </p>
                 <p class="editorial__texto">
-                    Para comprender la magnitud de esta transformación respaldada por evaluaciones globales como las de la plataforma <a href="https://www.ipbes.net/global-assessment" target="_blank" class="texto-branding" style="text-decoration: underline;">IPBES</a>, podemos observar de cerca a algunas de las especies más vulnerables del mundo:
+                    Para comprender la magnitud de esta transformación respaldada por evaluaciones globales como las de la plataforma <a href="https://www.ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">IPBES</a>, podemos observar de cerca a algunas de las especies más vulnerables del mundo:
                 </p>
                 
                 <!-- CONTENEDOR DEL SLIDER DE TARJETAS -->
@@ -155,14 +158,14 @@
                 <div class="editorial__grid">
                     <div class="editorial__columna">
                         <p class="editorial__texto">
-                            Los cambios actuales no ocurren solo en tierra firme; los océanos resienten profundamente las variaciones del entorno. El <a href="https://www.noaa.gov/education/resource-collections/ocean-coastal-topics/ocean-carbon" target="_blank" class="texto-branding" style="text-decoration: underline;">fitoplancton oceánico</a>, un conjunto de organismos microscópicos invisibles a simple vista, cumple un rol fundamental al generar más de la mitad del oxígeno que respiramos y regular el carbono global. Sin embargo, el aumento de la temperatura marina altera su distribución natural.
+                            Los cambios actuales no ocurren solo en tierra firme; los océanos resienten profundamente las variaciones del entorno. El <a href="https://www.noaa.gov/education/resource-collections/ocean-coastal-topics/ocean-carbon" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">fitoplancton oceánico</a>, un conjunto de organismos microscópicos invisibles a simple vista, cumple un rol fundamental al generar más de la mitad del oxígeno que respiramos y regular el carbono global. Sin embargo, el aumento de la temperatura marina altera su distribución natural.
                         </p>
                         <p class="editorial__texto">
-                            De forma paralela, los <a href="https://coralreefwatch.noaa.gov/" target="_blank" class="texto-branding" style="text-decoration: underline;">arrecifes de coral</a> experimentan un desgaste generalizado debido al estrés térmico sostenido, afectando los refugios donde habita una cuarta parte de la vida marina y debilitando la protección natural de las costas.
+                            De forma paralela, los <a href="https://coralreefwatch.noaa.gov/" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">arrecifes de coral</a> experimentan un desgaste generalizado debido al estrés térmico sostenido, afectando los refugios donde habita una cuarta parte de la vida marina y debilitando la protección natural de las costas.
                         </p>
                         
                         <div class="crisis__imagen-estatica">
-                            <img src="assets/imagenes/ecosistema_marino_afectado.jpeg" alt="Ecosistema marino afectado">
+                            <img src="assets/imagenes/ecosistema_marino_afectado.jpeg" alt="Ecosistema marino afectado" loading="lazy">
                             <span class="crisis__leyenda-foto">Blanqueamiento de corales provocado por el aumento de la temperatura del océano, impulsado por las emisiones globales de gases de efecto invernadero.</span>
                         </div>
                     </div>
@@ -190,12 +193,12 @@
 
                 <div class="crisis__grid-fotos">
                     <div class="crisis__tarjeta-foto">
-                        <img src="assets/imagenes/koala.jpg" alt="Ecosistema afectado por la actividad humana">
+                        <img src="assets/imagenes/koala.jpg" alt="Ecosistema afectado por la actividad humana" loading="lazy">
                         <span class="crisis__leyenda-foto">Fauna silvestre intentando sobrevivir a los incendios forestales, agravados en muchas regiones por la sequía y el cambio climático.</span>
                     </div>
                     
                     <div class="crisis__tarjeta-foto crisis__tarjeta-foto--blureada">
-                        <img src="assets/imagenes/cazador.jpg" alt="Cazadores furtivos en acción" class="imagen-efecto-borroso" id="imagen-cazadores">
+                        <img src="assets/imagenes/cazador.jpg" alt="Cazadores furtivos en acción" class="imagen-efecto-borroso" id="imagen-cazadores" loading="lazy">
                         <div class="overlay-aviso">
                             <span class="aviso-texto">Contenido sensible / Caza furtiva</span>
                             <button class="boton-revelar" onclick="revelarImagen()">Mostrar imagen</button>
@@ -230,13 +233,13 @@
     <!-- Columna Derecha: Las 3 imágenes en vertical con 8px de separación -->
     <div class="crisis__columna-imagenes">
         <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/sequia.jpeg" alt="Causa de la crisis ambiental">
+            <img src="assets/imagenes/sequia.jpeg" alt="Causa de la crisis ambiental" loading="lazy">
         </div>
         <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/ciannobacterias.jpeg" alt="Calentamiento global y efectos">
+            <img src="assets/imagenes/ciannobacterias.jpeg" alt="Calentamiento global y efectos" loading="lazy">
         </div>
         <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/deforestacion.jpg" alt="Ecosistemas degradados">
+            <img src="assets/imagenes/deforestacion.jpg" alt="Ecosistemas degradados" loading="lazy">
         </div>
     </div>
 
@@ -248,6 +251,7 @@
         Esta transformación ambiental no conoce fronteras. ¿De qué manera repercute esta situación a nivel local en un territorio de campos, humedales y costas como Uruguay?
     </p>
 </div>
+        </div><!-- cierre .crisis__contenedor -->
     </section>
 
     <!-- SECCION URUGUAY -->
@@ -350,7 +354,7 @@
             </div>
             
             <div class="innovacion__satelite-contenedor">
-                <img src="assets/imagenes/tecnologia/satellite.jpg" alt="Satélite de observación ambiental" class="innovacion__satelite-img" id="satelite-visual">
+                <img src="assets/imagenes/tecnologia/satellite.jpg" alt="Satélite de observación ambiental" class="innovacion__satelite-img" id="satelite-visual" loading="lazy">
                 <div class="innovacion__satelite-onda"></div>
             </div>
         </div>
@@ -402,7 +406,7 @@
                 <div class="innovacion__texto">
                     <span class="innovacion__etapa">04 / Genética</span>
                     <h3 class="editorial__subtitulo-interno">ADN ambiental (eDNA)</h3>
-                    <p class="editorial__texto">Los organismos dejan rastros invisibles de su paso: fragmentos de piel, moco o excreta en el agua, el suelo o el aire. El análisis de ADN ambiental permite detectar la presencia de especies ultra-esquivas o acuáticas sin necesidad de observarlas ni capturarlas directamente, basándose en directrices de la <a href="https://iucn.org/resources/issues-brief/environmental-dna" target="_blank" class="texto-branding" style="text-decoration: underline;">UICN</a>.</p>
+                    <p class="editorial__texto">Los organismos dejan rastros invisibles de su paso: fragmentos de piel, moco o excreta en el agua, el suelo o el aire. El análisis de ADN ambiental permite detectar la presencia de especies ultra-esquivas o acuáticas sin necesidad de observarlas ni capturarlas directamente, basándose en directrices de la <a href="https://iucn.org/resources/issues-brief/environmental-dna" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">UICN</a>.</p>
                 </div>
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/edna.jpeg" alt="Muestreo y análisis de ADN ambiental" loading="lazy">
@@ -665,7 +669,7 @@
                     <div style="height: 60px;"></div>
 
                     <div class="reflexion__pregunta-final">
-                        <h4>¿Qué huella vas a dejar?</h4>
+                        <h3>¿Qué huella vas a dejar?</h3>
                     </div>
                 </div>
             </div>

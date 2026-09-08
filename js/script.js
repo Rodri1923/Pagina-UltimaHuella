@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
             descripcion: "Inteligente, solitario y perfectamente adaptado a la vida en los árboles, el orangután de Borneo depende de bosques que desaparecen a gran velocidad. La tala, la agricultura y la caza reducen su hábitat y fragmentan sus poblaciones.",
             fondo: "assets/backgrounds/fondo-orangutan.jpeg",
             color: "#2ECC71",
-            enlaceRedList: "https://www.iucnredlist.org/species/17975/123809220?utm_source=chatgpt.com"
+            enlaceRedList: "https://www.iucnredlist.org/species/17975/123809220"
         },
         {
             nombre: "Águila Harpía",
@@ -661,7 +661,7 @@ if (contenedorUruguay) {
     // 11. ANIMACION DEL SATELITE EN LA SECCION DE INNOVACION AL SCROLL
     // =================================================================== */
     const sateliteVisual = document.getElementById('satelite-visual');
-    const seccionInnovacion = document.getElementById('innovacion');
+    const seccionInnovacion = document.getElementById('tecnologia');
 
     if (sateliteVisual && seccionInnovacion) {
         const mediaQueryReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

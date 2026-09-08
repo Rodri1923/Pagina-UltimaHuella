@@ -3,6 +3,19 @@
 /* =================================================================== */
                         /* ESTILOS GENERALES */
 /* =================================================================== */
+
+/* Oculta contenido visualmente pero lo mantiene accesible para lectores de pantalla y buscadores (no afecta el diseño) */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 * { box-sizing: border-box; }
 body { 
   background-color: #0b0f0d; 
@@ -1413,7 +1426,7 @@ header::after { content: ""; display: block; width: 280px; }
     letter-spacing: 0.5px;
 }
 
-.reflexion__pregunta-final h4 {
+.reflexion__pregunta-final h3 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(2.5rem, 6vw, 5rem);
     color: #fff;
