@@ -191,6 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const tarjetaIndex = parseInt(tarjeta.getAttribute('data-index'));
             tarjeta.className = 'hero__tarjeta-animal';
 
+            // distancia de esta tarjeta respecto a la activa, pero "en circulo":
+            // si el resultado se pasa de +2/-2 le sumo o resto totalEspecies para
+            // que las tarjetas del final tambien puedan aparecer pegadas a las del principio
             let diferencia = tarjetaIndex - indiceActual;
 
             if (diferencia > 2) diferencia -= totalEspecies;
@@ -279,7 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "Aislado en pequeños fragmentos de bosque, pierde sus rutas de desplazamiento por la expansión de plantaciones industriales.",
-            imagen: "assets/imagenes/elefante_sumatra.jpg"
+            imagen: "assets/imagenes/crisis/elefante_sumatra.jpg"
         },
         {
             nombre: "Vaquita Marina",
@@ -287,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "El cetáceo más amenazado del mundo agoniza atrapado en redes de pesca ilegal destinadas a la captura de <a href=\"https://es.wikipedia.org/wiki/Totoaba_macdonaldi\" target=\"_blank\" style=\"text-decoration: underline; color: inherit;\">totoaba</a>.",
-            imagen: "assets/imagenes/vaquita_marina.jpg"
+            imagen: "assets/imagenes/crisis/vaquita_marina.jpg"
         },
         {
             nombre: "Gorila de Montaña",
@@ -295,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "creciendo",
             tendenciaTexto: "Creciendo",
             descripcion: "Una historia de recuperación: su población crece gracias a la conservación, aunque sigue amenazado por conflictos y enfermedades.",
-            imagen: "assets/imagenes/gorila.jpg", claseImg: "posicion-gorila"
+            imagen: "assets/imagenes/crisis/gorila.jpg", claseImg: "posicion-gorila"
         },
         {
             nombre: "Tortuga Baula",
@@ -303,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "En declive",
             descripcion: "La mayor de las tortugas marinas enfrenta la pérdida de playas de anidación, la pesca incidental y la contaminación por plásticos.",
-            imagen: "assets/imagenes/tortuga_baula.jpg"
+            imagen: "assets/imagenes/crisis/tortuga_baula.jpg"
         },
         {
             nombre: "Rinoceronte Negro",
@@ -311,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "creciendo",
             tendenciaTexto: "Creciendo",
             descripcion: "Su población vuelve a crecer, pero la caza furtiva y el comercio ilegal de sus cuernos todavía amenazan su recuperación.",
-            imagen: "assets/imagenes/rino_negro.jpg"
+            imagen: "assets/imagenes/crisis/rino_negro.jpg"
         },
         {
             nombre: "Leopardo de las Nieves",
@@ -319,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "estable",
             tendenciaTexto: "Estable",
             descripcion: "Dueño de enormes territorios montañosos, pierde hábitat y presas mientras el cambio climático transforma su ecosistema.",
-            imagen: "assets/imagenes/leopardo_nieves.jpg"
+            imagen: "assets/imagenes/crisis/leopardo_nieves.jpg"
         },
         {
             nombre: "Pangolín de Sunda",
@@ -327,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "Uno de los mamíferos más traficados del mundo, perseguido por el comercio ilegal de sus escamas y su carne.",
-            imagen: "assets/imagenes/pangolin.jpg"
+            imagen: "assets/imagenes/crisis/pangolin.jpg"
         },
         {
             nombre: "Axolote Mexicano",
@@ -335,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "Confinado a los canales de Xochimilco, sobrevive entre aguas contaminadas y un hábitat cada vez más reducido.",
-            imagen: "assets/imagenes/axolote.jpg", claseImg: "posicion-axolote"
+            imagen: "assets/imagenes/crisis/axolote.jpg", claseImg: "posicion-axolote"
         },
         {
             nombre: "Oso Polar",
@@ -343,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "Depende del hielo marino para cazar; su desaparición obliga a recorrer distancias cada vez mayores en busca de alimento.",
-            imagen: "assets/imagenes/oso_polar.jpg",
+            imagen: "assets/imagenes/crisis/oso_polar.jpg",
             claseImg: "posicion-oso"
         },
         {
@@ -352,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
             tendencia: "decreciendo",
             tendenciaTexto: "Decreciendo",
             descripcion: "Aislado en bosques montañosos del Himalaya, pierde su hábitat por la deforestación y la fragmentación del bosque.",
-            imagen: "assets/imagenes/panda_rojo.jpg"
+            imagen: "assets/imagenes/crisis/panda_rojo.jpg"
         }
     ];
 
@@ -364,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         trackCrisis.innerHTML = especiesCrisis.map(esp => `
             <div class="especie-tarjeta-mini">
                 <div class="especie-tarjeta-mini__img">
-                    <img src="${esp.imagen}" alt="${esp.nombre}" class="${esp.claseImg || ''}" onerror="this.src='assets/imagenes/tigre.jpg'">
+                    <img src="${esp.imagen}" alt="${esp.nombre}" class="${esp.claseImg || ''}">
                 </div>
                 <div class="especie-tarjeta-mini__contenido">
                     <h4>${esp.nombre}</h4>
@@ -457,6 +460,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // =================================================================== */
     // 10. INYECCION DINAMICA DE ESPECIES URUGUAYAS EN COLLAGE
     // =================================================================== */
+    // "area" es la posicion de cada tarjeta dentro de la grilla del collage (columna/fila
+    // inicio y fin, ver .collage-uruguay en el css) y "tamano" define que clase de tamaño
+    // usa esa tarjeta (grande, ancha, alta o mediana). "posicion" es opcional y ajusta el
+    // encuadre de la foto (object-position) cuando el recorte por defecto no queda bien.
     const especiesUruguay = [
     {
         nombre: "Margay",
@@ -464,7 +471,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Leopardus wiedii - Pequeño felino arborícola afectado por la pérdida y fragmentación de los montes nativos.",
-        imagen: "assets/imagenes/margay.jpg",
+        imagen: "assets/imagenes/uruguay/margay.jpg",
         tamano: "grande",
         area: "1 / 1 / 3 / 3",
         posicion: "center 17%"
@@ -476,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "creciendo",
         tendenciaTexto: "Creciendo",
         descripcion: "Ozotoceros bezoarticus - Especie característica de los pastizales naturales uruguayos, protegida en poblaciones y áreas cada vez más reducidas.",
-        imagen: "assets/imagenes/venado_campo.jpg",
+        imagen: "assets/imagenes/uruguay/venado_campo.jpg",
         tamano: "ancha",
         area: "1 / 3 / 2 / 5",
         posicion: "center 20%"
@@ -488,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Lontra longicaudis - Mustélido asociado a ríos, arroyos y humedales, afectado por la alteración de los cursos de agua y sus márgenes.",
-        imagen: "assets/imagenes/lobito_rio.jpg",
+        imagen: "assets/imagenes/uruguay/lobito_rio.jpg",
         tamano: "alta",
         area: "1 / 5 / 3 / 6"
     },
@@ -499,7 +506,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Leopardus munoai - Pequeño felino asociado a ambientes abiertos y pastizales, afectado por la transformación y fragmentación de su hábitat.",
-        imagen: "assets/imagenes/gato_pajonal.jpg",
+        imagen: "assets/imagenes/uruguay/gato_pajonal.jpg",
         tamano: "ancha",
         area: "2 / 3 / 3 / 5"
     },
@@ -510,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Gubernatrix cristata - Ave nativa de los pastizales, gravemente afectada por la pérdida de hábitat y la captura para el tráfico ilegal.",
-        imagen: "assets/imagenes/cardenal_amarillo.jpg",
+        imagen: "assets/imagenes/uruguay/cardenal_amarillo.jpg",
         tamano: "alta",
         area: "3 / 1 / 5 / 2",
         posicion: "center 30%"
@@ -522,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Melanophryniscus montevidensis - Anfibio costero, sensible a la pérdida de dunas y humedales.",
-        imagen: "assets/imagenes/sapito_darwin.jpeg",
+        imagen: "assets/imagenes/uruguay/sapito_darwin.jpeg",
         tamano: "mediana",
         area: "3 / 2 / 4 / 3"
     },
@@ -533,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Sphiggurus spinosus - Roedor arborícola nocturno de los montes nativos.",
-        imagen: "assets/imagenes/coendu.jpg",
+        imagen: "assets/imagenes/uruguay/coendu.jpg",
         tamano: "mediana",
         area: "3 / 3 / 4 / 4",
         posicion: "center 20%"
@@ -545,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Mazama gouazoubira — Afectado por la pérdida de cobertura vegetal.",
-        imagen: "assets/imagenes/guazubira.jpg",
+        imagen: "assets/imagenes/uruguay/guazubira.jpg",
         tamano: "mediana",
         area: "3 / 4 / 4 / 5",
         posicion: "center 25%"
@@ -557,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Lycalopex gymnocercus - Cánido nativo de pastizales, matorrales y áreas rurales.",
-        imagen: "assets/imagenes/zorro_gris.jpg",
+        imagen: "assets/imagenes/uruguay/zorro_gris.jpg",
         tamano: "mediana",
         area: "3 / 5 / 4 / 6",
         posicion: "center 30%"
@@ -569,7 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Procyon cancrivorus - Mamífero de ambientes húmedos y montes ribereños.",
-        imagen: "assets/imagenes/mano_pelada.png",
+        imagen: "assets/imagenes/uruguay/mano_pelada.png",
         tamano: "mediana",
         area: "4 / 2 / 5 / 3",
         posicion: "center 25%"
@@ -581,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Hydrochoerus hydrochaeris - Gran roedor de humedales y lagunas.",
-        imagen: "assets/imagenes/carpincho.jpg",
+        imagen: "assets/imagenes/uruguay/carpincho.jpg",
         tamano: "mediana",
         area: "4 / 3 / 5 / 4",
         posicion: "center 25%"
@@ -593,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "decreciendo",
         tendenciaTexto: "Decreciendo",
         descripcion: "Cabassous tatouay - Armadillo ligado a la conservación de suelos.",
-        imagen: "assets/imagenes/tatu_rabo_molle.jpg",
+        imagen: "assets/imagenes/uruguay/tatu_rabo_molle.jpg",
         tamano: "mediana",
         area: "4 / 4 / 5 / 5",
         posicion: "center 30%"
@@ -605,7 +612,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tendencia: "estable",
         tendenciaTexto: "Estable",
         descripcion: "Nasua nasua - Mamífero omnívoro de monte, asociado a árboles.",
-        imagen: "assets/imagenes/coati.jpg",
+        imagen: "assets/imagenes/uruguay/coati.jpg",
         tamano: "mediana",
         area: "4 / 5 / 5 / 6",
         posicion: "center 25%"
@@ -627,7 +634,6 @@ if (contenedorUruguay) {
                     src="${esp.imagen}"
                     alt="${esp.nombre}"
                     style="object-position: ${esp.posicion || 'center'};"
-                    onerror="this.src='assets/imagenes/tigre.jpg'"
                 >
             </div>
 
