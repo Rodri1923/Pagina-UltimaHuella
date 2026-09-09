@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ultima Huella</title>
 
+    <!-- Aplica el tema guardado antes de pintar la pagina, para que no se vea primero el oscuro y despues cambie -->
+    <script>
+        (function () {
+            try {
+                var temaGuardado = localStorage.getItem('ultimahuella-tema');
+                if (temaGuardado === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Fuentes de Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +28,7 @@
 
 <body>
 
-    <h1 class="visualmente-oculto">Última Huella — Biodiversidad amenazada y crisis de los ecosistemas</h1>
+    <h1 class="visualmente-oculto" data-i18n="general.h1Oculto">Última Huella — Biodiversidad amenazada y crisis de los ecosistemas</h1>
 
     <!-- HEADER -->
     <header>
@@ -27,12 +39,33 @@
 
         <div class="header__capsula-menu">
             <nav>
-                <a href="#hero" class="navegacion__enlace activo">Inicio</a>
-                <a href="#crisis" class="navegacion__enlace">Crisis</a>
-                <a href="#uruguay" class="navegacion__enlace">Uruguay</a>
-                <a href="#tecnologia" class="navegacion__enlace">Tecnología</a>
-                <a href="#reflexion" class="navegacion__enlace">Reflexión</a>
+                <a href="#hero" class="navegacion__enlace activo" data-i18n="nav.inicio">Inicio</a>
+                <a href="#crisis" class="navegacion__enlace" data-i18n="nav.crisis">Crisis</a>
+                <a href="#uruguay" class="navegacion__enlace" data-i18n="nav.uruguay">Uruguay</a>
+                <a href="#tecnologia" class="navegacion__enlace" data-i18n="nav.tecnologia">Tecnología</a>
+                <a href="#reflexion" class="navegacion__enlace" data-i18n="nav.reflexion">Reflexión</a>
             </nav>
+        </div>
+
+        <!-- CAPSULA DE PREFERENCIAS: TEMA CLARO/OSCURO E IDIOMA -->
+        <div class="header__capsula-controles">
+            <button id="boton-tema" class="controles__boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+                <svg class="icono-tema icono-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path>
+                </svg>
+                <svg class="icono-tema icono-luna" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path>
+                </svg>
+            </button>
+
+            <div class="controles__separador"></div>
+
+            <div id="selector-idioma" class="controles__idiomas" role="group" aria-label="Seleccionar idioma">
+                <button class="idioma__boton activo" type="button" data-idioma="es" lang="es">ES</button>
+                <button class="idioma__boton" type="button" data-idioma="en" lang="en">EN</button>
+                <button class="idioma__boton" type="button" data-idioma="pt" lang="pt">PT</button>
+            </div>
         </div>
     </header>
 
@@ -58,14 +91,14 @@
             <!-- COLUMNA DERECHA: ESCENARIO 3D TARJETAS -->
             <div class="hero__columna-animal">
                 <div class="hero__escenario-tarjetas">
-                    
+
                     <!-- Tarjeta 0: Tigre -->
                     <div class="hero__tarjeta-animal pos-centro" data-index="0">
                         <div class="tarjeta__animal-img">
                             <img src="assets/imagenes/hero/tigre.jpg" alt="Tigre de Sumatra">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Una máquina de cazar: puede cargar una presa de hasta el doble de su peso y subirla a un árbol.</p>
+                            <p data-i18n="hero.tarjeta0">Una máquina de cazar: puede cargar una presa de hasta el doble de su peso y subirla a un árbol.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -76,7 +109,7 @@
                             <img src="assets/imagenes/hero/ballena.jpeg" alt="Ballena Azul">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>El animal más grande que jamás existió: su corazón puede pesar tanto como un automóvil.</p>
+                            <p data-i18n="hero.tarjeta1">El animal más grande que jamás existió: su corazón puede pesar tanto como un automóvil.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -87,7 +120,7 @@
                             <img src="assets/imagenes/hero/rinoceronte.jpg" alt="Rinoceronte Blanco">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Alimentándose solo de pasto, puede superar las 2 toneladas y correr a más de 40 km/h.</p>
+                            <p data-i18n="hero.tarjeta2">Alimentándose solo de pasto, puede superar las 2 toneladas y correr a más de 40 km/h.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -98,7 +131,7 @@
                             <img src="assets/imagenes/hero/orangutan.jpg" alt="Orangutan de Borneo">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Comparte cerca del 97 % de su ADN con nosotros y puede usar herramientas para conseguir alimento.</p>
+                            <p data-i18n="hero.tarjeta3">Comparte cerca del 97 % de su ADN con nosotros y puede usar herramientas para conseguir alimento.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -109,7 +142,7 @@
                             <img src="assets/imagenes/hero/aguila.jpg" alt="Aguila Arpia">
                         </div>
                         <div class="tarjeta__footer">
-                            <p>Con garras de hasta 10 cm, puede atrapar monos y perezosos entre las copas de la selva.</p>
+                            <p data-i18n="hero.tarjeta4">Con garras de hasta 10 cm, puede atrapar monos y perezosos entre las copas de la selva.</p>
                             <button class="tarjeta__boton-accion">+</button>
                         </div>
                     </div>
@@ -126,22 +159,22 @@
     <!-- SECCION CRISIS -->
     <section id="crisis" class="seccion-crisis seccion-observada">
         <div class="crisis__contenedor">
-            <span class="editorial__subtitulo">CRISIS GLOBAL Y EQUILIBRIO NATURAL</span>
-            <h2 class="editorial__titulo">Cuando los ecosistemas comienzan a cambiar</h2>
-            
+            <span class="editorial__subtitulo" data-i18n="crisis.subtitulo">CRISIS GLOBAL Y EQUILIBRIO NATURAL</span>
+            <h2 class="editorial__titulo" data-i18n="crisis.titulo">Cuando los ecosistemas comienzan a cambiar</h2>
+
             <!-- BLOQUE 1: SLIDER -->
             <div class="crisis__bloque-introduccion">
-                <p class="editorial__texto-destacado">
+                <p class="editorial__texto-destacado" data-i18n="crisis.destacado">
                     El planeta se encuentra en un momento de transformación profunda donde la actividad humana está alterando los hábitats naturales a una velocidad sin precedentes. Hoy en día, miles de especies enfrentan desafíos críticos para su supervivencia debido a la presión constante sobre sus hogares.
                 </p>
-                <p class="editorial__texto">
+                <p class="editorial__texto" data-i18n="crisis.intro">
                     Para comprender la magnitud de esta transformación respaldada por evaluaciones globales como las de la plataforma <a href="https://www.ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">IPBES</a>, podemos observar de cerca a algunas de las especies más vulnerables del mundo:
                 </p>
-                
+
                 <!-- CONTENEDOR DEL SLIDER DE TARJETAS -->
                 <div class="crisis__slider-contenedor">
                     <button class="crisis__slider-btn crisis__slider-btn--izq" id="crisis-prev">&#10094;</button>
-                    
+
                     <div class="crisis__slider-viewport">
                         <div class="crisis__slider-track" id="crisis-track">
                             <!-- Las tarjetas se inyectan dinámicamente desde js -->
@@ -154,205 +187,208 @@
 
             <!-- BLOQUE 2: ECOSISTEMAS MARINOS -->
             <div class="crisis__seccion-marina">
-                <h3 class="editorial__subtitulo-interno">El latido oculto: Océanos bajo presión</h3>
+                <h3 class="editorial__subtitulo-interno" data-i18n="crisis.marina.titulo">El latido oculto: Océanos bajo presión</h3>
                 <div class="editorial__grid">
                     <div class="editorial__columna">
-                        <p class="editorial__texto">
+                        <p class="editorial__texto" data-i18n="crisis.marina.p1">
                             Los cambios actuales no ocurren solo en tierra firme; los océanos resienten profundamente las variaciones del entorno. El <a href="https://www.noaa.gov/education/resource-collections/ocean-coastal-topics/ocean-carbon" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">fitoplancton oceánico</a>, un conjunto de organismos microscópicos invisibles a simple vista, cumple un rol fundamental al generar más de la mitad del oxígeno que respiramos y regular el carbono global. Sin embargo, el aumento de la temperatura marina altera su distribución natural.
                         </p>
-                        <p class="editorial__texto">
+                        <p class="editorial__texto" data-i18n="crisis.marina.p2">
                             De forma paralela, los <a href="https://coralreefwatch.noaa.gov/" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">arrecifes de coral</a> experimentan un desgaste generalizado debido al estrés térmico sostenido, afectando los refugios donde habita una cuarta parte de la vida marina y debilitando la protección natural de las costas.
                         </p>
-                        
+
                         <div class="crisis__imagen-estatica">
                             <img src="assets/imagenes/crisis/ecosistema_marino_afectado.jpeg" alt="Ecosistema marino afectado" loading="lazy">
-                            <span class="crisis__leyenda-foto">Blanqueamiento de corales provocado por el aumento de la temperatura del océano, impulsado por las emisiones globales de gases de efecto invernadero.</span>
+                            <span class="crisis__leyenda-foto" data-i18n="crisis.marina.leyenda">Blanqueamiento de corales provocado por el aumento de la temperatura del océano, impulsado por las emisiones globales de gases de efecto invernadero.</span>
                         </div>
                     </div>
-                    
+
                     <div class="editorial__columna">
                         <div class="editorial__bloque-dato">
                             <span class="dato__numero">84%</span>
-                            <span class="dato__descripcion">del área mundial de arrecifes de coral experimentó estrés térmico asociado al blanqueamiento entre 2023 y 2025.</span>                        </div>
+                            <span class="dato__descripcion" data-i18n="crisis.dato1">del área mundial de arrecifes de coral experimentó estrés térmico asociado al blanqueamiento entre 2023 y 2025.</span>
+                        </div>
                         <div class="editorial__bloque-dato">
                             <span class="dato__numero">≈ 50%</span>
-                            <span class="dato__descripcion">del oxígeno producido en la Tierra proviene del océano, principalmente gracias a organismos fotosintéticos como el <span class="texto-branding">fitoplancton</span>.</span>                        </div>
+                            <span class="dato__descripcion" data-i18n="crisis.dato2">del oxígeno producido en la Tierra proviene del océano, principalmente gracias a organismos fotosintéticos como el <span class="texto-branding">fitoplancton</span>.</span>
+                        </div>
                         <div class="editorial__bloque-dato">
                             <span class="dato__numero">≈ 1 millón</span>
-                            <span class="dato__descripcion">de especies podrían enfrentar la extinción, muchas de ellas durante las próximas décadas si no se intensifican las medidas de conservación.</span>                        </div>
+                            <span class="dato__descripcion" data-i18n="crisis.dato3">de especies podrían enfrentar la extinción, muchas de ellas durante las próximas décadas si no se intensifican las medidas de conservación.</span>
                         </div>
+                    </div>
                 </div>
             </div>
 
             <!-- BLOQUE 3: DEFORESTACION Y CAZA -->
             <div class="crisis__seccion-impacto">
-                <h3 class="editorial__subtitulo-interno">La huella directa: Destrucción y furtivismo</h3>
-                <p class="editorial__texto" style="margin-bottom: 32px;">
+                <h3 class="editorial__subtitulo-interno" data-i18n="crisis.impacto.titulo">La huella directa: Destrucción y furtivismo</h3>
+                <p class="editorial__texto" style="margin-bottom: 32px;" data-i18n="crisis.impacto.texto">
                     Más allá de los cambios climáticos a gran escala, los ecosistemas sufren la presión directa de actividades humanas desreguladas. La intervención sobre el terreno y la presencia de <span class="texto-branding">cazadores furtivos</span> en áreas protegidas fragmentan la biodiversidad y ponen en riesgo constante a la fauna nativa.
                 </p>
 
                 <div class="crisis__grid-fotos">
                     <div class="crisis__tarjeta-foto">
                         <img src="assets/imagenes/crisis/koala.jpg" alt="Ecosistema afectado por la actividad humana" loading="lazy">
-                        <span class="crisis__leyenda-foto">Fauna silvestre intentando sobrevivir a los incendios forestales, agravados en muchas regiones por la sequía y el cambio climático.</span>
+                        <span class="crisis__leyenda-foto" data-i18n="crisis.foto1.leyenda">Fauna silvestre intentando sobrevivir a los incendios forestales, agravados en muchas regiones por la sequía y el cambio climático.</span>
                     </div>
-                    
+
                     <div class="crisis__tarjeta-foto crisis__tarjeta-foto--blureada">
                         <img src="assets/imagenes/crisis/cazador.jpg" alt="Cazadores furtivos en acción" class="imagen-efecto-borroso" id="imagen-cazadores" loading="lazy">
                         <div class="overlay-aviso">
-                            <span class="aviso-texto">Contenido sensible / Caza furtiva</span>
-                            <button class="boton-revelar" onclick="revelarImagen()">Mostrar imagen</button>
+                            <span class="aviso-texto" data-i18n="crisis.foto2.aviso">Contenido sensible / Caza furtiva</span>
+                            <button class="boton-revelar" onclick="revelarImagen()" data-i18n="crisis.foto2.boton">Mostrar imagen</button>
                         </div>
-                        <span class="crisis__leyenda-foto">Consecuencias de la caza furtiva impulsada por el tráfico ilegal de fauna y la demanda internacional de especies y sus derivados.</span>
+                        <span class="crisis__leyenda-foto" data-i18n="crisis.foto2.leyenda">Consecuencias de la caza furtiva impulsada por el tráfico ilegal de fauna y la demanda internacional de especies y sus derivados.</span>
                     </div>
                 </div>
             </div>
 
-<!-- CONTENEDOR PRINCIPAL DE DOS COLUMNAS -->
-<div class="editorial__grid-amenazas">
-    
-    <!-- Columna Izquierda: Textos de causas y calentamiento global -->
-    <div class="crisis__columna-texto">
-        <div class="crisis__seccion-causas">
-            <h3 class="editorial__subtitulo-interno">Las mayores amenazas y el factor climático</h3>
+            <!-- CONTENEDOR PRINCIPAL DE DOS COLUMNAS -->
+            <div class="editorial__grid-amenazas">
 
-            <p class="editorial__texto" style="margin-bottom: 24px;">
-                La crisis de biodiversidad no responde a una única causa. La transformación de bosques, pastizales y humedales para la producción agropecuaria, la sobreexplotación de especies y recursos naturales, la contaminación, las especies invasoras y la expansión de las actividades humanas reducen y fragmentan los hábitats donde la vida silvestre puede sobrevivir.
-            </p>
+                <!-- Columna Izquierda: Textos de causas y calentamiento global -->
+                <div class="crisis__columna-texto">
+                    <div class="crisis__seccion-causas">
+                        <h3 class="editorial__subtitulo-interno" data-i18n="crisis.causas.titulo">Las mayores amenazas y el factor climático</h3>
 
-            <p class="editorial__texto" style="margin-bottom: 24px;">
-                Sobre estas presiones se superpone el <span class="texto-branding">calentamiento global</span>, que actúa como un acelerador transversal. El aumento de las temperaturas, los cambios en las precipitaciones, el desplazamiento de las estaciones y una mayor frecuencia e intensidad de determinados fenómenos extremos alteran las condiciones ambientales de las que dependen los ecosistemas. Para muchas especies, el problema no es solo la pérdida de un territorio, sino que las condiciones de ese territorio dejan de ser adecuadas.
-            </p>
+                        <p class="editorial__texto" style="margin-bottom: 24px;" data-i18n="crisis.causas.p1">
+                            La crisis de biodiversidad no responde a una única causa. La transformación de bosques, pastizales y humedales para la producción agropecuaria, la sobreexplotación de especies y recursos naturales, la contaminación, las especies invasoras y la expansión de las actividades humanas reducen y fragmentan los hábitats donde la vida silvestre puede sobrevivir.
+                        </p>
 
-            <p class="editorial__texto">
-                Cuando estas amenazas se combinan, sus efectos pueden multiplicarse. Un bosque fragmentado tiene menos capacidad para sostener poblaciones saludables; una especie sometida a caza o pérdida de hábitat dispone de menos margen para enfrentar cambios climáticos; y un ecosistema degradado pierde parte de su capacidad natural para recuperarse.
-            </p>
-        </div>
-    </div>
+                        <p class="editorial__texto" style="margin-bottom: 24px;" data-i18n="crisis.causas.p2">
+                            Sobre estas presiones se superpone el <span class="texto-branding">calentamiento global</span>, que actúa como un acelerador transversal. El aumento de las temperaturas, los cambios en las precipitaciones, el desplazamiento de las estaciones y una mayor frecuencia e intensidad de determinados fenómenos extremos alteran las condiciones ambientales de las que dependen los ecosistemas. Para muchas especies, el problema no es solo la pérdida de un territorio, sino que las condiciones de ese territorio dejan de ser adecuadas.
+                        </p>
 
-    <!-- Columna Derecha: Las 3 imágenes en vertical con 8px de separación -->
-    <div class="crisis__columna-imagenes">
-        <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/crisis/sequia.jpeg" alt="Causa de la crisis ambiental" loading="lazy">
-        </div>
-        <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/crisis/ciannobacterias.jpeg" alt="Calentamiento global y efectos" loading="lazy">
-        </div>
-        <div class="editorial__tarjeta-imagen">
-            <img src="assets/imagenes/crisis/deforestacion.jpg" alt="Ecosistemas degradados" loading="lazy">
-        </div>
-    </div>
+                        <p class="editorial__texto" data-i18n="crisis.causas.p3">
+                            Cuando estas amenazas se combinan, sus efectos pueden multiplicarse. Un bosque fragmentado tiene menos capacidad para sostener poblaciones saludables; una especie sometida a caza o pérdida de hábitat dispone de menos margen para enfrentar cambios climáticos; y un ecosistema degradado pierde parte de su capacidad natural para recuperarse.
+                        </p>
+                    </div>
+                </div>
 
-</div>
+                <!-- Columna Derecha: Las 3 imágenes en vertical con 8px de separación -->
+                <div class="crisis__columna-imagenes">
+                    <div class="editorial__tarjeta-imagen">
+                        <img src="assets/imagenes/crisis/sequia.jpeg" alt="Causa de la crisis ambiental" loading="lazy">
+                    </div>
+                    <div class="editorial__tarjeta-imagen">
+                        <img src="assets/imagenes/crisis/ciannobacterias.jpeg" alt="Calentamiento global y efectos" loading="lazy">
+                    </div>
+                    <div class="editorial__tarjeta-imagen">
+                        <img src="assets/imagenes/crisis/deforestacion.jpg" alt="Ecosistemas degradados" loading="lazy">
+                    </div>
+                </div>
 
-<!-- Puente a Uruguay: Abajo de todo a ancho completo -->
-<div class="crisis__puente-uruguay" style="width: 100%;">
-    <p class="editorial__texto-destacado" style="font-size: 18px; color: var(--color-branding);">
-        Esta transformación ambiental no conoce fronteras. ¿De qué manera repercute esta situación a nivel local en un territorio de campos, humedales y costas como Uruguay?
-    </p>
-</div>
+            </div>
+
+            <!-- Puente a Uruguay: Abajo de todo a ancho completo -->
+            <div class="crisis__puente-uruguay" style="width: 100%;">
+                <p class="editorial__texto-destacado" style="font-size: 18px; color: var(--color-branding);" data-i18n="crisis.puente">
+                    Esta transformación ambiental no conoce fronteras. ¿De qué manera repercute esta situación a nivel local en un territorio de campos, humedales y costas como Uruguay?
+                </p>
+            </div>
         </div><!-- cierre .crisis__contenedor -->
     </section>
 
     <!-- SECCION URUGUAY -->
-<section id="uruguay" class="seccion-uruguay seccion-observada">
-    <div class="uruguay__contenedor">
+    <section id="uruguay" class="seccion-uruguay seccion-observada">
+        <div class="uruguay__contenedor">
 
-        <div class="crisis__bloque-introduccion">
-            <span class="editorial__subtitulo">BIODIVERSIDAD AMENAZADA</span>
+            <div class="crisis__bloque-introduccion">
+                <span class="editorial__subtitulo" data-i18n="uruguay.subtitulo">BIODIVERSIDAD AMENAZADA</span>
 
-            <h2 class="editorial__titulo">
-                El latido oculto de los montes y pastizales uruguayos
+                <h2 class="editorial__titulo" data-i18n="uruguay.titulo">
+                    El latido oculto de los montes y pastizales uruguayos
+                </h2>
+
+                <!-- Grilla original de 2 columnas solo para los textos -->
+                <div class="editorial__grid">
+
+                    <div>
+                        <p class="editorial__texto-destacado" data-i18n="uruguay.p1">
+                            Detrás de la aparente calma de los paisajes rurales de Uruguay,
+                            <span class="texto-branding">la fauna nativa enfrenta una presión creciente</span>
+                            debido a la transformación del territorio, la pérdida de hábitat y la
+                            fragmentación de los ecosistemas. La conservación de estos ambientes
+                            forma parte de las políticas ambientales impulsadas por el
+                            <a
+                                href="https://www.gub.uy/ministerio-ambiente/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="texto-branding"
+                                style="text-decoration: underline;"
+                            >Ministerio de Ambiente</a>.
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="editorial__texto" data-i18n="uruguay.p2">
+                            El <strong>monte indígena, los humedales costeros y los pastizales naturales</strong>
+                            albergan una diversidad de especies adaptadas a las condiciones particulares
+                            del territorio uruguayo. Sin embargo, la transformación de estos ambientes
+                            puede reducir el espacio disponible para la fauna y aislar poblaciones que
+                            antes estaban conectadas.
+                        </p>
+
+                        <p class="editorial__texto" data-i18n="uruguay.p3">
+                            Frente a este escenario, distintas iniciativas buscan proteger los ecosistemas
+                            y promover una convivencia más sostenible entre las actividades humanas y la
+                            biodiversidad. Entre ellas se encuentra el trabajo de organizaciones como
+                            <a
+                                href="https://www.vidasilvestre.org.uy/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="texto-branding"
+                                style="text-decoration: underline;"
+                            >Vida Silvestre Uruguay</a>.
+                            Proteger estos ambientes no significa únicamente conservar especies individuales:
+                            también implica mantener los procesos ecológicos que sostienen la vida y el
+                            equilibrio de los ecosistemas.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FOTOS DECORATIVAS HORIZONTALES (Debajo de los textos) -->
+                <div class="editorial__fila-fotos-decorativas">
+                    <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo.jpeg');" aria-label="Monte nativo uruguayo" role="img"></div>
+                    <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo2.jpeg');" aria-label="Venado de campo en un pastizal uruguayo" role="img"></div>
+                    <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo3.jpeg');" aria-label="Humedal de Laguna de Rocha, Uruguay" role="img"></div>
+                </div>
+
+            </div>
+
+            <span class="editorial__subtitulo" data-i18n="uruguay.subtitulo2">CONTEXTO LOCAL</span>
+
+            <h2 class="editorial__titulo" data-i18n="uruguay.titulo2">
+                Nuestra fauna en riesgo
             </h2>
 
-            <!-- Grilla original de 2 columnas solo para los textos -->
-            <div class="editorial__grid">
+            <p class="editorial__texto" style="margin-bottom: 40px;" data-i18n="uruguay.p4">
+                La transformación ambiental también ejerce una presión creciente sobre los ecosistemas
+                nativos del territorio uruguayo, afectando pastizales, humedales, montes y las especies
+                que dependen de ellos.
+            </p>
 
-                <div>
-                    <p class="editorial__texto-destacado">
-                        Detrás de la aparente calma de los paisajes rurales de Uruguay,
-                        <span class="texto-branding">la fauna nativa enfrenta una presión creciente</span>
-                        debido a la transformación del territorio, la pérdida de hábitat y la
-                        fragmentación de los ecosistemas. La conservación de estos ambientes
-                        forma parte de las políticas ambientales impulsadas por el
-                        <a
-                            href="https://www.gub.uy/ministerio-ambiente/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="texto-branding"
-                            style="text-decoration: underline;"
-                        >Ministerio de Ambiente</a>.
-                    </p>
-                </div>
-
-                <div>
-                    <p class="editorial__texto">
-                        El <strong>monte indígena, los humedales costeros y los pastizales naturales</strong>
-                        albergan una diversidad de especies adaptadas a las condiciones particulares
-                        del territorio uruguayo. Sin embargo, la transformación de estos ambientes
-                        puede reducir el espacio disponible para la fauna y aislar poblaciones que
-                        antes estaban conectadas.
-                    </p>
-
-                    <p class="editorial__texto">
-                        Frente a este escenario, distintas iniciativas buscan proteger los ecosistemas
-                        y promover una convivencia más sostenible entre las actividades humanas y la
-                        biodiversidad. Entre ellas se encuentra el trabajo de organizaciones como
-                        <a
-                            href="https://www.vidasilvestre.org.uy/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="texto-branding"
-                            style="text-decoration: underline;"
-                        >Vida Silvestre Uruguay</a>.
-                        Proteger estos ambientes no significa únicamente conservar especies individuales:
-                        también implica mantener los procesos ecológicos que sostienen la vida y el
-                        equilibrio de los ecosistemas.
-                    </p>
-                </div>
-
-            </div>
-
-            <!-- FOTOS DECORATIVAS HORIZONTALES (Debajo de los textos) -->
-            <div class="editorial__fila-fotos-decorativas">
-                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo.jpeg');" aria-label="Monte nativo uruguayo" role="img"></div>
-                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo2.jpeg');" aria-label="Venado de campo en un pastizal uruguayo" role="img"></div>
-                <div class="editorial__foto-decorativa" style="background-image: url('assets/imagenes/uruguay/campo3.jpeg');" aria-label="Humedal de Laguna de Rocha, Uruguay" role="img"></div>
+            <!-- CONTENEDOR DEL COLLAGE ASIMÉTRICO -->
+            <div class="collage-uruguay" id="collage-uruguay">
+                <!-- Se inyecta dinámicamente desde JavaScript -->
             </div>
 
         </div>
-
-        <span class="editorial__subtitulo">CONTEXTO LOCAL</span>
-
-        <h2 class="editorial__titulo">
-            Nuestra fauna en riesgo
-        </h2>
-
-        <p class="editorial__texto" style="margin-bottom: 40px;">
-            La transformación ambiental también ejerce una presión creciente sobre los ecosistemas
-            nativos del territorio uruguayo, afectando pastizales, humedales, montes y las especies
-            que dependen de ellos.
-        </p>
-
-        <!-- CONTENEDOR DEL COLLAGE ASIMÉTRICO -->
-        <div class="collage-uruguay" id="collage-uruguay">
-            <!-- Se inyecta dinámicamente desde JavaScript -->
-        </div>
-
-    </div>
-</section>
+    </section>
 
     <!-- SECCIÓN: INNOVACIÓN - TECNOLOGÍA Y MONITOREO -->
     <section id="tecnologia" class="seccion-innovacion seccion-observada">
-        
+
         <!-- APERTURA: ESPACIO Y SATÉLITE -->
         <div class="innovacion__hero-editorial">
             <div class="innovacion__header-text">
-                <span class="editorial__subtitulo">INNOVACIÓN</span>
-                <h2 class="editorial__titulo">Tecnología y Monitoreo</h2>
-                <p class="editorial__texto">La conservación moderna amplifica nuestra mirada sobre el planeta, permitiendo observar lo imperceptible y anticipar la pérdida de los ecosistemas.</p>
+                <span class="editorial__subtitulo" data-i18n="tecnologia.subtitulo">INNOVACIÓN</span>
+                <h2 class="editorial__titulo" data-i18n="tecnologia.titulo">Tecnología y Monitoreo</h2>
+                <p class="editorial__texto" data-i18n="tecnologia.intro">La conservación moderna amplifica nuestra mirada sobre el planeta, permitiendo observar lo imperceptible y anticipar la pérdida de los ecosistemas.</p>
             </div>
-            
+
             <div class="innovacion__satelite-contenedor">
                 <img src="assets/imagenes/tecnologia/satellite.jpg" alt="Satélite de observación ambiental" class="innovacion__satelite-img" id="satelite-visual" loading="lazy">
                 <div class="innovacion__satelite-onda"></div>
@@ -366,25 +402,25 @@
             <div class="innovacion__bloque-editorial asimetrico-1">
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/satellite-map.jpeg" alt="Observación satelital de territorios" loading="lazy">
-                    <span class="innovacion__caption">Monitoreo de biomasas y deforestación a escala global.</span>
+                    <span class="innovacion__caption" data-i18n="tecnologia.b1.caption">Monitoreo de biomasas y deforestación a escala global.</span>
                 </div>
                 <div class="innovacion__texto">
-                    <span class="innovacion__etapa">01 / Territorio</span>
-                    <h3 class="editorial__subtitulo-interno">Observación desde el espacio</h3>
-                    <p class="editorial__texto">Los satélites y sensores remotos permiten vigilar cambios masivos en grandes extensiones de territorio, detectando la fragmentación de bosques, la pérdida de cobertura vegetal y las alteraciones en los biomas antes de que el daño sea irreversible.</p>
+                    <span class="innovacion__etapa" data-i18n="tecnologia.b1.etapa">01 / Territorio</span>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="tecnologia.b1.titulo">Observación desde el espacio</h3>
+                    <p class="editorial__texto" data-i18n="tecnologia.b1.texto">Los satélites y sensores remotos permiten vigilar cambios masivos en grandes extensiones de territorio, detectando la fragmentación de bosques, la pérdida de cobertura vegetal y las alteraciones en los biomas antes de que el daño sea irreversible.</p>
                 </div>
             </div>
 
             <!-- 2. ECOSISTEMA -->
             <div class="innovacion__bloque-editorial asimetrico-2 inversion">
                 <div class="innovacion__texto">
-                    <span class="innovacion__etapa">02 / Ecosistema</span>
-                    <h3 class="editorial__subtitulo-interno">Cámaras trampa</h3>
-                    <p class="editorial__texto">Ojos silenciosos en la profundidad de la selva. Permiten registrar la presencia, comportamiento y salud de especies esquivas las 24 horas del día sin alterar su rutina ni requerir la presencia humana constante.</p>
+                    <span class="innovacion__etapa" data-i18n="tecnologia.b2.etapa">02 / Ecosistema</span>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="tecnologia.b2.titulo">Cámaras trampa</h3>
+                    <p class="editorial__texto" data-i18n="tecnologia.b2.texto">Ojos silenciosos en la profundidad de la selva. Permiten registrar la presencia, comportamiento y salud de especies esquivas las 24 horas del día sin alterar su rutina ni requerir la presencia humana constante.</p>
                 </div>
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/camera-trap.jpg" alt="Cámara trampa en la naturaleza" loading="lazy">
-                    <span class="innovacion__caption">Registro continuo en áreas silvestres protegidas.</span>
+                    <span class="innovacion__caption" data-i18n="tecnologia.b2.caption">Registro continuo en áreas silvestres protegidas.</span>
                 </div>
             </div>
 
@@ -392,25 +428,25 @@
             <div class="innovacion__bloque-editorial asimetrico-1">
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/monitoreo-ia.jpeg" alt="Análisis de datos mediante inteligencia artificial" loading="lazy">
-                    <span class="innovacion__caption">Clasificación automatizada de millones de registros visuales mediante plataformas como <a href="https://www.wildlifeinsights.org/" target="_blank" rel="noopener">Wildlife Insights</a> y <a href="https://research.google/blog/where-wild-things-roam-identifying-wildlife-with-speciesnet/" target="_blank" rel="noopener">SpeciesNet</a>.</span>
+                    <span class="innovacion__caption" data-i18n="tecnologia.b3.caption">Clasificación automatizada de millones de registros visuales mediante plataformas como <a href="https://www.wildlifeinsights.org/" target="_blank" rel="noopener">Wildlife Insights</a> y <a href="https://research.google/blog/where-wild-things-roam-identifying-wildlife-with-speciesnet/" target="_blank" rel="noopener">SpeciesNet</a>.</span>
                 </div>
                 <div class="innovacion__texto">
-                    <span class="innovacion__etapa">03 / Datos</span>
-                    <h3 class="editorial__subtitulo-interno">Inteligencia artificial aplicada</h3>
-                    <p class="editorial__texto">Ante millones de fotografías capturadas, los algoritmos de reconocimiento de patrones procesan y clasifican especies en segundos. Esto transforma volúmenes masivos de datos crudos en información útil para los planes de conservación.</p>
+                    <span class="innovacion__etapa" data-i18n="tecnologia.b3.etapa">03 / Datos</span>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="tecnologia.b3.titulo">Inteligencia artificial aplicada</h3>
+                    <p class="editorial__texto" data-i18n="tecnologia.b3.texto">Ante millones de fotografías capturadas, los algoritmos de reconocimiento de patrones procesan y clasifican especies en segundos. Esto transforma volúmenes masivos de datos crudos en información útil para los planes de conservación.</p>
                 </div>
             </div>
 
             <!-- 4. GENÉTICA -->
             <div class="innovacion__bloque-editorial asimetrico-2 inversion">
                 <div class="innovacion__texto">
-                    <span class="innovacion__etapa">04 / Genética</span>
-                    <h3 class="editorial__subtitulo-interno">ADN ambiental (eDNA)</h3>
-                    <p class="editorial__texto">Los organismos dejan rastros invisibles de su paso: fragmentos de piel, moco o excreta en el agua, el suelo o el aire. El análisis de ADN ambiental permite detectar la presencia de especies ultra-esquivas o acuáticas sin necesidad de observarlas ni capturarlas directamente, basándose en directrices de la <a href="https://iucn.org/resources/issues-brief/environmental-dna" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">UICN</a>.</p>
+                    <span class="innovacion__etapa" data-i18n="tecnologia.b4.etapa">04 / Genética</span>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="tecnologia.b4.titulo">ADN ambiental (eDNA)</h3>
+                    <p class="editorial__texto" data-i18n="tecnologia.b4.texto">Los organismos dejan rastros invisibles de su paso: fragmentos de piel, moco o excreta en el agua, el suelo o el aire. El análisis de ADN ambiental permite detectar la presencia de especies ultra-esquivas o acuáticas sin necesidad de observarlas ni capturarlas directamente, basándose en directrices de la <a href="https://iucn.org/resources/issues-brief/environmental-dna" target="_blank" rel="noopener noreferrer" class="texto-branding" style="text-decoration: underline;">UICN</a>.</p>
                 </div>
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/edna.jpeg" alt="Muestreo y análisis de ADN ambiental" loading="lazy">
-                    <span class="innovacion__caption">Detección de biodiversidad a partir de muestras mínimas de entorno.</span>
+                    <span class="innovacion__caption" data-i18n="tecnologia.b4.caption">Detección de biodiversidad a partir de muestras mínimas de entorno.</span>
                 </div>
             </div>
 
@@ -418,12 +454,12 @@
             <div class="innovacion__bloque-editorial asimetrico-1">
                 <div class="innovacion__media">
                     <img src="assets/imagenes/tecnologia/seguimiento-gps.jpeg" alt="Seguimiento mediante telemetría y GPS" loading="lazy">
-                    <span class="innovacion__caption">Telemetría satelital para comprender corredores biológicos.</span>
+                    <span class="innovacion__caption" data-i18n="tecnologia.b5.caption">Telemetría satelital para comprender corredores biológicos.</span>
                 </div>
                 <div class="innovacion__texto">
-                    <span class="innovacion__etapa">05 / Movimiento</span>
-                    <h3 class="editorial__subtitulo-interno">Seguimiento y telemetría</h3>
-                    <p class="editorial__texto">Los collares GPS y sensores de alta precisión permiten conocer las rutas migratorias y los patrones de desplazamiento de animales amenazados, ayudando a mitigar conflictos con zonas urbanas y diseñar corredores protegidos eficaces.</p>
+                    <span class="innovacion__etapa" data-i18n="tecnologia.b5.etapa">05 / Movimiento</span>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="tecnologia.b5.titulo">Seguimiento y telemetría</h3>
+                    <p class="editorial__texto" data-i18n="tecnologia.b5.texto">Los collares GPS y sensores de alta precisión permiten conocer las rutas migratorias y los patrones de desplazamiento de animales amenazados, ayudando a mitigar conflictos con zonas urbanas y diseñar corredores protegidos eficaces.</p>
                 </div>
             </div>
 
@@ -432,15 +468,15 @@
         <!-- CASO CENTRAL: WILLA -->
         <div class="innovacion__caso-willa">
             <div class="willa__header">
-                <span class="editorial__subtitulo">CASO DE ESTUDIO</span>
-                <h3 class="editorial__subtitulo-interno">El rescate genético y el legado de Willa</h3>
-                <p class="willa__bajada">La historia del hurón de patas negras (<em>Mustela nigripes</em>) demuestra cómo la biotecnología moderna puede reescribir el margen de supervivencia de una especie al borde del colapso.</p>
+                <span class="editorial__subtitulo" data-i18n="willa.subtitulo">CASO DE ESTUDIO</span>
+                <h3 class="editorial__subtitulo-interno" data-i18n="willa.titulo">El rescate genético y el legado de Willa</h3>
+                <p class="willa__bajada" data-i18n="willa.bajada">La historia del hurón de patas negras (<em>Mustela nigripes</em>) demuestra cómo la biotecnología moderna puede reescribir el margen de supervivencia de una especie al borde del colapso.</p>
             </div>
 
             <div class="willa__contenedor-principal">
                 <div class="willa__imagen-col">
                     <img src="assets/imagenes/tecnologia/willa.jpg" alt="Hurón de patas negras" loading="lazy">
-                    <blockquote class="willa__cita">
+                    <blockquote class="willa__cita" data-i18n="willa.cita">
                         "Una célula preservada durante décadas volvió a formar parte del futuro de una especie."
                     </blockquote>
                 </div>
@@ -448,46 +484,46 @@
                 <div class="willa__timeline">
                     <div class="timeline__item">
                         <span class="timeline__anio">1988</span>
-                        <p>Muere <strong>Willa</strong>. Antes de su deceso, sus tejidos fueron preservados de forma criogénica y almacenados en el <em>Frozen Zoo</em>.</p>
+                        <p data-i18n="willa.linea0">Muere <strong>Willa</strong>. Antes de su deceso, sus tejidos fueron preservados de forma criogénica y almacenados en el <em>Frozen Zoo</em>.</p>
                     </div>
                     <div class="timeline__item">
                         <span class="timeline__anio">2020</span>
-                        <p>Nace <strong>Elizabeth Ann</strong>, el primer hurón de patas negras clonado a partir del material genético de Willa, impulsado por organizaciones como <a href="https://reviverestore.org/projects/black-footed-ferret/" target="_blank" rel="noopener">Revive & Restore</a> y el <a href="https://www.fws.gov/press-release/2024-04/innovative-cloning-advancements-black-footed-ferret-conservation" target="_blank" rel="noopener">U.S. Fish & Wildlife Service</a>.</p>
+                        <p data-i18n="willa.linea1">Nace <strong>Elizabeth Ann</strong>, el primer hurón de patas negras clonado a partir del material genético de Willa, impulsado por organizaciones como <a href="https://reviverestore.org/projects/black-footed-ferret/" target="_blank" rel="noopener">Revive & Restore</a> y el <a href="https://www.fws.gov/press-release/2024-04/innovative-cloning-advancements-black-footed-ferret-conservation" target="_blank" rel="noopener">U.S. Fish & Wildlife Service</a>.</p>
                     </div>
                     <div class="timeline__item">
                         <span class="timeline__anio">2024</span>
-                        <p>Nacen <strong>Antonia</strong> y <strong>Noreen</strong>, nuevas descendientes clonadas que amplían la base de diversidad genética viable.</p>
+                        <p data-i18n="willa.linea2">Nacen <strong>Antonia</strong> y <strong>Noreen</strong>, nuevas descendientes clonadas que amplían la base de diversidad genética viable.</p>
                     </div>
                     <div class="timeline__item">
                         <span class="timeline__anio">2024</span>
-                        <p>Antonia alcanza la madurez y se reproduce exitosamente, dando origen a nuevas crías en un entorno controlado.</p>
+                        <p data-i18n="willa.linea3">Antonia alcanza la madurez y se reproduce exitosamente, dando origen a nuevas crías en un entorno controlado.</p>
                     </div>
                     <div class="timeline__item">
                         <span class="timeline__anio">2025</span>
-                        <p>Continúan naciendo nuevas camadas, confirmando que la recuperación genética ya forma parte activa de los programas de reproducción institucionalizados del <a href="https://www.nationalzoo.si.edu/news/new-kits-born-black-footed-ferret-cloning-research" target="_blank" rel="noopener">Smithsonian National Zoo</a>.</p>
+                        <p data-i18n="willa.linea4">Continúan naciendo nuevas camadas, confirmando que la recuperación genética ya forma parte activa de los programas de reproducción institucionalizados del <a href="https://www.nationalzoo.si.edu/news/new-kits-born-black-footed-ferret-cloning-research" target="_blank" rel="noopener">Smithsonian National Zoo</a>.</p>
                     </div>
                 </div>
             </div>
 
             <div class="willa__nota-aclaracion">
-                <p><strong>Nota técnica:</strong> La clonación no se plantea como una solución mágica ni como un reemplazo de la conservación de hábitats; su verdadero valor radica en recuperar diversidad genética que de otro modo se habría perdido irremediablemente fuera de la población moderna.</p>
+                <p data-i18n="willa.nota"><strong>Nota técnica:</strong> La clonación no se plantea como una solución mágica ni como un reemplazo de la conservación de hábitats; su verdadero valor radica en recuperar diversidad genética que de otro modo se habría perdido irremediablemente fuera de la población moderna.</p>
             </div>
         </div>
 
         <!-- TRANSICIÓN A LAS PERSONAS -->
         <div class="innovacion__personas-seccion">
             <div class="personas__frase-destacada">
-                <h3 class="editorial__subtitulo-interno">"PERO LA TECNOLOGÍA NO TRABAJA SOLA."</h3>
+                <h3 class="editorial__subtitulo-interno" data-i18n="personas.frase">"PERO LA TECNOLOGÍA NO TRABAJA SOLA."</h3>
             </div>
 
             <div class="personas__grid-editorial">
                 <div class="personas__imagen">
                     <img src="assets/imagenes/tecnologia/cientificos.jpg" alt="Científico en terreno trabajando en conservación" loading="lazy">
-                    <span class="innovacion__caption">Trabajo de campo en áreas protegidas.</span>
+                    <span class="innovacion__caption" data-i18n="personas.caption">Trabajo de campo en áreas protegidas.</span>
                 </div>
                 <div class="personas__texto">
-                    <p class="editorial__texto">Una cámara trampa necesita a alguien que la instale en medio de la espesura; una muestra de eDNA requiere ser recolectada bajo estrictos protocolos; un algoritmo precisa validación empírica y los datos geográficos exigen criterio ecológico.</p>
-                    <p class="editorial__texto">La tecnología amplifica nuestras capacidades de observación, pero jamás sustituye el conocimiento profundo del territorio, la sensibilidad científica ni el compromiso humano.</p>
+                    <p class="editorial__texto" data-i18n="personas.p1">Una cámara trampa necesita a alguien que la instale en medio de la espesura; una muestra de eDNA requiere ser recolectada bajo estrictos protocolos; un algoritmo precisa validación empírica y los datos geográficos exigen criterio ecológico.</p>
+                    <p class="editorial__texto" data-i18n="personas.p2">La tecnología amplifica nuestras capacidades de observación, pero jamás sustituye el conocimiento profundo del territorio, la sensibilidad científica ni el compromiso humano.</p>
                 </div>
             </div>
         </div>
@@ -495,8 +531,8 @@
         <!-- CIERRE CONCEPTUAL -->
         <div class="innovacion__cierre">
             <div class="cierre__contenido">
-                <p class="cierre__frase-principal">Cada especie deja una huella.</p>
-                <p class="cierre__frase-secundaria">Nuestra tarea es aprender a encontrarla antes de que desaparezca.</p>
+                <p class="cierre__frase-principal" data-i18n="tecnologia.cierre1">Cada especie deja una huella.</p>
+                <p class="cierre__frase-secundaria" data-i18n="tecnologia.cierre2">Nuestra tarea es aprender a encontrarla antes de que desaparezca.</p>
             </div>
         </div>
 
@@ -505,15 +541,15 @@
     <!-- SECCION REFLEXION -->
     <section id="reflexion" class="seccion-reflexion seccion-observada">
         <div class="reflexion__contenedor">
-            
+
             <!-- BLOQUE 1: INTRODUCCIÓN -->
             <div class="reflexion__bloque reflexion__bloque--intro">
-                <span class="editorial__subtitulo">REFLEXIÓN</span>
-                <h2 class="editorial__titulo">Todo deja una huella.</h2>
-                <p class="editorial__texto-destacado">
+                <span class="editorial__subtitulo" data-i18n="reflexion.subtitulo">REFLEXIÓN</span>
+                <h2 class="editorial__titulo" data-i18n="reflexion.titulo">Todo deja una huella.</h2>
+                <p class="editorial__texto-destacado" data-i18n="reflexion.destacado">
                     Cada decisión que tomamos modifica algo. A veces de manera casi invisible. A veces a una escala que tarda años en hacerse evidente.
                 </p>
-                <p class="editorial__texto">
+                <p class="editorial__texto" data-i18n="reflexion.texto">
                     La forma en que consumimos, nos desplazamos, utilizamos los recursos y nos relacionamos con nuestro entorno no ocurre de manera aislada. Son millones de decisiones que, juntas, terminan definiendo el mundo que habitamos.
                 </p>
             </div>
@@ -521,39 +557,39 @@
             <!-- BLOQUE 2: DOS CAMINOS -->
             <div class="reflexion__bloque reflexion__bloque--caminos">
                 <div class="reflexion__caminos-header">
-                    <h3 class="editorial__subtitulo-interno">Dos caminos.</h3>
-                    <p class="editorial__texto">Ambos tienen consecuencias.</p>
+                    <h3 class="editorial__subtitulo-interno" data-i18n="reflexion.caminos.titulo">Dos caminos.</h3>
+                    <p class="editorial__texto" data-i18n="reflexion.caminos.subt">Ambos tienen consecuencias.</p>
                 </div>
-                
+
                 <div class="reflexion__grid-caminos">
                     <div class="reflexion__columna reflexion__columna--elegir">
                         <div class="reflexion__columna-header">
-                            <span class="columna-badge">PODEMOS ELEGIR</span>
+                            <span class="columna-badge" data-i18n="reflexion.caminos.badgeElegir">PODEMOS ELEGIR</span>
                         </div>
                         <ul class="reflexion__lista">
-                            <li>Reducir lo que consumimos innecesariamente.</li>
-                            <li>Reutilizar antes de reemplazar.</li>
-                            <li>Elegir productos duraderos.</li>
-                            <li>Reducir y gestionar correctamente nuestros residuos.</li>
-                            <li>Informarnos sobre el impacto de nuestras decisiones.</li>
-                            <li>Respetar los espacios naturales y la fauna.</li>
-                            <li>Apoyar iniciativas de conservación.</li>
-                            <li>Compartir información confiable.</li>
+                            <li data-i18n="reflexion.caminos.elegir.0">Reducir lo que consumimos innecesariamente.</li>
+                            <li data-i18n="reflexion.caminos.elegir.1">Reutilizar antes de reemplazar.</li>
+                            <li data-i18n="reflexion.caminos.elegir.2">Elegir productos duraderos.</li>
+                            <li data-i18n="reflexion.caminos.elegir.3">Reducir y gestionar correctamente nuestros residuos.</li>
+                            <li data-i18n="reflexion.caminos.elegir.4">Informarnos sobre el impacto de nuestras decisiones.</li>
+                            <li data-i18n="reflexion.caminos.elegir.5">Respetar los espacios naturales y la fauna.</li>
+                            <li data-i18n="reflexion.caminos.elegir.6">Apoyar iniciativas de conservación.</li>
+                            <li data-i18n="reflexion.caminos.elegir.7">Compartir información confiable.</li>
                         </ul>
                     </div>
 
                     <div class="reflexion__columna reflexion__columna--ignorar">
                         <div class="reflexion__columna-header">
-                            <span class="columna-badge">PODEMOS SEGUIR IGNORANDO</span>
+                            <span class="columna-badge" data-i18n="reflexion.caminos.badgeIgnorar">PODEMOS SEGUIR IGNORANDO</span>
                         </div>
                         <ul class="reflexion__lista">
-                            <li>Comprar y descartar sin pensar.</li>
-                            <li>Tratar los recursos como infinitos.</li>
-                            <li>Considerar que la basura desaparece al tirarla.</li>
-                            <li>Ignorar el origen de lo que consumimos.</li>
-                            <li>Ver la conservación como responsabilidad de otros.</li>
-                            <li>Intervenir o molestar a la fauna silvestre.</li>
-                            <li>Permanecer indiferentes ante el problema.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.0">Comprar y descartar sin pensar.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.1">Tratar los recursos como infinitos.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.2">Considerar que la basura desaparece al tirarla.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.3">Ignorar el origen de lo que consumimos.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.4">Ver la conservación como responsabilidad de otros.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.5">Intervenir o molestar a la fauna silvestre.</li>
+                            <li data-i18n="reflexion.caminos.ignorar.6">Permanecer indiferentes ante el problema.</li>
                         </ul>
                     </div>
                 </div>
@@ -561,83 +597,83 @@
 
             <!-- BLOQUE 3: NUESTRO GRANITO DE ARENA -->
             <div class="reflexion__bloque reflexion__bloque--accion">
-                <h3 class="editorial__subtitulo-interno">No podemos hacerlo todo.</h3>
-                <p class="editorial__texto-destacado texto-branding">Pero todos podemos hacer algo.</p>
-                <p class="editorial__texto" style="margin-bottom: 40px;">
+                <h3 class="editorial__subtitulo-interno" data-i18n="reflexion.accion.titulo">No podemos hacerlo todo.</h3>
+                <p class="editorial__texto-destacado texto-branding" data-i18n="reflexion.accion.destacado">Pero todos podemos hacer algo.</p>
+                <p class="editorial__texto" style="margin-bottom: 40px;" data-i18n="reflexion.accion.texto">
                     Una persona no puede resolver por sí sola la crisis de biodiversidad ni el cambio climático, pero cada elección cotidiana forma parte de un comportamiento colectivo que transforma la realidad.
                 </p>
 
                 <div class="reflexion__grid-grupos">
                     <div class="reflexion__grupo-tarjeta">
-                        <span class="grupo__etapa">EN CASA</span>
+                        <span class="grupo__etapa" data-i18n="reflexion.grupos.casa.etapa">EN CASA</span>
                         <ul>
-                            <li>Reducir desperdicios.</li>
-                            <li>Reutilizar.</li>
-                            <li>Consumir menos recursos.</li>
-                            <li>Gestionar correctamente los residuos.</li>
+                            <li data-i18n="reflexion.grupos.casa.items.0">Reducir desperdicios.</li>
+                            <li data-i18n="reflexion.grupos.casa.items.1">Reutilizar.</li>
+                            <li data-i18n="reflexion.grupos.casa.items.2">Consumir menos recursos.</li>
+                            <li data-i18n="reflexion.grupos.casa.items.3">Gestionar correctamente los residuos.</li>
                         </ul>
                     </div>
 
                     <div class="reflexion__grupo-tarjeta">
-                        <span class="grupo__etapa">AL ELEGIR</span>
+                        <span class="grupo__etapa" data-i18n="reflexion.grupos.elegir.etapa">AL ELEGIR</span>
                         <ul>
-                            <li>Comprar menos y mejor.</li>
-                            <li>Preferir productos duraderos.</li>
-                            <li>Considerar el origen y el impacto de lo que compramos.</li>
+                            <li data-i18n="reflexion.grupos.elegir.items.0">Comprar menos y mejor.</li>
+                            <li data-i18n="reflexion.grupos.elegir.items.1">Preferir productos duraderos.</li>
+                            <li data-i18n="reflexion.grupos.elegir.items.2">Considerar el origen y el impacto de lo que compramos.</li>
                         </ul>
                     </div>
 
                     <div class="reflexion__grupo-tarjeta">
-                        <span class="grupo__etapa">EN NUESTRO ENTORNO</span>
+                        <span class="grupo__etapa" data-i18n="reflexion.grupos.entorno.etapa">EN NUESTRO ENTORNO</span>
                         <ul>
-                            <li>Respetar áreas naturales.</li>
-                            <li>No alimentar ni molestar animales silvestres.</li>
-                            <li>Participar en iniciativas locales.</li>
-                            <li>Compartir información confiable.</li>
+                            <li data-i18n="reflexion.grupos.entorno.items.0">Respetar áreas naturales.</li>
+                            <li data-i18n="reflexion.grupos.entorno.items.1">No alimentar ni molestar animales silvestres.</li>
+                            <li data-i18n="reflexion.grupos.entorno.items.2">Participar en iniciativas locales.</li>
+                            <li data-i18n="reflexion.grupos.entorno.items.3">Compartir información confiable.</li>
                         </ul>
                     </div>
 
                     <div class="reflexion__grupo-tarjeta">
-                        <span class="grupo__etapa">COMO SOCIEDAD</span>
+                        <span class="grupo__etapa" data-i18n="reflexion.grupos.sociedad.etapa">COMO SOCIEDAD</span>
                         <ul>
-                            <li>Apoyar proyectos de conservación.</li>
-                            <li>Valorar la investigación científica.</li>
-                            <li>Exigir políticas ambientales responsables.</li>
-                            <li>Educar y transmitir conocimiento.</li>
+                            <li data-i18n="reflexion.grupos.sociedad.items.0">Apoyar proyectos de conservación.</li>
+                            <li data-i18n="reflexion.grupos.sociedad.items.1">Valorar la investigación científica.</li>
+                            <li data-i18n="reflexion.grupos.sociedad.items.2">Exigir políticas ambientales responsables.</li>
+                            <li data-i18n="reflexion.grupos.sociedad.items.3">Educar y transmitir conocimiento.</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="reflexion__frase-central">
-                    <p>“Una acción individual puede parecer insignificante. Millones de acciones dejan de serlo.”</p>
+                    <p data-i18n="reflexion.fraseCentral">"Una acción individual puede parecer insignificante. Millones de acciones dejan de serlo."</p>
                 </div>
             </div>
 
             <!-- BLOQUE 4: EL CONTEXTO -->
             <div class="reflexion__bloque reflexion__bloque--contexto">
-                <h3 class="editorial__subtitulo-interno">Esto es solo una pequeña parte.</h3>
-                <p class="editorial__texto">
+                <h3 class="editorial__subtitulo-interno" data-i18n="reflexion.contexto.titulo">Esto es solo una pequeña parte.</h3>
+                <p class="editorial__texto" data-i18n="reflexion.contexto.p1">
                     La desaparición de especies no ocurre de manera aislada.
                 </p>
-                <p class="editorial__texto">
+                <p class="editorial__texto" data-i18n="reflexion.contexto.p2">
                     La pérdida y fragmentación de hábitats, el cambio climático, la contaminación, la sobreexplotación de recursos, las especies invasoras y muchas otras presiones actúan simultáneamente sobre los ecosistemas. Esta página no puede contar toda esa historia. Lo que viste acá es apenas una pequeña ventana hacia un problema mucho más grande.
                 </p>
-                <p class="editorial__texto-destacado" style="margin-top: 24px;">
+                <p class="editorial__texto-destacado" style="margin-top: 24px;" data-i18n="reflexion.contexto.destacado">
                     Pero entender una parte también puede ser el comienzo de hacer algo.
                 </p>
 
                 <div class="reflexion__escalas-flujo">
-                    <span class="escala__nodo">ESPECIES</span>
+                    <span class="escala__nodo" data-i18n="reflexion.escalas.0">ESPECIES</span>
                     <span class="escala__flecha">&rarr;</span>
-                    <span class="escala__nodo">HÁBITATS</span>
+                    <span class="escala__nodo" data-i18n="reflexion.escalas.1">HÁBITATS</span>
                     <span class="escala__flecha">&rarr;</span>
-                    <span class="escala__nodo">ECOSISTEMAS</span>
+                    <span class="escala__nodo" data-i18n="reflexion.escalas.2">ECOSISTEMAS</span>
                     <span class="escala__flecha">&rarr;</span>
-                    <span class="escala__nodo">CLIMA</span>
+                    <span class="escala__nodo" data-i18n="reflexion.escalas.3">CLIMA</span>
                     <span class="escala__flecha">&rarr;</span>
-                    <span class="escala__nodo">SOCIEDAD</span>
+                    <span class="escala__nodo" data-i18n="reflexion.escalas.4">SOCIEDAD</span>
                     <span class="escala__flecha">&rarr;</span>
-                    <span class="escala__nodo activo-nodo">NUESTRAS DECISIONES</span>
+                    <span class="escala__nodo activo-nodo" data-i18n="reflexion.escalas.5">NUESTRAS DECISIONES</span>
                 </div>
             </div>
 
@@ -645,31 +681,31 @@
             <div class="reflexion__bloque reflexion__bloque--cierre">
                 <div class="reflexion__cierre-overlay"></div>
                 <div class="reflexion__cierre-contenido">
-                    <h3 class="editorial__subtitulo" style="letter-spacing: 3px;">PERSPECTIVA</h3>
-                    <h2 class="editorial__titulo" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 24px;">Todavía estamos a tiempo.</h2>
-                    
-                    <p class="editorial__texto" style="max-width: 650px; margin: 0 auto 16px auto;">
+                    <h3 class="editorial__subtitulo" style="letter-spacing: 3px;" data-i18n="reflexion.cierre.perspectiva">PERSPECTIVA</h3>
+                    <h2 class="editorial__titulo" style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 24px;" data-i18n="reflexion.cierre.titulo">Todavía estamos a tiempo.</h2>
+
+                    <p class="editorial__texto" style="max-width: 650px; margin: 0 auto 16px auto;" data-i18n="reflexion.cierre.p1">
                         No todas las especies pueden ser salvadas. No todos los ecosistemas pueden ser restaurados. Y no podemos deshacer todo el impacto que ya hemos causado.
                     </p>
-                    
+
                     <div style="height: 40px;"></div>
 
-                    <p class="editorial__texto-destacado" style="color: #fff; font-size: 1.25rem; margin-bottom: 32px;">
+                    <p class="editorial__texto-destacado" style="color: var(--color-texto-primario); font-size: 1.25rem; margin-bottom: 32px;" data-i18n="reflexion.cierre.destacado">
                         Pero todavía podemos decidir qué huella dejamos a partir de ahora.
                     </p>
 
                     <div class="reflexion__puntos-finales">
-                        <p>Cada especie que protegemos.</p>
-                        <p>Cada hábitat que conservamos.</p>
-                        <p>Cada decisión más consciente.</p>
-                        <p>Cada persona que aprende y actúa.</p>
-                        <p style="font-weight: 600; color: var(--color-branding);">Todo suma.</p>
+                        <p data-i18n="reflexion.cierre.puntos.0">Cada especie que protegemos.</p>
+                        <p data-i18n="reflexion.cierre.puntos.1">Cada hábitat que conservamos.</p>
+                        <p data-i18n="reflexion.cierre.puntos.2">Cada decisión más consciente.</p>
+                        <p data-i18n="reflexion.cierre.puntos.3">Cada persona que aprende y actúa.</p>
+                        <p style="font-weight: 600; color: var(--color-branding);" data-i18n="reflexion.cierre.puntos.4">Todo suma.</p>
                     </div>
 
                     <div style="height: 60px;"></div>
 
                     <div class="reflexion__pregunta-final">
-                        <h3>¿Qué huella vas a dejar?</h3>
+                        <h3 data-i18n="reflexion.cierre.pregunta">¿Qué huella vas a dejar?</h3>
                     </div>
                 </div>
             </div>
@@ -682,10 +718,10 @@
 
         <div class="footer__contenedor">
             <div class="footer__columna">
-                <h3>Última Huella</h3>
-                <p>Un recorrido visual y documental por la biodiversidad amenazada, la crisis de los ecosistemas y el impacto de nuestras decisiones.</p>
+                <h3 data-i18n="footer.marca">Última Huella</h3>
+                <p data-i18n="footer.descripcion">Un recorrido visual y documental por la biodiversidad amenazada, la crisis de los ecosistemas y el impacto de nuestras decisiones.</p>
                 <div class="footer__autor">
-                    <span>Desarrollado por <strong>Rodrigo</strong></span>
+                    <span data-i18n="footer.autor">Desarrollado por <strong>Rodrigo</strong></span>
                     <a href="https://github.com/Rodri1923" target="_blank" rel="noopener noreferrer" class="footer__github-link">
                         GitHub: Rodri1923 &rarr;
                     </a>
@@ -693,22 +729,22 @@
             </div>
 
             <div class="footer__columna footer__enlaces">
-                <h4>Navegación</h4>
-                <a href="#hero">Inicio</a>
-                <a href="#crisis">Crisis</a>
-                <a href="#uruguay">Uruguay</a>
-                <a href="#tecnologia">Tecnología</a>
-                <a href="#reflexion">Reflexión</a>
+                <h4 data-i18n="footer.navegacion">Navegación</h4>
+                <a href="#hero" data-i18n="nav.inicio">Inicio</a>
+                <a href="#crisis" data-i18n="nav.crisis">Crisis</a>
+                <a href="#uruguay" data-i18n="nav.uruguay">Uruguay</a>
+                <a href="#tecnologia" data-i18n="nav.tecnologia">Tecnología</a>
+                <a href="#reflexion" data-i18n="nav.reflexion">Reflexión</a>
             </div>
 
             <div class="footer__columna">
-                <h4>Proyecto 2026</h4>
-                <p>Sitio web desarrollado en el marco del curso <strong>"Yo Puedo Programar"</strong> (Edición 2026) de <strong>DESEM Junior Achievement</strong>, financiado e impulsado gracias al apoyo de <strong>Scotiabank</strong>.</p>
+                <h4 data-i18n="footer.proyectoTitulo">Proyecto 2026</h4>
+                <p data-i18n="footer.proyectoTexto">Sitio web desarrollado en el marco del curso <strong>"Yo Puedo Programar"</strong> (Edición 2026) de <strong>DESEM Junior Achievement</strong>, financiado e impulsado gracias al apoyo de <strong>Scotiabank</strong>.</p>
             </div>
         </div>
-        
+
         <div class="footer__inferior">
-            <p>&copy; 2026 Última Huella. Todos los derechos reservados. Datos de conservación basados en la UICN.</p>
+            <p data-i18n="footer.copy">&copy; 2026 Última Huella. Todos los derechos reservados. Datos de conservación basados en la UICN.</p>
         </div>
 
     </footer>

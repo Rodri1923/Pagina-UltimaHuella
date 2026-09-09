@@ -20,17 +20,51 @@
     box-sizing: border-box;
 }
 body {
-    background-color: #0b0f0d;
+    background-color: var(--color-fondo);
+    color: var(--color-texto-primario);
     margin: 0;
     font-family: system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+/* Tema oscuro: es el que se ve por defecto al entrar al sitio */
 :root {
     --color-branding: #FF6A00;
     --color-branding-resplandor: rgba(255, 106, 0, 0.2);
+
+    /* "canal" de color que usan todos los rgba(var(--fg-rgb), alpha) del archivo,
+       asi el mismo alpha sirve para texto/bordes/fondos claros u oscuros segun el tema */
+    --fg-rgb: 255, 255, 255;
+    --color-texto-primario: #ffffff;
+
+    --color-fondo: #0b0f0d;
+    --color-fondo-alt: #0b0d0e;
+    --color-fondo-footer: #07090a;
+    --color-superficie: #111613;
+    --color-superficie-hover: #151b17;
+    --color-superficie-imagen: #080b09;
+
+    --color-texto-secundario: #e0e0e0;
+    --color-texto-terciario: #999;
+}
+
+/* Tema claro: se activa poniendo data-theme="light" en el <html> desde el JS */
+:root[data-theme="light"] {
+    --fg-rgb: 20, 20, 20;
+    --color-texto-primario: #16181a;
+
+    --color-fondo: #f6f6f3;
+    --color-fondo-alt: #f1f2ef;
+    --color-fondo-footer: #e8e9e5;
+    --color-superficie: #ffffff;
+    --color-superficie-hover: #fbf4ee;
+    --color-superficie-imagen: #ececea;
+
+    --color-texto-secundario: #33383a;
+    --color-texto-terciario: #5b6163;
 }
 
 
@@ -53,7 +87,7 @@ header {
 .encabezado__logo {
     font-size: 35px;
     text-decoration: none;
-    color: white;
+    color: var(--color-texto-primario);
     display: flex;
     align-items: center;
     gap: 14px;
@@ -71,13 +105,13 @@ header {
 }
 
 .header__capsula-menu {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--fg-rgb), 0.03);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(var(--fg-rgb), 0.12);
     border-radius: 30px;
     padding: 6px 8px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
     pointer-events: auto;
 }
 .header__capsula-menu nav {
@@ -88,7 +122,7 @@ header {
 
 .navegacion__enlace {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--fg-rgb), 0.6);
     font-size: 14px;
     font-weight: 500;
     padding: 10px 22px;
@@ -97,7 +131,7 @@ header {
     cursor: pointer;
 }
 .navegacion__enlace:hover {
-    color: white;
+    color: var(--color-texto-primario);
 }
 .navegacion__enlace.activo {
     background-color: var(--color-branding);
@@ -107,10 +141,83 @@ header {
     box-shadow: 0 0 15px var(--color-branding-resplandor);
 }
 
-header::after {
-    content: "";
+/* Segunda capsula de vidrio, misma pinta que .header__capsula-menu: tema + idioma */
+.header__capsula-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(var(--fg-rgb), 0.03);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(var(--fg-rgb), 0.12);
+    border-radius: 30px;
+    padding: 6px 10px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
+    pointer-events: auto;
+}
+
+.controles__boton-tema {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: rgba(var(--fg-rgb), 0.75);
+    cursor: pointer;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+.controles__boton-tema:hover {
+    color: var(--color-branding);
+    background: rgba(var(--fg-rgb), 0.06);
+}
+.icono-tema {
+    width: 18px;
+    height: 18px;
+}
+.icono-tema.icono-luna {
+    display: none;
+}
+:root[data-theme="light"] .icono-tema.icono-sol {
+    display: none;
+}
+:root[data-theme="light"] .icono-tema.icono-luna {
     display: block;
-    width: 280px;
+}
+
+.controles__separador {
+    width: 1px;
+    height: 20px;
+    background: rgba(var(--fg-rgb), 0.12);
+}
+
+.controles__idiomas {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.idioma__boton {
+    background: transparent;
+    border: none;
+    color: rgba(var(--fg-rgb), 0.6);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 7px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.idioma__boton:hover {
+    color: var(--color-texto-primario);
+}
+.idioma__boton.activo {
+    background-color: var(--color-branding);
+    color: #000;
+    box-shadow: 0 0 15px var(--color-branding-resplandor);
 }
 
 
@@ -118,6 +225,15 @@ header::after {
                                 /* HERO */
 /* =================================================================== */
 .hero {
+    /* El hero siempre tiene una foto de fondo con una superposicion oscura
+       (ver .hero::before), asi que el texto y las tarjetas de adentro se
+       mantienen con la pinta oscura de siempre, pase lo que pase con el
+       tema claro/oscuro elegido */
+    --fg-rgb: 255, 255, 255;
+    --color-texto-primario: #ffffff;
+    --color-fondo: #0b0f0d;
+    color: var(--color-texto-primario);
+
     position: relative;
     height: 100vh;
     width: 100vw;
@@ -149,12 +265,12 @@ header::after {
     height: 72vh;
     margin-top: 80px;
     display: flex;
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(var(--fg-rgb), 0.03);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(var(--fg-rgb), 0.12);
     border-radius: 32px;
-    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
     overflow: hidden;
 }
 
@@ -162,7 +278,7 @@ header::after {
     width: 55%;
     height: 100%;
     padding: 56px 64px;
-    color: white;
+    color: var(--color-texto-primario);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -209,7 +325,7 @@ header::after {
 
 .hero__nombre-cientifico {
     margin: 0;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
     font-size: 18px;
     font-style: italic;
     height: 30px;
@@ -217,7 +333,7 @@ header::after {
 .hero__descripcion {
     margin: 16px 0 0;
     max-width: 480px;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--fg-rgb), 0.45);
     font-size: 16px;
     line-height: 1.6;
     height: 110px;
@@ -235,13 +351,13 @@ header::after {
 .hero__dato-etiqueta {
     display: block;
     margin-bottom: 4px;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--fg-rgb), 0.35);
     font-size: 11px;
     letter-spacing: 0.1em;
 }
 .hero__dato-valor {
     display: block;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(var(--fg-rgb), 0.85);
     font-size: 15px;
 }
 
@@ -285,7 +401,7 @@ header::after {
 .hero__estado-etiqueta {
     display: block;
     margin-bottom: 8px;
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(var(--fg-rgb), 0.35);
     font-size: 11px;
     letter-spacing: 0.1em;
 }
@@ -296,7 +412,7 @@ header::after {
 .estado__barra {
     flex: 1;
     height: 2.5px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(var(--fg-rgb), 0.12);
     transition: background 0.4s ease;
 }
 
@@ -331,7 +447,7 @@ header::after {
 .hero__estado-categoria {
     display: block;
     margin-top: 8px;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--fg-rgb), 0.75);
     font-size: 13px;
 }
 
@@ -339,11 +455,11 @@ header::after {
     position: relative;
     margin-top: 20px;
     max-width: 480px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(var(--fg-rgb), 0.03);
+    border: 1px solid rgba(var(--fg-rgb), 0.12);
     border-radius: 30px;
     padding: 6px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
     display: flex;
     align-items: center;
 }
@@ -369,7 +485,7 @@ header::after {
 }
 .opcion__animal {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--fg-rgb), 0.6);
     cursor: pointer;
     font-weight: 500;
     padding: 10px 0;
@@ -379,7 +495,7 @@ header::after {
     flex: 1;
 }
 .opcion__animal:hover {
-    color: white;
+    color: var(--color-texto-primario);
 }
 .opcion__animal.activa {
     color: #000 !important;
@@ -402,8 +518,8 @@ header::after {
     position: absolute;
     width: 100%;
     height: 100%;
-    background: #0b0f0d;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--color-fondo);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
     border-radius: 28px;
     display: flex;
     flex-direction: column;
@@ -442,12 +558,12 @@ header::after {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
     padding-top: 16px;
 }
 .tarjeta__footer p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--fg-rgb), 0.4);
     font-size: 12px;
     line-height: 1.4;
 }
@@ -460,7 +576,7 @@ header::after {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    color: white;
+    color: var(--color-texto-primario);
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
@@ -507,9 +623,9 @@ header::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--color-texto-primario);
+    background: rgba(var(--fg-rgb), 0.04);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
     border-radius: 50%;
     backdrop-filter: blur(5px);
     font-size: 24px;
@@ -519,9 +635,9 @@ header::after {
     transition: all 0.3s ease;
 }
 .hero__boton-slider:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(var(--fg-rgb), 0.15);
     color: var(--color-branding);
-    border-color: rgba(255,255,255,0.2);
+    border-color: rgba(var(--fg-rgb), 0.2);
 }
 .hero__boton-slider.anterior {
     left: 3%;
@@ -537,9 +653,9 @@ header::after {
 .seccion-crisis {
     width: 100vw;
     padding: 120px 8%;
-    background-color: #0b0f0d;
-    color: white;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--color-fondo);
+    color: var(--color-texto-primario);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
     position: relative;
     z-index: 5;
     opacity: 0;
@@ -580,14 +696,14 @@ header::after {
 .editorial__texto-destacado {
     font-size: 20px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(var(--fg-rgb), 0.9);
     margin: 0 0 24px 0;
     font-weight: 300;
 }
 .editorial__texto {
     font-size: 16px;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--fg-rgb), 0.45);
     margin: 0;
 }
 
@@ -620,8 +736,8 @@ header::after {
 
 .especie-tarjeta-mini {
     flex: 0 0 calc(25% - 15px);
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--fg-rgb), 0.02);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -657,14 +773,14 @@ header::after {
 .especie-tarjeta-mini__contenido h4 {
     margin: 0 0 8px 0;
     font-size: 16px;
-    color: white;
+    color: var(--color-texto-primario);
     font-family: system-ui, -apple-system, sans-serif;
 }
 .especie-tarjeta-mini__contenido p {
     margin: 0;
     font-size: 13px;
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(var(--fg-rgb), 0.45);
 }
 .especie-tarjeta-mini__img img.posicion-gorila {
     object-position: 50% 25%;
@@ -683,9 +799,10 @@ header::after {
     width: 44px;
     height: 44px;
     background: rgba(11, 15, 13, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(var(--fg-rgb), 0.15);
     border-radius: 50%;
-    color: white;
+    /* el fondo de este boton es siempre oscuro (arriba), asi que el icono se queda blanco fijo */
+    color: #ffffff;
     font-size: 18px;
     display: flex;
     align-items: center;
@@ -710,12 +827,12 @@ header::after {
 .crisis__seccion-marina {
     margin-bottom: 80px;
     padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 .editorial__subtitulo-interno {
     font-family: "Bebas Neue", sans-serif !important;
     font-size: 36px;
-    color: white;
+    color: var(--color-texto-primario);
     margin: 0 0 40px 0;
     letter-spacing: 0.5px;
 }
@@ -725,8 +842,8 @@ header::after {
     width: 100%;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(var(--fg-rgb), 0.1);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 .crisis__imagen-estatica img {
     width: 100%;
@@ -742,6 +859,8 @@ header::after {
     display: block;
     padding: 12px 16px;
     font-size: 12px;
+    /* la franja de abajo de la foto es siempre oscura (rgba(0,0,0,0.2) fijo),
+       por eso el texto queda en blanco fijo tambien, no sigue el tema */
     color: rgba(255, 255, 255, 0.4);
     background: rgba(0, 0, 0, 0.2);
     border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -751,7 +870,7 @@ header::after {
 .crisis__seccion-impacto {
     margin-bottom: 80px;
     padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 .crisis__grid-fotos {
@@ -764,8 +883,8 @@ header::after {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(var(--fg-rgb), 0.1);
+    background: rgba(var(--fg-rgb), 0.02);
 }
 
 .crisis__tarjeta-foto img {
@@ -811,6 +930,7 @@ header::after {
 }
 
 .aviso-texto {
+    /* el overlay de abajo (.overlay-aviso) es siempre oscuro, asi que el texto se queda blanco fijo */
     color: rgba(255, 255, 255, 0.8);
     font-size: 13px;
     letter-spacing: 0.05em;
@@ -836,7 +956,7 @@ header::after {
 
 .editorial__bloque-dato {
     padding: 24px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 .editorial__bloque-dato:first-child {
     padding-top: 0;
@@ -853,16 +973,16 @@ header::after {
     display: block;
     font-size: 14px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
 }
 
 .crisis__seccion-causas {
     margin-bottom: 60px;
     padding-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 .crisis__puente-uruguay {
-    background: rgba(255, 255, 255, 0.015);
+    background: rgba(var(--fg-rgb), 0.015);
     border-left: 3px solid var(--color-branding);
     padding: 24px 32px;
     border-radius: 0 16px 16px 0;
@@ -901,9 +1021,9 @@ header::after {
 .seccion-uruguay {
     width: 100vw;
     padding: 120px 8%;
-    background-color: #0b0f0d;
-    color: white;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: var(--color-fondo);
+    color: var(--color-texto-primario);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 .uruguay__contenedor {
@@ -937,8 +1057,8 @@ header::after {
     position: relative;
     min-width: 0;
     min-height: 0;
-    background: #111613;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--color-superficie);
+    border: 1px solid rgba(var(--fg-rgb), 0.09);
     border-radius: 16px;
     display: flex;
     flex-direction: column;
@@ -957,7 +1077,7 @@ header::after {
 .tarjeta-collage:hover {
     border-color: var(--color-branding);
 
-    background-color: #151b17;
+    background-color: var(--color-superficie-hover);
 
     box-shadow:
         0 14px 30px rgba(0, 0, 0, 0.28);
@@ -975,7 +1095,7 @@ header::after {
     width: 100%;
     flex-shrink: 0;
     overflow: hidden;
-    background: #080b09;
+    background: var(--color-superficie-imagen);
     border-radius: 15px 15px 0 0;
 }
 
@@ -1046,7 +1166,7 @@ header::after {
     gap: 6px;
     flex: 1;
     min-height: 0;
-    background: #111613;
+    background: var(--color-superficie);
     border-radius: 0 0 15px 15px;
 }
 
@@ -1054,14 +1174,14 @@ header::after {
     margin: 0;
     font-size: 17px;
     line-height: 1.15;
-    color: white;
+    color: var(--color-texto-primario);
 }
 
 .tarjeta-collage__contenido p {
     margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--fg-rgb), 0.72);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -1082,14 +1202,14 @@ header::after {
     justify-content: space-between;
     gap: 8px;
     padding-top: 7px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.07);
 }
 
 .tarjeta-mini__poblacion {
     font-size: 11px;
     line-height: 1.3;
 
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
 
     /* Nunca debe pasar a una 2da línea y robarle alto a la descripción */
     flex: 1;
@@ -1267,7 +1387,7 @@ header::after {
  */
 
 .tarjeta-collage:hover .tarjeta-collage__contenido p {
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(var(--fg-rgb), 0.92);
 }
 
 
@@ -1316,11 +1436,11 @@ header::after {
 
 .seccion-innovacion {
     padding: 6rem 5% 4rem;
-    background-color: #0b0f0d;
-    color: #e0e0e0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto-secundario);
     position: relative;
     overflow: hidden;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
 }
 
 /* Hero editorial de apertura */
@@ -1386,7 +1506,7 @@ header::after {
 .innovacion__caption {
     display: block;
     font-size: 0.75rem;
-    color: #888;
+    color: var(--color-texto-terciario);
     margin-top: 0.75rem;
     letter-spacing: 0.05rem;
 }
@@ -1411,7 +1531,7 @@ header::after {
     max-width: 1100px;
     margin: 8rem auto 0;
     padding-top: 4rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.1);
 }
 
 .willa__header {
@@ -1422,7 +1542,7 @@ header::after {
 
 .willa__bajada {
     font-size: 1.05rem;
-    color: #aaa;
+    color: var(--color-texto-terciario);
     line-height: 1.6;
 }
 
@@ -1445,7 +1565,7 @@ header::after {
     font-style: italic;
     font-size: 1.1rem;
     line-height: 1.5;
-    color: #dedede;
+    color: var(--color-texto-secundario);
     border-left: 2px solid var(--color-branding);
     padding-left: 1rem;
     margin: 0;
@@ -1454,7 +1574,7 @@ header::after {
 .willa__timeline {
     position: relative;
     padding-left: 2rem;
-    border-left: 1px solid rgba(255,255,255,0.15);
+    border-left: 1px solid rgba(var(--fg-rgb), 0.15);
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
@@ -1488,7 +1608,7 @@ header::after {
 .timeline__item p {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: #bbb;
+    color: var(--color-texto-terciario);
     margin: 0;
 }
 
@@ -1500,10 +1620,10 @@ header::after {
 .willa__nota-aclaracion {
     margin-top: 4rem;
     padding: 1.5rem 2rem;
-    background-color: rgba(255,255,255,0.03);
+    background-color: rgba(var(--fg-rgb), 0.03);
     border-left: 3px solid #666;
     font-size: 0.9rem;
-    color: #999;
+    color: var(--color-texto-terciario);
     line-height: 1.6;
 }
 
@@ -1542,7 +1662,7 @@ header::after {
 .cierre__frase-principal {
     font-size: clamp(1.8rem, 3.5vw, 2.8rem);
     font-weight: 300;
-    color: #fff;
+    color: var(--color-texto-primario);
     margin-bottom: 0.5rem;
 }
 
@@ -1558,8 +1678,8 @@ header::after {
 
 .seccion-reflexion {
     position: relative;
-    background-color: #0b0d0e;
-    color: rgba(255, 255, 255, 0.85);
+    background-color: var(--color-fondo-alt);
+    color: rgba(var(--fg-rgb), 0.85);
     padding: 120px 0 0 0;
     overflow: hidden;
 }
@@ -1572,7 +1692,7 @@ header::after {
 
 .reflexion__bloque {
     padding: 80px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(var(--fg-rgb), 0.06);
 }
 
 .reflexion__bloque:last-child {
@@ -1601,8 +1721,8 @@ header::after {
 }
 
 .reflexion__columna {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(var(--fg-rgb), 0.02);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
     border-radius: 16px;
     padding: 40px;
     transition: transform 0.4s ease, border-color 0.4s ease;
@@ -1610,11 +1730,11 @@ header::after {
 
 .reflexion__columna--elegir {
     border-left: 4px solid var(--color-branding);
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    background: linear-gradient(145deg, rgba(var(--fg-rgb), 0.03) 0%, rgba(var(--fg-rgb), 0.01) 100%);
 }
 
 .reflexion__columna--ignorar {
-    border-left: 4px solid rgba(255, 255, 255, 0.15);
+    border-left: 4px solid rgba(var(--fg-rgb), 0.15);
     background: rgba(15, 17, 19, 0.5);
     opacity: 0.85;
 }
@@ -1624,7 +1744,7 @@ header::after {
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(var(--fg-rgb), 0.6);
 }
 
 .reflexion__columna--elegir .columna-badge {
@@ -1643,7 +1763,7 @@ header::after {
     margin-bottom: 16px;
     font-size: 15px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(var(--fg-rgb), 0.75);
 }
 
 .reflexion__lista li::before {
@@ -1654,7 +1774,7 @@ header::after {
 }
 
 .reflexion__columna--ignorar .reflexion__lista li::before {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(var(--fg-rgb), 0.3);
 }
 
 /* Bloque 3: Nuestro Granito de Arena */
@@ -1674,8 +1794,8 @@ header::after {
 }
 
 .reflexion__grupo-tarjeta {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(var(--fg-rgb), 0.02);
+    border: 1px solid rgba(var(--fg-rgb), 0.06);
     border-radius: 12px;
     padding: 24px 20px;
 }
@@ -1698,7 +1818,7 @@ header::after {
 .reflexion__grupo-tarjeta li {
     font-size: 14px;
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--fg-rgb), 0.7);
     margin-bottom: 8px;
 }
 
@@ -1706,7 +1826,7 @@ header::after {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(1.8rem, 3vw, 2.5rem);
     letter-spacing: 1px;
-    color: #fff;
+    color: var(--color-texto-primario);
     padding: 20px 0;
 }
 
@@ -1725,16 +1845,16 @@ header::after {
     gap: 12px;
     margin-top: 50px;
     padding: 24px;
-    background: rgba(255, 255, 255, 0.015);
+    background: rgba(var(--fg-rgb), 0.015);
     border-radius: 30px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(var(--fg-rgb), 0.05);
 }
 
 .escala__nodo {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
 }
 
 .escala__nodo.activo-nodo {
@@ -1742,12 +1862,21 @@ header::after {
 }
 
 .escala__flecha {
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(var(--fg-rgb), 0.2);
     font-size: 12px;
 }
 
 /* Bloque 5: Cierre Emocional */
 .reflexion__bloque--cierre {
+    /* .reflexion__cierre-overlay de aca abajo pone un degrade oscuro fijo,
+       asi que el texto tambien se mantiene blanco sin importar el tema.
+       El "color" se vuelve a declarar aca (no solo las variables) porque
+       .editorial__titulo no tiene color propio: hereda el que ya vino
+       resuelto desde .seccion-reflexion, mas arriba en el arbol */
+    --fg-rgb: 255, 255, 255;
+    --color-texto-primario: #ffffff;
+    color: var(--color-texto-primario);
+
     position: relative;
     margin-top: 40px;
     padding: 140px 24px;
@@ -1777,7 +1906,7 @@ header::after {
 
 .reflexion__puntos-finales p {
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(var(--fg-rgb), 0.7);
     margin-bottom: 8px;
     letter-spacing: 0.5px;
 }
@@ -1785,7 +1914,7 @@ header::after {
 .reflexion__pregunta-final h3 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(2.5rem, 6vw, 5rem);
-    color: #fff;
+    color: var(--color-texto-primario);
     letter-spacing: 2px;
     line-height: 1.1;
     text-transform: uppercase;
@@ -1806,8 +1935,8 @@ header::after {
 
 .footer-sitio {
     /* Fondo oscuro sutilmente teñido con el color de branding actual */
-    background: linear-gradient(180deg, #07090a 0%, rgba(10, 12, 14, 0.98) 100%);
-    color: rgba(255, 255, 255, 0.75);
+    background: var(--color-fondo-footer);
+    color: rgba(var(--fg-rgb), 0.75);
     padding: 80px 0 30px 0;
     /* El borde superior y los detalles absorben el color dinámico del animal */
     border-top: 3px solid var(--color-branding);
@@ -1828,7 +1957,7 @@ header::after {
 .footer__columna h3 {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 2rem;
-    color: #fff;
+    color: var(--color-texto-primario);
     letter-spacing: 1px;
     margin-bottom: 12px;
 }
@@ -1838,7 +1967,7 @@ header::after {
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--color-texto-primario);
     margin-bottom: 20px;
     position: relative;
 }
@@ -1858,7 +1987,7 @@ header::after {
 .footer__columna p {
     font-size: 14px;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--fg-rgb), 0.65);
     margin-bottom: 12px;
 }
 
@@ -1872,7 +2001,7 @@ header::after {
 
 .footer__autor span {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--fg-rgb), 0.5);
 }
 
 .footer__github-link {
@@ -1897,7 +2026,7 @@ header::after {
 
 .footer__enlaces a {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(var(--fg-rgb), 0.65);
     text-decoration: none;
     margin-bottom: 10px;
     transition: color 0.3s ease, transform 0.3s ease;
@@ -1914,13 +2043,13 @@ header::after {
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px 24px 0 24px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--fg-rgb), 0.08);
     text-align: center;
 }
 
 .footer__inferior p {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(var(--fg-rgb), 0.4);
     letter-spacing: 0.5px;
 }
 
@@ -1940,6 +2069,5 @@ header::after {
     background-size: cover;
     background-position: center;
     opacity: 0.65;
-    filter: grayscale(20%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(var(--fg-rgb), 0.08);
 }
