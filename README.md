@@ -6,6 +6,8 @@
 
 🔗 **Live demo:** https://rodri1923.github.io/Pagina-UltimaHuella/
 
+<p align="center"><img src="docs/screenshot.jpg" alt="Última Huella" width="760"></p>
+
 ## 📋 Overview
 A content-driven frontend project raising awareness about endangered biodiversity, with a fully custom design system: dark/light theme, multi-language support, and animated storytelling sections.
 
