@@ -6,6 +6,8 @@
 
 🔗 **Demo en vivo:** https://rodri1923.github.io/Pagina-UltimaHuella/
 
+<p align="center"><img src="docs/screenshot.jpg" alt="Última Huella" width="760"></p>
+
 ## 📋 Descripción
 Proyecto frontend orientado a contenido para concientizar sobre biodiversidad amenazada, con un sistema de diseño propio: tema claro/oscuro, soporte multi-idioma y secciones narrativas animadas.
 
